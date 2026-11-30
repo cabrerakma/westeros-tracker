@@ -15,7 +15,7 @@
       "holder": "night-watch"
     },
     "last-hearth": {
-      "holder": "stark"
+      "holder": "free-folk"
     },
     "karhold": {
       "holder": "stark"
@@ -123,7 +123,7 @@
       "holder": "martell"
     },
     "pentos": {
-      "holder": "targaryen"
+      "holder": "free-folk"
     },
     "braavos": {
       "holder": "free-folk"
@@ -224,6 +224,24 @@
   ],
   "log": [
     {
+      "id": "7ca36206-bbfa-46ba-9493-c587336f9bb3",
+      "timestamp": "2026-11-30T08:52:04.199Z",
+      "territory": "last-hearth",
+      "action": "battle-recorded",
+      "from": "free-folk",
+      "to": "stark",
+      "note": "captured"
+    },
+    {
+      "id": "39512a0c-b00a-4487-b8b5-e2166dd89056",
+      "timestamp": "2026-11-30T08:49:11.866Z",
+      "territory": "pentos",
+      "action": "battle-recorded",
+      "from": "free-folk",
+      "to": "targaryen",
+      "note": "captured"
+    },
+    {
       "id": "6003d8dc-98df-4cd4-92ea-dead7bd291c2",
       "timestamp": "2026-11-25T01:32:16.022Z",
       "territory": "braavos",
@@ -254,6 +272,48 @@
       "holderBefore": "targaryen",
       "holderAfter": "free-folk",
       "note": "Styr, Magnar of Thenn, took Braavos. Eat shit, lizard lords."
+    },
+    {
+      "id": "23de499b-fe2f-45a9-a9b8-d1ceed5a27ec",
+      "timestamp": "2026-11-30T04:00:00.000Z",
+      "territory": "pentos",
+      "attacker": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "defender": {
+        "faction": "targaryen",
+        "players": [
+          "Khal Sanio"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "targaryen",
+      "holderAfter": "free-folk",
+      "note": "Doc to Sani:\n\"Mahinang nilalang\""
+    },
+    {
+      "id": "d7a7fc5d-f6a6-4c78-915d-1f2771258bb7",
+      "timestamp": "2026-11-30T04:00:00.000Z",
+      "territory": "last-hearth",
+      "attacker": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "defender": {
+        "faction": "stark",
+        "players": [
+          "Ser Ryzus"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "stark",
+      "holderAfter": "free-folk",
+      "note": "Doc to Cy:\n\"Asan to the last mo ngayon?\""
     }
   ]
 }
