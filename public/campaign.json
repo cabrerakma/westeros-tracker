@@ -30,7 +30,7 @@
       "holder": "stark"
     },
     "dreadfort": {
-      "holder": "bolton"
+      "holder": "stark"
     },
     "white-harbor": {
       "holder": "stark"
@@ -224,6 +224,15 @@
   ],
   "log": [
     {
+      "id": "3b05129c-3875-406d-a5a1-07445662f00c",
+      "timestamp": "2026-11-30T16:47:08.856Z",
+      "territory": "dreadfort",
+      "action": "battle-recorded",
+      "from": "stark",
+      "to": "bolton",
+      "note": "captured"
+    },
+    {
       "id": "9d20fae5-9b9f-4169-ae5f-65b383e814e1",
       "timestamp": "2026-11-30T16:22:24.835Z",
       "territory": "golden-tooth",
@@ -374,6 +383,27 @@
       "holderBefore": "lannister",
       "holderAfter": "baratheon",
       "note": "Mong: Walang Overrun dito, OVERKILL lang!"
+    },
+    {
+      "id": "4da66d0c-7b24-4c4a-8f18-9cd938bb8118",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "dreadfort",
+      "attacker": {
+        "faction": "stark",
+        "players": [
+          "Ser Ryzus"
+        ]
+      },
+      "defender": {
+        "faction": "bolton",
+        "players": [
+          "kabaongstyle"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "bolton",
+      "holderAfter": "stark",
+      "note": "Ser Ryzus: \n\"Gulong ng buhay, Minsan Ikaw Ang nasa ilalim, pero bukas nasa ibabaw naman\""
     }
   ]
 }
