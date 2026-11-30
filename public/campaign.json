@@ -57,7 +57,7 @@
       "holder": "lannister"
     },
     "golden-tooth": {
-      "holder": "lannister"
+      "holder": "baratheon"
     },
     "the-crag": {
       "holder": "lannister"
@@ -224,6 +224,15 @@
   ],
   "log": [
     {
+      "id": "9d20fae5-9b9f-4169-ae5f-65b383e814e1",
+      "timestamp": "2026-11-30T16:22:24.835Z",
+      "territory": "golden-tooth",
+      "action": "battle-recorded",
+      "from": "baratheon",
+      "to": "lannister",
+      "note": "captured"
+    },
+    {
       "id": "6ecdc78b-fdf2-4890-a750-5b88b1af4bec",
       "timestamp": "2026-11-30T12:47:56.522Z",
       "territory": "ashemark",
@@ -344,6 +353,27 @@
       "holderBefore": "lannister",
       "holderAfter": "bolton",
       "note": "Murahin ko nalang tatay mo"
+    },
+    {
+      "id": "cb0bd767-bd98-4059-90d7-61380eb0301c",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "golden-tooth",
+      "attacker": {
+        "faction": "baratheon",
+        "players": [
+          "Mong"
+        ]
+      },
+      "defender": {
+        "faction": "lannister",
+        "players": [
+          "Tyler NPC"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "lannister",
+      "holderAfter": "baratheon",
+      "note": "Mong: Walang Overrun dito, OVERKILL lang!"
     }
   ]
 }
