@@ -12,7 +12,7 @@
       "holder": "free-folk"
     },
     "castle-black": {
-      "holder": "night-watch"
+      "holder": "free-folk"
     },
     "last-hearth": {
       "holder": "free-folk"
@@ -75,7 +75,7 @@
       "holder": "lannister"
     },
     "dragonstone": {
-      "holder": "baratheon"
+      "holder": "martell"
     },
     "duskendale": {
       "holder": "lannister"
@@ -84,7 +84,7 @@
       "holder": "tyrell"
     },
     "goldengrove": {
-      "holder": "tyrell"
+      "holder": "night-watch"
     },
     "horn-hill": {
       "holder": "tyrell"
@@ -223,6 +223,42 @@
     }
   ],
   "log": [
+    {
+      "id": "f3d43932-7453-4ae2-9194-2f94015d198c",
+      "timestamp": "2026-12-01T14:34:32.723Z",
+      "territory": "goldengrove",
+      "action": "battle-recorded",
+      "from": "night-watch",
+      "to": "tyrell",
+      "note": "captured"
+    },
+    {
+      "id": "2aace564-6e8e-4a70-9201-11190962ddb0",
+      "timestamp": "2026-12-01T14:32:30.780Z",
+      "territory": "castle-black",
+      "action": "battle-recorded",
+      "from": "night-watch",
+      "to": "free-folk",
+      "note": "repelled"
+    },
+    {
+      "id": "720f0207-b629-4622-8673-a0943b3fbec6",
+      "timestamp": "2026-12-01T14:30:35.571Z",
+      "territory": "dragonstone",
+      "action": "battle-recorded",
+      "from": "martell",
+      "to": "baratheon",
+      "note": "captured"
+    },
+    {
+      "id": "a2ceeb2a-b561-425b-bcbc-ca41a95948fc",
+      "timestamp": "2026-12-01T14:29:10.582Z",
+      "territory": "castle-black",
+      "action": "battle-recorded",
+      "from": "free-folk",
+      "to": "night-watch",
+      "note": "captured"
+    },
     {
       "id": "3b05129c-3875-406d-a5a1-07445662f00c",
       "timestamp": "2026-11-30T16:47:08.856Z",
@@ -404,6 +440,90 @@
       "holderBefore": "bolton",
       "holderAfter": "stark",
       "note": "Ser Ryzus: \n\"Gulong ng buhay, Minsan Ikaw Ang nasa ilalim, pero bukas nasa ibabaw naman\""
+    },
+    {
+      "id": "4bc6091c-49ca-46c8-a863-c19d4729f400",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "castle-black",
+      "attacker": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "defender": {
+        "faction": "night-watch",
+        "players": [
+          "Jonathan L."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "night-watch",
+      "holderAfter": "free-folk",
+      "note": "Cerlene: \"pre. Bespren kita. Di kita kayang saktan, pre (nanalo ng one point)\""
+    },
+    {
+      "id": "eee0321e-644b-4169-993c-3f445a1869e5",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "dragonstone",
+      "attacker": {
+        "faction": "martell",
+        "players": [
+          "Richie K."
+        ]
+      },
+      "defender": {
+        "faction": "baratheon",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "baratheon",
+      "holderAfter": "martell",
+      "note": "Richie:\n\"Lolo mo kalbo\""
+    },
+    {
+      "id": "014d6022-152d-42bd-8511-99a3f92990a0",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "castle-black",
+      "attacker": {
+        "faction": "night-watch",
+        "players": [
+          "Pope L."
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "repelled",
+      "holderBefore": "free-folk",
+      "holderAfter": "free-folk",
+      "note": "Cerlene:\n\"Balik ko yung wall pero kiss muna\""
+    },
+    {
+      "id": "fbefb2f6-2ac1-499e-b8ef-0a3231c3dc7b",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "goldengrove",
+      "attacker": {
+        "faction": "night-watch",
+        "players": [
+          "Jonathan L."
+        ]
+      },
+      "defender": {
+        "faction": "tyrell",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "tyrell",
+      "holderAfter": "night-watch",
+      "note": "Jon: \"Kht elephanty, di ako papatibag (1 wound left)\""
     }
   ]
 }
