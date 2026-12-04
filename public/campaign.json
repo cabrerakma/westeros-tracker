@@ -224,6 +224,15 @@
   ],
   "log": [
     {
+      "id": "4d95469d-2ef0-4a52-b94e-d841ba97d013",
+      "timestamp": "2026-12-04T02:32:30.673Z",
+      "territory": "braavos",
+      "action": "battle-recorded",
+      "from": "brotherhood",
+      "to": "free-folk",
+      "note": "repelled"
+    },
+    {
       "id": "f3d43932-7453-4ae2-9194-2f94015d198c",
       "timestamp": "2026-12-01T14:34:32.723Z",
       "territory": "goldengrove",
@@ -524,6 +533,27 @@
       "holderBefore": "tyrell",
       "holderAfter": "night-watch",
       "note": "Jon: \"Kht elephanty, di ako papatibag (1 wound left)\""
+    },
+    {
+      "id": "12828aa1-5d18-4501-a7fd-175d34bc9c9f",
+      "timestamp": "2026-12-04T04:00:00.000Z",
+      "territory": "braavos",
+      "attacker": {
+        "faction": "brotherhood",
+        "players": [
+          "Ian B."
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "repelled",
+      "holderBefore": "free-folk",
+      "holderAfter": "free-folk",
+      "note": "krizzybear19: \"puny god (rhllor)\""
     }
   ]
 }
