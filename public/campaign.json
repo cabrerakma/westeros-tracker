@@ -48,7 +48,7 @@
       "holder": "stark"
     },
     "harrenhal": {
-      "holder": "stark"
+      "holder": "brotherhood"
     },
     "raventree-hall": {
       "holder": "stark"
@@ -223,6 +223,24 @@
     }
   ],
   "log": [
+    {
+      "id": "06baa370-4b31-41f1-af2e-0366cb3c6b8d",
+      "timestamp": "2026-12-05T00:24:54.359Z",
+      "territory": "pentos",
+      "action": "battle-recorded",
+      "from": "targaryen",
+      "to": "free-folk",
+      "note": "repelled"
+    },
+    {
+      "id": "974747e5-e7e1-459d-9fe9-817782da5f1a",
+      "timestamp": "2026-12-05T00:22:45.476Z",
+      "territory": "harrenhal",
+      "action": "battle-recorded",
+      "from": "brotherhood",
+      "to": "stark",
+      "note": "captured"
+    },
     {
       "id": "4d95469d-2ef0-4a52-b94e-d841ba97d013",
       "timestamp": "2026-12-04T02:32:30.673Z",
@@ -554,6 +572,48 @@
       "holderBefore": "free-folk",
       "holderAfter": "free-folk",
       "note": "krizzybear19: \"puny god (rhllor)\""
+    },
+    {
+      "id": "86c75470-b701-4ebd-afac-9f47fe894f70",
+      "timestamp": "2026-12-05T04:00:00.000Z",
+      "territory": "harrenhal",
+      "attacker": {
+        "faction": "brotherhood",
+        "players": [
+          "Ian B."
+        ]
+      },
+      "defender": {
+        "faction": "stark",
+        "players": [
+          "Edrich L."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "stark",
+      "holderAfter": "brotherhood",
+      "note": "Ian B: \"Andito na si Bong Revilla\""
+    },
+    {
+      "id": "79acc6a4-514c-4547-99f0-4847716c170c",
+      "timestamp": "2026-12-05T04:00:00.000Z",
+      "territory": "pentos",
+      "attacker": {
+        "faction": "targaryen",
+        "players": [
+          "J-sheesh"
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "repelled",
+      "holderBefore": "free-folk",
+      "holderAfter": "free-folk",
+      "note": "Doc: \"Kiss muna bago ko balik Pentos\""
     }
   ]
 }
