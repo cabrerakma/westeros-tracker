@@ -54,7 +54,7 @@
       "holder": "stark"
     },
     "casterly-rock": {
-      "holder": "lannister"
+      "holder": "bolton"
     },
     "golden-tooth": {
       "holder": "baratheon"
@@ -63,7 +63,7 @@
       "holder": "lannister"
     },
     "ashemark": {
-      "holder": "bolton"
+      "holder": "martell"
     },
     "pyke": {
       "holder": "greyjoy"
@@ -84,7 +84,7 @@
       "holder": "tyrell"
     },
     "goldengrove": {
-      "holder": "night-watch"
+      "holder": "martell"
     },
     "horn-hill": {
       "holder": "tyrell"
@@ -223,6 +223,33 @@
     }
   ],
   "log": [
+    {
+      "id": "5e347310-1e0f-4712-87aa-5a64088968a7",
+      "timestamp": "2026-12-08T12:49:10.204Z",
+      "territory": "goldengrove",
+      "action": "battle-recorded",
+      "from": "martell",
+      "to": "night-watch",
+      "note": "captured"
+    },
+    {
+      "id": "822f1842-43b5-4b5e-aa88-2b971b56f28d",
+      "timestamp": "2026-12-08T12:45:25.055Z",
+      "territory": "ashemark",
+      "action": "battle-recorded",
+      "from": "martell",
+      "to": "bolton",
+      "note": "captured"
+    },
+    {
+      "id": "a91ca165-554b-43aa-b303-0e95fe2cf103",
+      "timestamp": "2026-12-08T12:40:02.497Z",
+      "territory": "casterly-rock",
+      "action": "battle-recorded",
+      "from": "bolton",
+      "to": "lannister",
+      "note": "captured"
+    },
     {
       "id": "06baa370-4b31-41f1-af2e-0366cb3c6b8d",
       "timestamp": "2026-12-05T00:24:54.359Z",
@@ -614,6 +641,69 @@
       "holderBefore": "free-folk",
       "holderAfter": "free-folk",
       "note": "Doc: \"Kiss muna bago ko balik Pentos\""
+    },
+    {
+      "id": "5b41d04b-5bad-4a93-9fe3-3e75d0f769c1",
+      "timestamp": "2026-12-08T04:00:00.000Z",
+      "territory": "casterly-rock",
+      "attacker": {
+        "faction": "bolton",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "defender": {
+        "faction": "lannister",
+        "players": [
+          "Edrich L."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "lannister",
+      "holderAfter": "bolton",
+      "note": "Steelshanks to Tywin:\n\"Here's your son, m'lord. Some assembly required.\""
+    },
+    {
+      "id": "aa168414-39c2-4551-b847-5f09299ff15e",
+      "timestamp": "2026-12-08T04:00:00.000Z",
+      "territory": "ashemark",
+      "attacker": {
+        "faction": "martell",
+        "players": [
+          "Richie K."
+        ]
+      },
+      "defender": {
+        "faction": "bolton",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "bolton",
+      "holderAfter": "martell",
+      "note": "Darkstart to Steelshanks:\n\n\"I am of the night. You are of the ankle.\""
+    },
+    {
+      "id": "f1ff168e-6505-428f-9030-c9f18447f3ef",
+      "timestamp": "2026-12-08T04:00:00.000Z",
+      "territory": "goldengrove",
+      "attacker": {
+        "faction": "martell",
+        "players": [
+          "Richie K."
+        ]
+      },
+      "defender": {
+        "faction": "night-watch",
+        "players": [
+          "Juan Niyebe"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "night-watch",
+      "holderAfter": "martell",
+      "note": "Arianne to Jon Snow: \"Ligaya ang itawag mo sa akin, Juan Niyebe\""
     }
   ]
 }
