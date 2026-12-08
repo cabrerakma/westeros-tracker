@@ -224,6 +224,24 @@
   ],
   "log": [
     {
+      "id": "0dbfeed2-ae03-423c-be6e-04e3e65175d5",
+      "timestamp": "2026-12-08T12:58:44.853Z",
+      "territory": "casterly-rock",
+      "action": "battle-edited",
+      "from": "bolton",
+      "to": "lannister",
+      "note": "captured"
+    },
+    {
+      "id": "6a499439-0e3f-4b94-9292-78e1c688a059",
+      "timestamp": "2026-12-08T12:57:40.791Z",
+      "territory": "golden-tooth",
+      "action": "battle-recorded",
+      "from": "night-watch",
+      "to": "baratheon",
+      "note": "repelled"
+    },
+    {
       "id": "5e347310-1e0f-4712-87aa-5a64088968a7",
       "timestamp": "2026-12-08T12:49:10.204Z",
       "territory": "goldengrove",
@@ -661,7 +679,7 @@
       "outcome": "captured",
       "holderBefore": "lannister",
       "holderAfter": "bolton",
-      "note": "Steelshanks to Tywin:\n\"Here's your son, m'lord. Some assembly required.\""
+      "note": "Steelshanks to Gregor:\n\"Malaki ka lang, pero mas mahaba sandata ko..\""
     },
     {
       "id": "aa168414-39c2-4551-b847-5f09299ff15e",
@@ -704,6 +722,27 @@
       "holderBefore": "night-watch",
       "holderAfter": "martell",
       "note": "Arianne to Jon Snow: \"Ligaya ang itawag mo sa akin, Juan Niyebe\""
+    },
+    {
+      "id": "a9d786bd-3768-4c67-af44-9acca542aa37",
+      "timestamp": "2026-12-08T04:00:00.000Z",
+      "territory": "golden-tooth",
+      "attacker": {
+        "faction": "night-watch",
+        "players": [
+          "Jean F."
+        ]
+      },
+      "defender": {
+        "faction": "baratheon",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "outcome": "repelled",
+      "holderBefore": "baratheon",
+      "holderAfter": "baratheon",
+      "note": "-mas maganda buhok ko (stannis)"
     }
   ]
 }
