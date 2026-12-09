@@ -1,0 +1,808 @@
+{
+  "version": 1,
+  "scenarioId": "war-of-five-kings",
+  "territories": {
+    "haunted-forest": {
+      "holder": "free-folk"
+    },
+    "frostfangs": {
+      "holder": "free-folk"
+    },
+    "hardhome": {
+      "holder": "free-folk"
+    },
+    "castle-black": {
+      "holder": "free-folk"
+    },
+    "last-hearth": {
+      "holder": "free-folk"
+    },
+    "karhold": {
+      "holder": "stark"
+    },
+    "bear-island": {
+      "holder": "stark"
+    },
+    "deepwood-motte": {
+      "holder": "stark"
+    },
+    "winterfell": {
+      "holder": "stark"
+    },
+    "dreadfort": {
+      "holder": "stark"
+    },
+    "white-harbor": {
+      "holder": "stark"
+    },
+    "moat-cailin": {
+      "holder": "stark"
+    },
+    "the-twins": {
+      "holder": "stark"
+    },
+    "seagard": {
+      "holder": "stark"
+    },
+    "riverrun": {
+      "holder": "stark"
+    },
+    "harrenhal": {
+      "holder": "brotherhood"
+    },
+    "raventree-hall": {
+      "holder": "stark"
+    },
+    "casterly-rock": {
+      "holder": "greyjoy"
+    },
+    "golden-tooth": {
+      "holder": "baratheon"
+    },
+    "the-crag": {
+      "holder": "lannister"
+    },
+    "ashemark": {
+      "holder": "martell"
+    },
+    "pyke": {
+      "holder": "greyjoy"
+    },
+    "harlaw": {
+      "holder": "greyjoy"
+    },
+    "kings-landing": {
+      "holder": "targaryen"
+    },
+    "dragonstone": {
+      "holder": "martell"
+    },
+    "duskendale": {
+      "holder": "lannister"
+    },
+    "highgarden": {
+      "holder": "tyrell"
+    },
+    "goldengrove": {
+      "holder": "martell"
+    },
+    "horn-hill": {
+      "holder": "tyrell"
+    },
+    "oldtown": {
+      "holder": "tyrell"
+    },
+    "the-arbor": {
+      "holder": "tyrell"
+    },
+    "brightwater-keep": {
+      "holder": "tyrell"
+    },
+    "storms-end": {
+      "holder": "tyrell"
+    },
+    "bronzegate": {
+      "holder": "tyrell"
+    },
+    "nightsong": {
+      "holder": "tyrell"
+    },
+    "tarth": {
+      "holder": "tyrell"
+    },
+    "yronwood": {
+      "holder": "martell"
+    },
+    "sunspear": {
+      "holder": "martell"
+    },
+    "starfall": {
+      "holder": "martell"
+    },
+    "hellholt": {
+      "holder": "martell"
+    },
+    "pentos": {
+      "holder": "free-folk"
+    },
+    "braavos": {
+      "holder": "free-folk"
+    }
+  },
+  "factions": [
+    {
+      "id": "stark",
+      "name": "House Stark",
+      "color": "#8FA3B0",
+      "glyph": "wolf",
+      "isPlayer": true
+    },
+    {
+      "id": "lannister",
+      "name": "House Lannister",
+      "color": "#B3261E",
+      "glyph": "lion",
+      "isPlayer": true
+    },
+    {
+      "id": "baratheon",
+      "name": "House Baratheon",
+      "color": "#E0B020",
+      "glyph": "stag",
+      "isPlayer": true
+    },
+    {
+      "id": "targaryen",
+      "name": "House Targaryen",
+      "color": "#6A1B4D",
+      "glyph": "dragon",
+      "isPlayer": true
+    },
+    {
+      "id": "greyjoy",
+      "name": "House Greyjoy",
+      "color": "#1E3A4C",
+      "glyph": "kraken",
+      "isPlayer": true
+    },
+    {
+      "id": "tyrell",
+      "name": "House Tyrell",
+      "color": "#3E8E3E",
+      "glyph": "rose",
+      "isPlayer": true
+    },
+    {
+      "id": "martell",
+      "name": "House Martell",
+      "color": "#E4731C",
+      "glyph": "sun-spear",
+      "isPlayer": true
+    },
+    {
+      "id": "night-watch",
+      "name": "Night's Watch",
+      "color": "#2B2B2B",
+      "glyph": "crossed-swords",
+      "isPlayer": false
+    },
+    {
+      "id": "free-folk",
+      "name": "Free Folk",
+      "color": "#A58B5B",
+      "glyph": "horned-skull",
+      "isPlayer": false
+    },
+    {
+      "id": "bolton",
+      "name": "House Bolton",
+      "color": "#F0B8C8",
+      "glyph": "flayed-man",
+      "isPlayer": false
+    },
+    {
+      "id": "brotherhood",
+      "name": "Brotherhood without Banners",
+      "color": "#6B4A2B",
+      "glyph": "flaming-sword",
+      "isPlayer": false
+    },
+    {
+      "id": "mercenaries",
+      "name": "Neutrals (Mercenaries)",
+      "color": "#7C7C3A",
+      "glyph": "coin-dagger",
+      "isPlayer": false
+    },
+    {
+      "id": "neutral",
+      "name": "Unclaimed",
+      "color": "#E8DCC0",
+      "glyph": "none",
+      "isPlayer": false
+    }
+  ],
+  "log": [
+    {
+      "id": "aada68b3-0687-4f96-84e0-01f91b7e5b7f",
+      "timestamp": "2026-12-09T16:35:58.566Z",
+      "territory": "kings-landing",
+      "action": "battle-recorded",
+      "from": "targaryen",
+      "to": "lannister",
+      "note": "captured"
+    },
+    {
+      "id": "dffecc0b-a408-424b-bf40-4f1f69b9e15f",
+      "timestamp": "2026-12-09T16:34:08.138Z",
+      "territory": "casterly-rock",
+      "action": "battle-recorded",
+      "from": "greyjoy",
+      "to": "bolton",
+      "note": "captured"
+    },
+    {
+      "id": "0dbfeed2-ae03-423c-be6e-04e3e65175d5",
+      "timestamp": "2026-12-08T12:58:44.853Z",
+      "territory": "casterly-rock",
+      "action": "battle-edited",
+      "from": "bolton",
+      "to": "lannister",
+      "note": "captured"
+    },
+    {
+      "id": "6a499439-0e3f-4b94-9292-78e1c688a059",
+      "timestamp": "2026-12-08T12:57:40.791Z",
+      "territory": "golden-tooth",
+      "action": "battle-recorded",
+      "from": "night-watch",
+      "to": "baratheon",
+      "note": "repelled"
+    },
+    {
+      "id": "5e347310-1e0f-4712-87aa-5a64088968a7",
+      "timestamp": "2026-12-08T12:49:10.204Z",
+      "territory": "goldengrove",
+      "action": "battle-recorded",
+      "from": "martell",
+      "to": "night-watch",
+      "note": "captured"
+    },
+    {
+      "id": "822f1842-43b5-4b5e-aa88-2b971b56f28d",
+      "timestamp": "2026-12-08T12:45:25.055Z",
+      "territory": "ashemark",
+      "action": "battle-recorded",
+      "from": "martell",
+      "to": "bolton",
+      "note": "captured"
+    },
+    {
+      "id": "a91ca165-554b-43aa-b303-0e95fe2cf103",
+      "timestamp": "2026-12-08T12:40:02.497Z",
+      "territory": "casterly-rock",
+      "action": "battle-recorded",
+      "from": "bolton",
+      "to": "lannister",
+      "note": "captured"
+    },
+    {
+      "id": "06baa370-4b31-41f1-af2e-0366cb3c6b8d",
+      "timestamp": "2026-12-05T00:24:54.359Z",
+      "territory": "pentos",
+      "action": "battle-recorded",
+      "from": "targaryen",
+      "to": "free-folk",
+      "note": "repelled"
+    },
+    {
+      "id": "974747e5-e7e1-459d-9fe9-817782da5f1a",
+      "timestamp": "2026-12-05T00:22:45.476Z",
+      "territory": "harrenhal",
+      "action": "battle-recorded",
+      "from": "brotherhood",
+      "to": "stark",
+      "note": "captured"
+    },
+    {
+      "id": "4d95469d-2ef0-4a52-b94e-d841ba97d013",
+      "timestamp": "2026-12-04T02:32:30.673Z",
+      "territory": "braavos",
+      "action": "battle-recorded",
+      "from": "brotherhood",
+      "to": "free-folk",
+      "note": "repelled"
+    },
+    {
+      "id": "f3d43932-7453-4ae2-9194-2f94015d198c",
+      "timestamp": "2026-12-01T14:34:32.723Z",
+      "territory": "goldengrove",
+      "action": "battle-recorded",
+      "from": "night-watch",
+      "to": "tyrell",
+      "note": "captured"
+    },
+    {
+      "id": "2aace564-6e8e-4a70-9201-11190962ddb0",
+      "timestamp": "2026-12-01T14:32:30.780Z",
+      "territory": "castle-black",
+      "action": "battle-recorded",
+      "from": "night-watch",
+      "to": "free-folk",
+      "note": "repelled"
+    },
+    {
+      "id": "720f0207-b629-4622-8673-a0943b3fbec6",
+      "timestamp": "2026-12-01T14:30:35.571Z",
+      "territory": "dragonstone",
+      "action": "battle-recorded",
+      "from": "martell",
+      "to": "baratheon",
+      "note": "captured"
+    },
+    {
+      "id": "a2ceeb2a-b561-425b-bcbc-ca41a95948fc",
+      "timestamp": "2026-12-01T14:29:10.582Z",
+      "territory": "castle-black",
+      "action": "battle-recorded",
+      "from": "free-folk",
+      "to": "night-watch",
+      "note": "captured"
+    },
+    {
+      "id": "3b05129c-3875-406d-a5a1-07445662f00c",
+      "timestamp": "2026-11-30T16:47:08.856Z",
+      "territory": "dreadfort",
+      "action": "battle-recorded",
+      "from": "stark",
+      "to": "bolton",
+      "note": "captured"
+    },
+    {
+      "id": "9d20fae5-9b9f-4169-ae5f-65b383e814e1",
+      "timestamp": "2026-11-30T16:22:24.835Z",
+      "territory": "golden-tooth",
+      "action": "battle-recorded",
+      "from": "baratheon",
+      "to": "lannister",
+      "note": "captured"
+    },
+    {
+      "id": "6ecdc78b-fdf2-4890-a750-5b88b1af4bec",
+      "timestamp": "2026-11-30T12:47:56.522Z",
+      "territory": "ashemark",
+      "action": "battle-recorded",
+      "from": "bolton",
+      "to": "lannister",
+      "note": "captured"
+    },
+    {
+      "id": "7ca36206-bbfa-46ba-9493-c587336f9bb3",
+      "timestamp": "2026-11-30T08:52:04.199Z",
+      "territory": "last-hearth",
+      "action": "battle-recorded",
+      "from": "free-folk",
+      "to": "stark",
+      "note": "captured"
+    },
+    {
+      "id": "39512a0c-b00a-4487-b8b5-e2166dd89056",
+      "timestamp": "2026-11-30T08:49:11.866Z",
+      "territory": "pentos",
+      "action": "battle-recorded",
+      "from": "free-folk",
+      "to": "targaryen",
+      "note": "captured"
+    },
+    {
+      "id": "6003d8dc-98df-4cd4-92ea-dead7bd291c2",
+      "timestamp": "2026-11-25T01:32:16.022Z",
+      "territory": "braavos",
+      "action": "battle-recorded",
+      "from": "free-folk",
+      "to": "targaryen",
+      "note": "captured"
+    }
+  ],
+  "battles": [
+    {
+      "id": "0431925c-d12b-49a8-9462-257df01f1b28",
+      "timestamp": "2026-11-24T04:00:00.000Z",
+      "territory": "braavos",
+      "attacker": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "defender": {
+        "faction": "targaryen",
+        "players": [
+          "J-sheesh"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "targaryen",
+      "holderAfter": "free-folk",
+      "note": "Styr, Magnar of Thenn, took Braavos. Eat shit, lizard lords."
+    },
+    {
+      "id": "23de499b-fe2f-45a9-a9b8-d1ceed5a27ec",
+      "timestamp": "2026-11-30T04:00:00.000Z",
+      "territory": "pentos",
+      "attacker": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "defender": {
+        "faction": "targaryen",
+        "players": [
+          "Khal Sanio"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "targaryen",
+      "holderAfter": "free-folk",
+      "note": "Doc to Sani:\n\"Mahinang nilalang\""
+    },
+    {
+      "id": "d7a7fc5d-f6a6-4c78-915d-1f2771258bb7",
+      "timestamp": "2026-11-30T04:00:00.000Z",
+      "territory": "last-hearth",
+      "attacker": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "defender": {
+        "faction": "stark",
+        "players": [
+          "Ser Ryzus"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "stark",
+      "holderAfter": "free-folk",
+      "note": "Doc to Cy:\n\"Asan to the last mo ngayon?\""
+    },
+    {
+      "id": "b8009e17-b753-4ed5-9bec-da53145a4605",
+      "timestamp": "2026-11-30T04:00:00.000Z",
+      "territory": "ashemark",
+      "attacker": {
+        "faction": "bolton",
+        "players": [
+          "kabaongstyle"
+        ]
+      },
+      "defender": {
+        "faction": "lannister",
+        "players": [
+          "Tyler NPC"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "lannister",
+      "holderAfter": "bolton",
+      "note": "Murahin ko nalang tatay mo"
+    },
+    {
+      "id": "cb0bd767-bd98-4059-90d7-61380eb0301c",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "golden-tooth",
+      "attacker": {
+        "faction": "baratheon",
+        "players": [
+          "Mong"
+        ]
+      },
+      "defender": {
+        "faction": "lannister",
+        "players": [
+          "Tyler NPC"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "lannister",
+      "holderAfter": "baratheon",
+      "note": "Mong: Walang Overrun dito, OVERKILL lang!"
+    },
+    {
+      "id": "4da66d0c-7b24-4c4a-8f18-9cd938bb8118",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "dreadfort",
+      "attacker": {
+        "faction": "stark",
+        "players": [
+          "Ser Ryzus"
+        ]
+      },
+      "defender": {
+        "faction": "bolton",
+        "players": [
+          "kabaongstyle"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "bolton",
+      "holderAfter": "stark",
+      "note": "Ser Ryzus: \n\"Gulong ng buhay, Minsan Ikaw Ang nasa ilalim, pero bukas nasa ibabaw naman\""
+    },
+    {
+      "id": "4bc6091c-49ca-46c8-a863-c19d4729f400",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "castle-black",
+      "attacker": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "defender": {
+        "faction": "night-watch",
+        "players": [
+          "Jonathan L."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "night-watch",
+      "holderAfter": "free-folk",
+      "note": "Cerlene: \"pre. Bespren kita. Di kita kayang saktan, pre (nanalo ng one point)\""
+    },
+    {
+      "id": "eee0321e-644b-4169-993c-3f445a1869e5",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "dragonstone",
+      "attacker": {
+        "faction": "martell",
+        "players": [
+          "Richie K."
+        ]
+      },
+      "defender": {
+        "faction": "baratheon",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "baratheon",
+      "holderAfter": "martell",
+      "note": "Richie:\n\"Lolo mo kalbo\""
+    },
+    {
+      "id": "014d6022-152d-42bd-8511-99a3f92990a0",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "castle-black",
+      "attacker": {
+        "faction": "night-watch",
+        "players": [
+          "Pope L."
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "repelled",
+      "holderBefore": "free-folk",
+      "holderAfter": "free-folk",
+      "note": "Cerlene:\n\"Balik ko yung wall pero kiss muna\""
+    },
+    {
+      "id": "fbefb2f6-2ac1-499e-b8ef-0a3231c3dc7b",
+      "timestamp": "2026-12-01T04:00:00.000Z",
+      "territory": "goldengrove",
+      "attacker": {
+        "faction": "night-watch",
+        "players": [
+          "Jonathan L."
+        ]
+      },
+      "defender": {
+        "faction": "tyrell",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "tyrell",
+      "holderAfter": "night-watch",
+      "note": "Jon: \"Kht elephanty, di ako papatibag (1 wound left)\""
+    },
+    {
+      "id": "12828aa1-5d18-4501-a7fd-175d34bc9c9f",
+      "timestamp": "2026-12-04T04:00:00.000Z",
+      "territory": "braavos",
+      "attacker": {
+        "faction": "brotherhood",
+        "players": [
+          "Ian B."
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "repelled",
+      "holderBefore": "free-folk",
+      "holderAfter": "free-folk",
+      "note": "krizzybear19: \"puny god (rhllor)\""
+    },
+    {
+      "id": "86c75470-b701-4ebd-afac-9f47fe894f70",
+      "timestamp": "2026-12-05T04:00:00.000Z",
+      "territory": "harrenhal",
+      "attacker": {
+        "faction": "brotherhood",
+        "players": [
+          "Ian B."
+        ]
+      },
+      "defender": {
+        "faction": "stark",
+        "players": [
+          "Edrich L."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "stark",
+      "holderAfter": "brotherhood",
+      "note": "Ian B: \"Andito na si Bong Revilla\""
+    },
+    {
+      "id": "79acc6a4-514c-4547-99f0-4847716c170c",
+      "timestamp": "2026-12-05T04:00:00.000Z",
+      "territory": "pentos",
+      "attacker": {
+        "faction": "targaryen",
+        "players": [
+          "J-sheesh"
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "repelled",
+      "holderBefore": "free-folk",
+      "holderAfter": "free-folk",
+      "note": "Doc: \"Kiss muna bago ko balik Pentos\""
+    },
+    {
+      "id": "5b41d04b-5bad-4a93-9fe3-3e75d0f769c1",
+      "timestamp": "2026-12-08T04:00:00.000Z",
+      "territory": "casterly-rock",
+      "attacker": {
+        "faction": "bolton",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "defender": {
+        "faction": "lannister",
+        "players": [
+          "Edrich L."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "lannister",
+      "holderAfter": "bolton",
+      "note": "Steelshanks to Gregor:\n\"Malaki ka lang, pero mas mahaba sandata ko..\""
+    },
+    {
+      "id": "aa168414-39c2-4551-b847-5f09299ff15e",
+      "timestamp": "2026-12-08T04:00:00.000Z",
+      "territory": "ashemark",
+      "attacker": {
+        "faction": "martell",
+        "players": [
+          "Richie K."
+        ]
+      },
+      "defender": {
+        "faction": "bolton",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "bolton",
+      "holderAfter": "martell",
+      "note": "Darkstar to Steelshanks:\n\n\"I am of the night. You are of the ankle.\""
+    },
+    {
+      "id": "f1ff168e-6505-428f-9030-c9f18447f3ef",
+      "timestamp": "2026-12-08T04:00:00.000Z",
+      "territory": "goldengrove",
+      "attacker": {
+        "faction": "martell",
+        "players": [
+          "Richie K."
+        ]
+      },
+      "defender": {
+        "faction": "night-watch",
+        "players": [
+          "Juan Niyebe"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "night-watch",
+      "holderAfter": "martell",
+      "note": "Arianne to Jon Snow: \"Ligaya ang itawag mo sa akin, Juan Niyebe\""
+    },
+    {
+      "id": "a9d786bd-3768-4c67-af44-9acca542aa37",
+      "timestamp": "2026-12-08T04:00:00.000Z",
+      "territory": "golden-tooth",
+      "attacker": {
+        "faction": "night-watch",
+        "players": [
+          "Jean F."
+        ]
+      },
+      "defender": {
+        "faction": "baratheon",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "outcome": "repelled",
+      "holderBefore": "baratheon",
+      "holderAfter": "baratheon",
+      "note": "-mas maganda buhok ko (stannis)"
+    },
+    {
+      "id": "d5120084-5e7c-4a21-b456-495d811fa7a1",
+      "timestamp": "2026-12-10T04:00:00.000Z",
+      "territory": "casterly-rock",
+      "attacker": {
+        "faction": "greyjoy",
+        "players": [
+          "Asha"
+        ]
+      },
+      "defender": {
+        "faction": "bolton",
+        "players": [
+          "Ramsay"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "bolton",
+      "holderAfter": "greyjoy",
+      "note": "\"wala mang sausage, may squid balls pa dn si reek greyjoy\""
+    },
+    {
+      "id": "0ebc72b3-b0c2-4a81-8619-cfbfde8b2234",
+      "timestamp": "2026-12-10T04:00:00.000Z",
+      "territory": "kings-landing",
+      "attacker": {
+        "faction": "targaryen",
+        "players": [
+          "Barristan Selmy (Mikey)"
+        ]
+      },
+      "defender": {
+        "faction": "lannister",
+        "players": [
+          "Gregor Clegane"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "lannister",
+      "holderAfter": "targaryen",
+      "note": "\"For Queen Daenerys!\""
+    }
+  ]
+}

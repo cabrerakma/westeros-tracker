@@ -54,7 +54,7 @@
       "holder": "stark"
     },
     "casterly-rock": {
-      "holder": "bolton"
+      "holder": "greyjoy"
     },
     "golden-tooth": {
       "holder": "baratheon"
@@ -72,7 +72,7 @@
       "holder": "greyjoy"
     },
     "kings-landing": {
-      "holder": "lannister"
+      "holder": "targaryen"
     },
     "dragonstone": {
       "holder": "martell"
@@ -223,6 +223,24 @@
     }
   ],
   "log": [
+    {
+      "id": "aada68b3-0687-4f96-84e0-01f91b7e5b7f",
+      "timestamp": "2026-12-09T16:35:58.566Z",
+      "territory": "kings-landing",
+      "action": "battle-recorded",
+      "from": "targaryen",
+      "to": "lannister",
+      "note": "captured"
+    },
+    {
+      "id": "dffecc0b-a408-424b-bf40-4f1f69b9e15f",
+      "timestamp": "2026-12-09T16:34:08.138Z",
+      "territory": "casterly-rock",
+      "action": "battle-recorded",
+      "from": "greyjoy",
+      "to": "bolton",
+      "note": "captured"
+    },
     {
       "id": "0dbfeed2-ae03-423c-be6e-04e3e65175d5",
       "timestamp": "2026-12-08T12:58:44.853Z",
@@ -743,6 +761,48 @@
       "holderBefore": "baratheon",
       "holderAfter": "baratheon",
       "note": "-mas maganda buhok ko (stannis)"
+    },
+    {
+      "id": "d5120084-5e7c-4a21-b456-495d811fa7a1",
+      "timestamp": "2026-12-10T04:00:00.000Z",
+      "territory": "casterly-rock",
+      "attacker": {
+        "faction": "greyjoy",
+        "players": [
+          "Asha"
+        ]
+      },
+      "defender": {
+        "faction": "bolton",
+        "players": [
+          "Ramsay"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "bolton",
+      "holderAfter": "greyjoy",
+      "note": "\"wala mang sausage, may squid balls pa dn si reek greyjoy\""
+    },
+    {
+      "id": "0ebc72b3-b0c2-4a81-8619-cfbfde8b2234",
+      "timestamp": "2026-12-10T04:00:00.000Z",
+      "territory": "kings-landing",
+      "attacker": {
+        "faction": "targaryen",
+        "players": [
+          "Barristan Selmy (Mikey)"
+        ]
+      },
+      "defender": {
+        "faction": "lannister",
+        "players": [
+          "Gregor Clegane"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "lannister",
+      "holderAfter": "targaryen",
+      "note": "\"For Queen Daenerys!\""
     }
   ]
 }
