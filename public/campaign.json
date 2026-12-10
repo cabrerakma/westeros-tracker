@@ -15,7 +15,7 @@
       "holder": "free-folk"
     },
     "last-hearth": {
-      "holder": "free-folk"
+      "holder": "greyjoy"
     },
     "karhold": {
       "holder": "stark"
@@ -90,7 +90,7 @@
       "holder": "tyrell"
     },
     "oldtown": {
-      "holder": "tyrell"
+      "holder": "greyjoy"
     },
     "the-arbor": {
       "holder": "tyrell"
@@ -126,7 +126,7 @@
       "holder": "free-folk"
     },
     "braavos": {
-      "holder": "free-folk"
+      "holder": "martell"
     }
   },
   "factions": [
@@ -223,6 +223,33 @@
     }
   ],
   "log": [
+    {
+      "id": "eaf55389-dafd-4056-80c9-7ea5cc0f4ed3",
+      "timestamp": "2026-12-10T15:42:08.511Z",
+      "territory": "oldtown",
+      "action": "battle-recorded",
+      "from": "greyjoy",
+      "to": "tyrell",
+      "note": "captured"
+    },
+    {
+      "id": "c6a020ac-9d5c-47c1-ba6b-1e9a078a71fc",
+      "timestamp": "2026-12-10T15:40:18.347Z",
+      "territory": "last-hearth",
+      "action": "battle-recorded",
+      "from": "greyjoy",
+      "to": "free-folk",
+      "note": "captured"
+    },
+    {
+      "id": "79b07236-a046-496d-baf9-18c4b8188660",
+      "timestamp": "2026-12-10T15:39:14.954Z",
+      "territory": "braavos",
+      "action": "battle-recorded",
+      "from": "martell",
+      "to": "free-folk",
+      "note": "captured"
+    },
     {
       "id": "aada68b3-0687-4f96-84e0-01f91b7e5b7f",
       "timestamp": "2026-12-09T16:35:58.566Z",
@@ -803,6 +830,69 @@
       "holderBefore": "lannister",
       "holderAfter": "targaryen",
       "note": "\"For Queen Daenerys!\""
+    },
+    {
+      "id": "4201568e-396c-421d-939d-45f2806fc6fc",
+      "timestamp": "2026-12-10T04:00:00.000Z",
+      "territory": "braavos",
+      "attacker": {
+        "faction": "martell",
+        "players": [
+          "Matt C."
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "free-folk",
+      "holderAfter": "martell",
+      "note": "Matt C: \"Forfeit the game before somebody else takes you out of the frame.\""
+    },
+    {
+      "id": "dd5a7aeb-5be2-41a5-84f0-82b68843e750",
+      "timestamp": "2026-12-10T04:00:00.000Z",
+      "territory": "last-hearth",
+      "attacker": {
+        "faction": "greyjoy",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "free-folk",
+      "holderAfter": "greyjoy",
+      "note": "\"asha you, mas masarap squid balls ko sa cat siopao mo\""
+    },
+    {
+      "id": "16e5ca96-f15d-4a19-b5ae-777fb24082de",
+      "timestamp": "2026-12-10T04:00:00.000Z",
+      "territory": "oldtown",
+      "attacker": {
+        "faction": "greyjoy",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "defender": {
+        "faction": "tyrell",
+        "players": [
+          "Renly B."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "tyrell",
+      "holderAfter": "greyjoy",
+      "note": "\"You may have overconfidence my overconfident, but I have outsmarted your outsmarting\""
     }
   ]
 }
