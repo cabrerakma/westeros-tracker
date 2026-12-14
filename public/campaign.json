@@ -30,7 +30,7 @@
       "holder": "stark"
     },
     "dreadfort": {
-      "holder": "stark"
+      "holder": "bolton"
     },
     "white-harbor": {
       "holder": "stark"
@@ -223,6 +223,15 @@
     }
   ],
   "log": [
+    {
+      "id": "2a149816-f750-46e8-a01e-154e8cc43aa0",
+      "timestamp": "2026-12-14T15:42:12.605Z",
+      "territory": "dreadfort",
+      "action": "battle-recorded",
+      "from": "bolton",
+      "to": "stark",
+      "note": "captured"
+    },
     {
       "id": "488b02a9-7ef7-44c3-9d80-a00b44999aab",
       "timestamp": "2026-12-14T14:24:37.347Z",
@@ -923,6 +932,27 @@
       "holderBefore": "targaryen",
       "holderAfter": "brotherhood",
       "note": "Kommunista na ang Westeros comrade!"
+    },
+    {
+      "id": "8d2305de-9c49-4afd-85d0-9de3f515d524",
+      "timestamp": "2026-12-14T04:00:00.000Z",
+      "territory": "dreadfort",
+      "attacker": {
+        "faction": "bolton",
+        "players": [
+          "kabaongstyle"
+        ]
+      },
+      "defender": {
+        "faction": "stark",
+        "players": [
+          "Ser Ryzus"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "stark",
+      "holderAfter": "bolton",
+      "note": "LINTIK LANG ANG WALANG GANTI!"
     }
   ]
 }
