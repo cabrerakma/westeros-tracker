@@ -72,7 +72,7 @@
       "holder": "greyjoy"
     },
     "kings-landing": {
-      "holder": "targaryen"
+      "holder": "brotherhood"
     },
     "dragonstone": {
       "holder": "martell"
@@ -223,6 +223,15 @@
     }
   ],
   "log": [
+    {
+      "id": "488b02a9-7ef7-44c3-9d80-a00b44999aab",
+      "timestamp": "2026-12-14T14:24:37.347Z",
+      "territory": "kings-landing",
+      "action": "battle-recorded",
+      "from": "brotherhood",
+      "to": "targaryen",
+      "note": "captured"
+    },
     {
       "id": "eaf55389-dafd-4056-80c9-7ea5cc0f4ed3",
       "timestamp": "2026-12-10T15:42:08.511Z",
@@ -893,6 +902,27 @@
       "holderBefore": "tyrell",
       "holderAfter": "greyjoy",
       "note": "\"You may have overconfidence my overconfident, but I have outsmarted your outsmarting\""
+    },
+    {
+      "id": "c9885b7e-d47c-4bb7-83a7-a0a30629673c",
+      "timestamp": "2026-12-14T04:00:00.000Z",
+      "territory": "kings-landing",
+      "attacker": {
+        "faction": "brotherhood",
+        "players": [
+          "Ian B."
+        ]
+      },
+      "defender": {
+        "faction": "targaryen",
+        "players": [
+          "Myk G."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "targaryen",
+      "holderAfter": "brotherhood",
+      "note": "Kommunista na ang Westeros comrade!"
     }
   ]
 }
