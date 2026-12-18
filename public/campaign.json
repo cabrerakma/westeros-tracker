@@ -84,7 +84,7 @@
       "holder": "tyrell"
     },
     "goldengrove": {
-      "holder": "martell"
+      "holder": "tyrell"
     },
     "horn-hill": {
       "holder": "tyrell"
@@ -223,6 +223,15 @@
     }
   ],
   "log": [
+    {
+      "id": "d51e9bb5-746e-4ae8-ae78-507e763a5762",
+      "timestamp": "2026-12-18T00:38:55.939Z",
+      "territory": "goldengrove",
+      "action": "battle-recorded",
+      "from": "tyrell",
+      "to": "martell",
+      "note": "captured"
+    },
     {
       "id": "2a149816-f750-46e8-a01e-154e8cc43aa0",
       "timestamp": "2026-12-14T15:42:12.605Z",
@@ -953,6 +962,26 @@
       "holderBefore": "stark",
       "holderAfter": "bolton",
       "note": "LINTIK LANG ANG WALANG GANTI!"
+    },
+    {
+      "id": "51a5351d-d3e5-424e-9029-9de90f53ac81",
+      "timestamp": "2026-12-18T04:00:00.000Z",
+      "territory": "goldengrove",
+      "attacker": {
+        "faction": "tyrell",
+        "players": [
+          "Xavier C."
+        ]
+      },
+      "defender": {
+        "faction": "martell",
+        "players": [
+          "Acqa O."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "martell",
+      "holderAfter": "tyrell"
     }
   ]
 }
