@@ -60,7 +60,7 @@
       "holder": "baratheon"
     },
     "the-crag": {
-      "holder": "lannister"
+      "holder": "free-folk"
     },
     "ashemark": {
       "holder": "martell"
@@ -78,7 +78,7 @@
       "holder": "martell"
     },
     "duskendale": {
-      "holder": "lannister"
+      "holder": "targaryen"
     },
     "highgarden": {
       "holder": "tyrell"
@@ -223,6 +223,24 @@
     }
   ],
   "log": [
+    {
+      "id": "af11adcc-420f-4e72-adc3-65870cd5dd97",
+      "timestamp": "2026-12-19T12:54:01.106Z",
+      "territory": "the-crag",
+      "action": "battle-recorded",
+      "from": "free-folk",
+      "to": "lannister",
+      "note": "captured"
+    },
+    {
+      "id": "28e87935-fc1f-4194-b469-a97ee96cd52b",
+      "timestamp": "2026-12-19T12:52:01.234Z",
+      "territory": "duskendale",
+      "action": "battle-recorded",
+      "from": "targaryen",
+      "to": "lannister",
+      "note": "captured"
+    },
     {
       "id": "d51e9bb5-746e-4ae8-ae78-507e763a5762",
       "timestamp": "2026-12-18T00:38:55.939Z",
@@ -982,6 +1000,48 @@
       "outcome": "captured",
       "holderBefore": "martell",
       "holderAfter": "tyrell"
+    },
+    {
+      "id": "ccda1568-7050-4528-9843-7c955b8d9f84",
+      "timestamp": "2026-12-19T04:00:00.000Z",
+      "territory": "duskendale",
+      "attacker": {
+        "faction": "targaryen",
+        "players": [
+          "J-sheesh"
+        ]
+      },
+      "defender": {
+        "faction": "lannister",
+        "players": [
+          "Edrich L."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "lannister",
+      "holderAfter": "targaryen",
+      "note": "The Shavepate has shaved Tywin's beard!"
+    },
+    {
+      "id": "3feb9a45-c64b-404b-825d-55f453f99898",
+      "timestamp": "2026-12-19T04:00:00.000Z",
+      "territory": "the-crag",
+      "attacker": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "defender": {
+        "faction": "lannister",
+        "players": [
+          "Edrich L."
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "lannister",
+      "holderAfter": "free-folk",
+      "note": "May nawawala nanamang batang hamog"
     }
   ]
 }
