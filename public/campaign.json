@@ -78,7 +78,7 @@
       "holder": "martell"
     },
     "duskendale": {
-      "holder": "targaryen"
+      "holder": "greyjoy"
     },
     "highgarden": {
       "holder": "tyrell"
@@ -223,6 +223,24 @@
     }
   ],
   "log": [
+    {
+      "id": "9d76b068-30b4-40c9-b31d-d4bfc1156c92",
+      "timestamp": "2026-12-23T05:01:21.403Z",
+      "territory": "castle-black",
+      "action": "battle-recorded",
+      "from": "night-watch",
+      "to": "free-folk",
+      "note": "repelled"
+    },
+    {
+      "id": "b9fb165f-f053-4cf0-aca7-5bc3b292120e",
+      "timestamp": "2026-12-23T04:59:57.053Z",
+      "territory": "duskendale",
+      "action": "battle-recorded",
+      "from": "greyjoy",
+      "to": "targaryen",
+      "note": "captured"
+    },
     {
       "id": "af11adcc-420f-4e72-adc3-65870cd5dd97",
       "timestamp": "2026-12-19T12:54:01.106Z",
@@ -1042,6 +1060,48 @@
       "holderBefore": "lannister",
       "holderAfter": "free-folk",
       "note": "May nawawala nanamang batang hamog"
+    },
+    {
+      "id": "3a18cad2-6580-4b1d-a53b-bebf9eb40870",
+      "timestamp": "2026-12-23T04:00:00.000Z",
+      "territory": "duskendale",
+      "attacker": {
+        "faction": "greyjoy",
+        "players": [
+          "Alexis S."
+        ]
+      },
+      "defender": {
+        "faction": "targaryen",
+        "players": [
+          "J-sheesh"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "targaryen",
+      "holderAfter": "greyjoy",
+      "note": "The pusits claim duskendale!"
+    },
+    {
+      "id": "4c969289-da85-4207-b381-565dd3d783ba",
+      "timestamp": "2026-12-23T04:00:00.000Z",
+      "territory": "castle-black",
+      "attacker": {
+        "faction": "night-watch",
+        "players": [
+          "Jonathan L."
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "repelled",
+      "holderBefore": "free-folk",
+      "holderAfter": "free-folk",
+      "note": "'ha? Harma'"
     }
   ]
 }
