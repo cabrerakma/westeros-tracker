@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import published from "../../public/campaign.json?raw";
+import { initialState } from "../../src/state/game";
+import type { GameState } from "../../src/types";
+import { isValidCampaign } from "./check";
+
+const withBattle = (): GameState => {
+  const s = initialState();
+  const side = (faction: string) => ({ faction, players: ["A"] });
+  s.battles = [{ id: "b1", timestamp: "2026-12-01T00:00:00Z", territory: "winterfell", attacker: side("bolton"), defender: side("stark"), outcome: "draw", holderBefore: "stark", holderAfter: "stark" }];
+  return JSON.parse(JSON.stringify(s));
+};
+const changed = (change: (s: any) => void) => { const s = withBattle(); change(s); return s; };
+
+describe("isValidCampaign", () => {
+  it("accepts the published campaign and a campaign with battles", () => {
+    expect(isValidCampaign(JSON.parse(published))).toBe(true);
+    expect(isValidCampaign(withBattle())).toBe(true);
+  });
+
+  it.each<[string, unknown]>([
+    ["nothing", null],
+    ["a list", []],
+    ["an unknown version", changed((s) => { s.version = 2; })],
+    ["a damaged battle", changed((s) => { s.battles[0].outcome = "x"; })],
+    ["a battle in an unknown place", changed((s) => { s.battles[0].territory = "narnia"; })],
+    ["a missing battle list", changed((s) => { delete s.battles; })],
+    ["a damaged log line", changed((s) => { s.log = [{ id: 1 }]; })],
+    ["a missing territory", changed((s) => { delete s.territories.winterfell; })],
+    ["an extra territory", changed((s) => { s.territories.narnia = { holder: "stark" }; })],
+    ["an unknown holder", changed((s) => { s.territories.winterfell.holder = "nobody"; })],
+    ["no factions", changed((s) => { s.factions = []; })],
+    ["an unknown scenario", changed((s) => { s.scenarioId = "constructor"; })],
+    ["extra content", changed((s) => { s.extra = "x"; })],
+  ])("refuses %s", (_, raw) => expect(isValidCampaign(raw)).toBe(false));
+});

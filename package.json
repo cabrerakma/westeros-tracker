@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate && tsc --noEmit && vite build",
+    "build": "npm run validate && tsc --noEmit && npm run build:api && vite build",
+    "build:api": "esbuild api/shared/check.ts --bundle --format=esm --platform=node --target=node22 --outfile=api/generated/check.js",
     "preview": "vite preview",
     "validate": "node scripts/validate-data.mjs",
     "check-colors": "node scripts/check-colors.mjs",
@@ -31,6 +32,7 @@
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
     "d3-delaunay": "^6.0.6",
+    "esbuild": "^0.21.5",
     "polygon-clipping": "^0.15.7",
     "shapefile": "^0.6.6",
     "typescript": "^5.9.3",

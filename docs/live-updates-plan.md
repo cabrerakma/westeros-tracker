@@ -60,6 +60,18 @@ Each step is one run through the stages, with your review in between.
 4. Share the new link. Keep the old site as a fallback, with a "we've moved"
    notice if you approve that change to `main`.
 
+### Must fix at go-live: hide the site
+
+The owner postponed this on 2026-12-23 and asked that it not be forgotten.
+**Step 5 is not done until these are settled:**
+
+- [ ] Replace `password234` with a passcode that isn't in the code or on GitHub.
+- [ ] Make the GitHub repository private. It shows the site's link. Only do this
+      once the group has moved: on GitHub's free plan it takes the old map
+      offline.
+- [ ] Decide whether a private link is enough, or viewers need a shared code or
+      an invitation too.
+
 ## Cost
 
 The website and API use the free plan. Storage should cost pennies a month. The
