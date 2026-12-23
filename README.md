@@ -45,7 +45,7 @@ JSON can't hold comments, so the rules live here:
 - Tully and Arryn are not factions. The Riverlands start held by Stark (home faction Stark, so a captured Riverlands territory shows a Stark ring). The Vale starts `neutral`. The Dreadfort's home faction is Bolton.
 - Bolton is light pink (`#F0B8C8`), lightened from the first draft because it matched Stark's luminance.
 - `check-colors` is advisory. Under grayscale some pairs (for example Martell vs Free Folk) look alike by color alone, which is why every faction also has a glyph. No pair fails under red-green simulation at the default threshold.
-- The GM passcode will be hard-coded as `password234` in M5 (front end and database function). Anyone who reads the page's JavaScript can find it, so this stops casual edits only. To change it, edit both places.
+- The GM passcode is `password234`, both in the page (`src/state/gm.ts`) and for saving on the Azure site (an Azure setting). It is public, so it only stops casual edits. It must be replaced at go-live (see [docs/live-updates-plan.md](docs/live-updates-plan.md)).
 - The hosted site is reachable by anyone with the URL. It ships with `noindex` and `robots.txt` blocking crawlers; share the link only with your group.
 - Dev dependencies are pinned to Vite 5 and Vitest 2 because the installed Node is 20.11. `npm audit` reports advisories about the dev server only; they do not affect the built site.
 
@@ -115,13 +115,16 @@ The test copy of the app runs at https://mango-flower-079add500.5.azurestaticapp
 | Static Web App (Free plan) | `westeros-tracker` |
 | Storage account (private) | `westeroscampaign`, container `campaign`, file `campaign.json` |
 | Storage connection string | The app's `CAMPAIGN_STORAGE` setting in Azure. Secret: never in the repository |
+| GM passcodes | The app's `GM_PASSCODE_OWNER` and `GM_PASSCODE_BACKUP` settings in Azure. At least 8 characters. Only the owner's is set, and both GMs share it |
 | Budget alert, US$1 a month | `DollarWarning`, on the billing account |
 | Deployment token | GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN` |
 
 - **Deploy:** push to `next`. `.github/workflows/deploy-azure.yml` runs the tests and the build, then publishes. If either fails, nothing is published.
 - **Campaign data:** `GET /api/campaign` returns the stored file (code in `api/`). Anyone with the address can read it. The map doesn't use it yet.
+- **Saving:** `PUT /api/campaign` with the headers `X-GM-Passcode` and `If-Match` (the version tag the change started from). An outdated save gets 412. Data the map would have to repair is refused, so history can't be lost unnoticed. `POST /api/gm-check` only checks a passcode.
+- **Change a passcode:** `az staticwebapp appsettings set --name westeros-tracker --resource-group rg-westeros-tracker --setting-names "GM_PASSCODE_OWNER=<new>" --output none`. It takes about a minute to settle.
 - **Earlier versions** of the file are kept for 30 days from when each was saved (`azure/storage-lifecycle.json`).
-- **Run the function locally:** needs Node 22 and Azure Functions Core Tools 4. Run `npm install` in `api/`, set `CAMPAIGN_STORAGE` and `FUNCTIONS_WORKER_RUNTIME=node` in the terminal, then `func start`. This reads the real storage.
+- **Run the function locally:** needs Node 22 and Azure Functions Core Tools 4. Run `npm run build:api`, then `npm install` in `api/`. Set `CAMPAIGN_STORAGE` and `FUNCTIONS_WORKER_RUNTIME=node` in the terminal, then `func start`. This uses the real storage; set `CAMPAIGN_FILE` to another file name before trying saves.
 - **If the storage key leaks:** regenerate it with `az storage account keys renew`, then update the `CAMPAIGN_STORAGE` setting.
 - **If the token leaks:** reset it in the Azure portal (the app's Overview page, Manage deployment token), then update the GitHub secret.
 - **Delete everything:** `az group delete --name rg-westeros-tracker`, then remove the GitHub secret, the workflow file and the budget.

@@ -46,7 +46,7 @@ Azure Blob Storage: one private file, campaign.json
 | --- | --- | --- | --- |
 | 1 (done 2026-12-23) | Set up the account, a budget alert and a resource group; put today's app online | Subscriptions, resource groups, Static Web Apps, deploying from GitHub | The map opens at an Azure link |
 | 2 (done 2026-12-23) | Create the storage, upload a copy of the campaign, add the read API | Storage accounts, Functions, app settings and secrets | `/api/campaign` returns the campaign |
-| 3 | Add the save API: passcodes, checks on the data, clash protection | Protecting an API, ETags (version tags on a file) | A wrong passcode or outdated save is refused, with tests |
+| 3 (done 2026-12-23) | Add the save API: passcodes, checks on the data, clash protection | Protecting an API, ETags (version tags on a file) | A wrong passcode or outdated save is refused, with tests |
 | 4 | Connect the app: autosave, 5-second refresh, "Saved" / "Not saved" status | Reading logs when something fails | A change on one device appears on another |
 | 5 | Try it with both GMs on the copy, then switch | Monitoring and costs | The group uses the new link |
 
@@ -89,10 +89,10 @@ Decide before the trial ends, and before the group switches in step 5.
   connection string is a secret in app settings. It never goes in the repo.
 - Send the passcode in a custom header. Static Web Apps uses `Authorization`
   itself.
-- The API runs the same `normalizeState` check as the app before saving.
+- The API refuses to save anything `normalizeState` would have to repair.
 - The function runs on Node 22, and so does this computer.
-- Step 3 reuses `normalizeState` from src/ (TypeScript), so the function will
-  need a small build step.
+- The server's data check reuses `normalizeState` from src/, bundled by
+  `npm run build:api`.
 
 ## Not included
 
