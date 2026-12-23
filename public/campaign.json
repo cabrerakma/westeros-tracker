@@ -60,7 +60,7 @@
       "holder": "baratheon"
     },
     "the-crag": {
-      "holder": "free-folk"
+      "holder": "brotherhood"
     },
     "ashemark": {
       "holder": "martell"
@@ -223,6 +223,15 @@
     }
   ],
   "log": [
+    {
+      "id": "c2ac78be-7609-48ed-a221-e11b93ad2953",
+      "timestamp": "2026-12-23T11:50:29.062Z",
+      "territory": "the-crag",
+      "action": "battle-recorded",
+      "from": "brotherhood",
+      "to": "free-folk",
+      "note": "captured"
+    },
     {
       "id": "5005ae35-0747-4257-9762-e5d4bcb59421",
       "timestamp": "2026-12-23T05:20:55.319Z",
@@ -1132,6 +1141,27 @@
       "holderBefore": "stark",
       "holderAfter": "tyrell",
       "note": "“Northeners binanatan sa SOUTH ni Renly at ng sangkabaklaan”"
+    },
+    {
+      "id": "0fe08c6e-8aa5-4f70-91c3-17199d68a7bc",
+      "timestamp": "2026-12-23T04:00:00.000Z",
+      "territory": "the-crag",
+      "attacker": {
+        "faction": "brotherhood",
+        "players": [
+          "SuperP."
+        ]
+      },
+      "defender": {
+        "faction": "free-folk",
+        "players": [
+          "krizzybear19"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "free-folk",
+      "holderAfter": "brotherhood",
+      "note": "Uwi mga batang hamog!"
     }
   ]
 }
