@@ -3,4 +3,5 @@ dist
 *.local
 .env
 .env.*
+api/local.settings.json
 .DS_Store

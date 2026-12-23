@@ -31,7 +31,7 @@ jobs:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           action: upload
           app_location: dist # already built above
-          api_location: "" # the API arrives in step 2 of docs/live-updates-plan.md
+          api_location: api # Azure installs its dependencies while deploying
           output_location: ""
           skip_app_build: true
           production_branch: next # update the main Azure link, not a preview

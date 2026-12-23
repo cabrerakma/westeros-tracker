@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "enabled": true,
+      "name": "delete-old-campaign-versions",
+      "type": "Lifecycle",
+      "definition": {
+        "filters": { "blobTypes": ["blockBlob"], "prefixMatch": ["campaign/"] },
+        "actions": { "version": { "delete": { "daysAfterCreationGreaterThan": 30 } } }
+      }
+    }
+  ]
+}
