@@ -1,5 +1,7 @@
 # Multi-session version: design plan (draft, on the `next` branch)
 
+> **Superseded on 2026-12-23** by docs/live-updates-plan.md. Kept for reference only.
+
 **Goal:** anyone can create their own session with their own GM and run their own campaign on the same map. The current campaign on `main` keeps running unchanged on GitHub Pages and is never touched by this work.
 
 ## Decisions so far

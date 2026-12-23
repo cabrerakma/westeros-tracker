@@ -1,0 +1,29 @@
+# Conventions
+
+## Where code goes
+
+| Folder | Holds |
+| --- | --- |
+| src/types.ts | The data model (GameState, Faction, Territory, Battle, LogEntry) |
+| src/data/ | Static JSON data and index.ts that merges it. Scenarios in scenarios/. |
+| src/state/ | Logic with no React: the reducer and history (game.ts), battles, status, persistence, campaign loading, GM passcode |
+| src/map/ | The SVG map: MapView, CastleIcon, colors, geometry |
+| src/ui/ | Sidebar panels: TerritoryPanel, BattlePanel, LogPanel, Legend |
+| src/App.tsx | Top bar, mode switching, wiring |
+| scripts/ | Node build scripts (.mjs): generate, validate, check-colors |
+
+## Rules
+
+- Every change to the game state goes through `historyReducer` in
+  src/state/game.ts, so it's logged and can be undone. The log is never
+  rewritten: undo adds a line.
+- Static data (src/data) stays separate from mutable state (GameState).
+- Derived values (counts, occupied state, stats) are computed, never stored.
+- Anything loaded from outside (a file, the backend) goes through
+  `normalizeState` before use.
+- Put logic in src/state/ as plain functions, so it can be tested without a
+  browser. Components stay thin.
+- Tests: Vitest, in a `*.test.ts` file next to the code it tests.
+- Comments: short, saying *why*. Write user-facing text in plain English.
+- If you have to make an assumption, record it in the README under
+  "Assumptions and decisions".

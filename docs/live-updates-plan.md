@@ -1,0 +1,87 @@
+# Live updates on Azure: plan (approved 2026-12-23)
+
+**Goal:** a GM's change saves by itself and shows on everyone's open map within
+about 5 seconds. A second GM can edit too. No more replacing `campaign.json`.
+
+**Second goal:** learn Azure. Each step introduces one Azure idea and ends with
+something you can see working.
+
+Replaces docs/multi-session-plan.md.
+
+## How it fits together
+
+```
+Browser (the same React app)
+   |  GET  /api/campaign    everyone, every 5 seconds
+   |  PUT  /api/campaign    GMs only, sent with their passcode
+   v
+Azure Static Web Apps, free plan: the website + a small API (Azure Functions)
+   v
+Azure Blob Storage: one private file, campaign.json
+```
+
+## Decisions
+
+- **One campaign, two GMs.** The second GM is a backup who updates the map when
+  the owner can't. Both have the same editing powers.
+- **One passcode per GM**, stored in Azure settings and checked by the API,
+  never in the page's code. `password234` is public, so it is retired. Use long
+  random passcodes, because the first version has no limit on guesses.
+- **Check every 5 seconds**, and pause while the tab is hidden. Truly instant
+  updates (Azure SignalR) can come later if this feels slow.
+- **Send the full map only when it changed.** Otherwise the API replies "nothing
+  changed", which keeps data use far below the free plan's monthly limit.
+- **Two GMs saving at once:** the second save is refused, that GM's map
+  refreshes, and a message asks them to redo the change. Nothing is silently
+  overwritten.
+- **Undo** covers your own changes since the last update from the other GM.
+- **Backups:** Azure keeps earlier versions of the file. "Download backup" and
+  reset stay.
+- **Code stays on GitHub.** Pushing `next` deploys to Azure. `main` and the
+  current site are untouched until the switch.
+
+## Steps
+
+| # | What we do | What you learn | Done when |
+| --- | --- | --- | --- |
+| 1 | Set up the account, a budget alert and a resource group; put today's app online | Subscriptions, resource groups, Static Web Apps, deploying from GitHub | The map opens at an Azure link |
+| 2 | Create the storage, upload a copy of the campaign, add the read API | Storage accounts, Functions, app settings and secrets | `/api/campaign` returns the campaign |
+| 3 | Add the save API: passcodes, checks on the data, clash protection | Protecting an API, ETags (version tags on a file) | A wrong passcode or outdated save is refused, with tests |
+| 4 | Connect the app: autosave, 5-second refresh, "Saved" / "Not saved" status | Reading logs when something fails | A change on one device appears on another |
+| 5 | Try it with both GMs on the copy, then switch | Monitoring and costs | The group uses the new link |
+
+Each step is one run through the stages, with your review in between.
+
+## The switch (step 5)
+
+1. Stop editing the old map.
+2. Import the latest `campaign.json` from `main` into Azure.
+3. Check that holders, battles and the log match.
+4. Share the new link. Keep the old site as a fallback, with a "we've moved"
+   notice if you approve that change to `main`.
+
+## Cost
+
+The website and API use the free plan. Storage should cost pennies a month. The
+budget alert sends an email; it does not stop spending. To remove everything,
+delete the one resource group.
+
+The subscription is a free trial with Azure's spending limit on (checked
+2026-12-23), so it can't run up charges for now. To keep the site running after
+the trial, the owner must upgrade to pay-as-you-go, which has no built-in cap.
+Decide before the trial ends, and before the group switches in step 5.
+
+## Technical notes
+
+- Static Web Apps' built-in API can't use a managed identity, so the storage
+  connection string is a secret in app settings. It never goes in the repo.
+- Send the passcode in a custom header. Static Web Apps uses `Authorization`
+  itself.
+- The API runs the same `normalizeState` check as the app before saving.
+- This computer has the Azure CLI, but not Azure Functions Core Tools, which
+  step 2 needs for local testing. It has Node 20.11; check which Node versions
+  Azure supports before step 2.
+
+## Not included
+
+Multiple campaigns, player accounts, players logging battles, a custom domain.
