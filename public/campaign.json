@@ -51,7 +51,7 @@
       "holder": "brotherhood"
     },
     "raventree-hall": {
-      "holder": "stark"
+      "holder": "tyrell"
     },
     "casterly-rock": {
       "holder": "greyjoy"
@@ -223,6 +223,15 @@
     }
   ],
   "log": [
+    {
+      "id": "5005ae35-0747-4257-9762-e5d4bcb59421",
+      "timestamp": "2026-12-23T05:20:55.319Z",
+      "territory": "raventree-hall",
+      "action": "battle-recorded",
+      "from": "tyrell",
+      "to": "stark",
+      "note": "captured"
+    },
     {
       "id": "9d76b068-30b4-40c9-b31d-d4bfc1156c92",
       "timestamp": "2026-12-23T05:01:21.403Z",
@@ -1102,6 +1111,27 @@
       "holderBefore": "free-folk",
       "holderAfter": "free-folk",
       "note": "'ha? Harma'"
+    },
+    {
+      "id": "efc08de3-f984-4a17-99a9-dfbb7c32a65d",
+      "timestamp": "2026-12-23T04:00:00.000Z",
+      "territory": "raventree-hall",
+      "attacker": {
+        "faction": "tyrell",
+        "players": [
+          "Mong"
+        ]
+      },
+      "defender": {
+        "faction": "stark",
+        "players": [
+          "Ser Ryzus"
+        ]
+      },
+      "outcome": "captured",
+      "holderBefore": "stark",
+      "holderAfter": "tyrell",
+      "note": "“Northeners binanatan sa SOUTH ni Renly at ng sangkabaklaan”"
     }
   ]
 }
