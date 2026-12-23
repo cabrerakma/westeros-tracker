@@ -44,7 +44,7 @@ Azure Blob Storage: one private file, campaign.json
 
 | # | What we do | What you learn | Done when |
 | --- | --- | --- | --- |
-| 1 | Set up the account, a budget alert and a resource group; put today's app online | Subscriptions, resource groups, Static Web Apps, deploying from GitHub | The map opens at an Azure link |
+| 1 (done 2026-12-23) | Set up the account, a budget alert and a resource group; put today's app online | Subscriptions, resource groups, Static Web Apps, deploying from GitHub | The map opens at an Azure link |
 | 2 | Create the storage, upload a copy of the campaign, add the read API | Storage accounts, Functions, app settings and secrets | `/api/campaign` returns the campaign |
 | 3 | Add the save API: passcodes, checks on the data, clash protection | Protecting an API, ETags (version tags on a file) | A wrong passcode or outdated save is refused, with tests |
 | 4 | Connect the app: autosave, 5-second refresh, "Saved" / "Not saved" status | Reading logs when something fails | A change on one device appears on another |

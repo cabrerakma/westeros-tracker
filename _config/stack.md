@@ -13,8 +13,8 @@
 
 - `main` deploys to GitHub Pages through .github/workflows/deploy.yml on every
   push to main (tests, then build, then publish). This is the live campaign.
-- `next` is the live-updates version, planned to deploy to Azure Static Web Apps.
-  Until step 1 of docs/live-updates-plan.md ships, pushing it deploys nothing.
+- `next` is the live-updates version. Pushing it deploys to Azure Static Web
+  Apps through .github/workflows/deploy-azure.yml (tests, build, then publish).
 - Today the shared map is public/campaign.json, published by hand.
   The live-updates work replaces this with Azure Functions and Blob Storage
   (see docs/live-updates-plan.md).

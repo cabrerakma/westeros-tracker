@@ -4,7 +4,7 @@ A browser map of Westeros for tracking which faction holds which of 42 territori
 
 **Live site:** https://cabrerakma.github.io/westeros-tracker/ (repository: https://github.com/cabrerakma/westeros-tracker)
 
-**Status:** map, GM editing, battle history and publishing through `campaign.json` done. Next: put it on GitHub Pages; a database later.
+**Status:** map, GM editing, battle history and publishing through `campaign.json` done, and live on GitHub Pages. In progress on the `next` branch: automatic saving and live updates on Azure (see [docs/live-updates-plan.md](docs/live-updates-plan.md)).
 
 ## Run it
 
@@ -51,7 +51,7 @@ JSON can't hold comments, so the rules live here:
 
 ## Coming later
 
-M1 static map, M2 control and GM mode, M3 GM tools and sharing, M4 battles and polish, M5 live sync (Supabase), hosting and deploy. Supabase setup, keep-alive ping and deploy steps will be added here in M5.
+M1 static map, M2 control and GM mode, M3 GM tools and sharing, M4 battles and polish, M5 live sync, hosting and deploy. Live sync is being built on Azure: see [docs/live-updates-plan.md](docs/live-updates-plan.md).
 
 ## How the map is built
 
@@ -104,6 +104,21 @@ Why not automatic? GitHub Pages is read-only, so the page cannot write the file 
 4. The site is public to anyone with the link (even from a private repository). It asks search engines not to list it, but treat the link as shared with your group only.
 
 (I could not run the workflow from here, so the first deploy is the real test. If it fails, the Actions tab shows which step.)
+
+## Azure setup (the `next` branch)
+
+The test copy of the app runs at https://mango-flower-079add500.5.azurestaticapps.net. It is separate from the live campaign on GitHub Pages.
+
+| What | Name |
+| --- | --- |
+| Resource group (East Asia) | `rg-westeros-tracker` |
+| Static Web App (Free plan) | `westeros-tracker` |
+| Budget alert, US$1 a month | `DollarWarning`, on the billing account |
+| Deployment token | GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN` |
+
+- **Deploy:** push to `next`. `.github/workflows/deploy-azure.yml` runs the tests and the build, then publishes. If either fails, nothing is published.
+- **If the token leaks:** reset it in the Azure portal (the app's Overview page, Manage deployment token), then update the GitHub secret.
+- **Delete everything:** `az group delete --name rg-westeros-tracker`, then remove the GitHub secret, the workflow file and the budget.
 
 ## Next up
 
