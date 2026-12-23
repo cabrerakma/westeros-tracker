@@ -113,10 +113,16 @@ The test copy of the app runs at https://mango-flower-079add500.5.azurestaticapp
 | --- | --- |
 | Resource group (East Asia) | `rg-westeros-tracker` |
 | Static Web App (Free plan) | `westeros-tracker` |
+| Storage account (private) | `westeroscampaign`, container `campaign`, file `campaign.json` |
+| Storage connection string | The app's `CAMPAIGN_STORAGE` setting in Azure. Secret: never in the repository |
 | Budget alert, US$1 a month | `DollarWarning`, on the billing account |
 | Deployment token | GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN` |
 
 - **Deploy:** push to `next`. `.github/workflows/deploy-azure.yml` runs the tests and the build, then publishes. If either fails, nothing is published.
+- **Campaign data:** `GET /api/campaign` returns the stored file (code in `api/`). Anyone with the address can read it. The map doesn't use it yet.
+- **Earlier versions** of the file are kept for 30 days from when each was saved (`azure/storage-lifecycle.json`).
+- **Run the function locally:** needs Node 22 and Azure Functions Core Tools 4. Run `npm install` in `api/`, set `CAMPAIGN_STORAGE` and `FUNCTIONS_WORKER_RUNTIME=node` in the terminal, then `func start`. This reads the real storage.
+- **If the storage key leaks:** regenerate it with `az storage account keys renew`, then update the `CAMPAIGN_STORAGE` setting.
 - **If the token leaks:** reset it in the Azure portal (the app's Overview page, Manage deployment token), then update the GitHub secret.
 - **Delete everything:** `az group delete --name rg-westeros-tracker`, then remove the GitHub secret, the workflow file and the budget.
 

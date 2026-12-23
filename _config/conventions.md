@@ -10,6 +10,7 @@
 | src/map/ | The SVG map: MapView, CastleIcon, colors, geometry |
 | src/ui/ | Sidebar panels: TerritoryPanel, BattlePanel, LogPanel, Legend |
 | src/App.tsx | Top bar, mode switching, wiring |
+| api/ | The Azure function. Logic in campaign.js (no Azure imports, tested); index.js connects it to Azure |
 | scripts/ | Node build scripts (.mjs): generate, validate, check-colors |
 
 ## Rules
