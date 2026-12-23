@@ -27,9 +27,12 @@ const dateText = (iso: string) => new Date(iso).toLocaleDateString(undefined, { 
 const todayInput = () => toDateInput(new Date().toISOString());
 
 export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, onEdit, onDelete, onSetHolder }: Props) {
-  const [editing, setEditing] = useState<string | "new" | null>(null);
+  const [editing, setEditing] = useState<Battle | "new" | null>(null);
   const label = (id: FactionId) => factionLabel(factions, id);
-  const list = battlesFor(battles, territory.id);
+  const stored = battlesFor(battles, territory.id);
+  // The other GM may delete a battle while it is being edited here. Keep the form open, so nothing typed is lost.
+  const deleted = editing !== null && editing !== "new" && !stored.some((b) => b.id === editing.id);
+  const list = deleted ? [...stored, editing] : stored;
   const stats = territoryStats(battles, territory.id);
   const players = knownPlayers(battles);
 
@@ -38,6 +41,8 @@ export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, o
   const save = (input: BattleInput, applyHolder: boolean, existing?: Battle) => {
     if (!existing) {
       onAdd(input, applyHolder);
+    } else if (deleted) {
+      onAdd(input, false);
     } else {
       onEdit(existing.id, input);
       // Editing only changes the history. If the holder no longer matches what the battle says, ask.
@@ -74,8 +79,9 @@ export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, o
 
       <ul className="battle-list">
         {list.map((b) =>
-          editing === b.id ? (
+          gm && editing !== null && editing !== "new" && editing.id === b.id ? (
             <li key={b.id}>
+              {deleted && <p className="form-error">This battle has since been deleted. Saving adds it back as a new battle.</p>}
               <BattleForm territory={territory} holder={holder} factions={factions} players={players} existing={b} onSave={(i, apply) => save(i, apply, b)} onCancel={() => setEditing(null)} />
             </li>
           ) : (
@@ -95,7 +101,7 @@ export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, o
               {b.note && <div className="battle-note">{b.note}</div>}
               {gm && editing === null && (
                 <div className="battle-actions">
-                  <button onClick={() => setEditing(b.id)}>Edit</button>
+                  <button onClick={() => setEditing(b)}>Edit</button>
                   <button className="danger" onClick={() => remove(b)}>
                     Delete
                   </button>

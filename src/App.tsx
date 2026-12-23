@@ -1,15 +1,17 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { FACTIONS, SCENARIOS, TERRITORIES } from "./data";
 import { MapView, type Layers, type MapHandle } from "./map/MapView";
-import { checkPasscode } from "./state/gm";
-import { historyReducer, initialHistory, initialState, newMeta, normalizeState } from "./state/game";
-import type { GameState } from "./types";
-import { loadCampaign, stateKey } from "./state/campaign";
-import { downloadBackup, downloadCampaign } from "./state/persistence";
+import { newMeta, normalizeState, type History } from "./state/game";
+import { downloadBackup } from "./state/persistence";
+import { createServer } from "./state/server";
+import { createSync, type SaveProblem, type Snapshot } from "./state/sync";
 import { BattlePanel, type BattleInput } from "./ui/BattlePanel";
 import { Legend } from "./ui/Legend";
 import { LogPanel } from "./ui/LogPanel";
 import { TerritoryPanel } from "./ui/TerritoryPanel";
+
+const sync = createSync(createServer());
+const { dispatch } = sync;
 
 const LAYER_LABELS: [keyof Layers, string][] = [
   ["regionBorders", "Region borders"],
@@ -18,49 +20,44 @@ const LAYER_LABELS: [keyof Layers, string][] = [
   ["castleLabels", "Castle labels"],
 ];
 
-export function App() {
-  // Everyone sees the published map, campaign.json. Nothing is stored in the browser.
-  const [hist, dispatch] = useReducer(historyReducer, null, () => initialHistory(initialState()));
-  const state = hist.present;
-  const [loaded, setLoaded] = useState(false);
-  const [published, setPublished] = useState<GameState | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [savedKey, setSavedKey] = useState<string | null>(null); // the version last saved to a file
+const PROBLEM_TEXT: Record<SaveProblem, string> = {
+  offline: "The server can't be reached. Your change is kept here and will save by itself when the connection is back. Keep this page open.",
+  passcode: "Your passcode is no longer accepted. Your change is kept here until you enter the right one.",
+  refused: "The server didn't accept this change. Undo it and try again, or download a backup from the Changes tab.",
+};
 
+export function App() {
+  const { hist, gm, unsaved, problem, clash, cantRefresh } = useSyncExternalStore(sync.subscribe, sync.getSnapshot);
   useEffect(() => {
-    let cancelled = false;
-    loadCampaign()
-      .then((s) => {
-        if (cancelled) return;
-        setPublished(s);
-        dispatch({ type: "replaceHistory", state: s });
-      })
-      .catch((e) => {
-        if (cancelled) return;
-        const fallback = initialState();
-        setPublished(fallback);
-        dispatch({ type: "replaceHistory", state: fallback });
-        setNotice(`Could not load the published map (${e instanceof Error ? e.message : e}). Showing the default start instead.`);
-      })
-      .finally(() => !cancelled && setLoaded(true));
+    const onVisibility = () => sync.setVisible(document.visibilityState === "visible");
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    sync.start();
     return () => {
-      cancelled = true;
+      document.removeEventListener("visibilitychange", onVisibility);
+      sync.stop();
     };
   }, []);
 
-  const [gm, setGm] = useState(false); // always starts in View mode
+  if (!hist) {
+    return (
+      <div className="loading" role="status">
+        {cantRefresh ? "The map can't be loaded right now. Trying again every few seconds…" : "Loading the map…"}
+      </div>
+    );
+  }
+  return <Tracker hist={hist} gm={gm} unsaved={unsaved} problem={problem} clash={clash} cantRefresh={cantRefresh} />;
+}
+
+function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapshot, "hist"> & { hist: History }) {
+  const state = hist.present;
+  const [checking, setChecking] = useState(false); // waiting for the server to check a passcode
   const [paintId, setPaintId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tab, setTab] = useState<"key" | "territory" | "changes">("key");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [layers, setLayers] = useState<Layers>({ regionBorders: true, regionNames: true, regionCaptions: true, castleLabels: true });
   const [resetTo, setResetTo] = useState("war-of-five-kings");
-
-  // Is the map you are looking at the same as the published one, or the last file you saved?
-  const key = useMemo(() => stateKey(state), [state]);
-  const publishedKey = useMemo(() => (published ? stateKey(published) : null), [published]);
-  const unsaved = gm && key !== (savedKey ?? publishedKey);
-  const unpublished = loaded && key !== publishedKey;
 
   // Closing or refreshing with unsaved edits would lose them, so the browser asks first.
   useEffect(() => {
@@ -90,12 +87,18 @@ export function App() {
   const undo = useCallback(() => dispatch({ type: "undo", ...newMeta() }), []);
   const redo = useCallback(() => dispatch({ type: "redo", ...newMeta() }), []);
 
-  const enterGm = () => {
-    if (checkPasscode(window.prompt("GM passcode"))) setGm(true);
-    else window.alert("That passcode is not right.");
+  const enterGm = async () => {
+    const typed = window.prompt("GM passcode");
+    if (!typed?.trim()) return;
+    setChecking(true);
+    const result = await sync.enterGm(typed);
+    setChecking(false);
+    if (result === "wrong") window.alert("That passcode is not right.");
+    if (result === "unreachable") window.alert("The passcode can't be checked right now. Try again in a moment.");
   };
   const leaveGm = () => {
-    setGm(false);
+    if (unsaved && !window.confirm("Your last change isn't saved yet.\n\nLeave GM mode and lose it?")) return;
+    sync.leaveGm();
     setPaintId(null);
   };
 
@@ -132,23 +135,18 @@ export function App() {
 
   const reset = () => {
     const name = SCENARIOS[resetTo].name;
-    if (!window.confirm(`Reset the whole map to "${name}"?\n\nThis also clears the battle history and the change log. A backup file of everything is downloaded first, and you can still undo.`)) return;
+    if (!window.confirm(`Reset the whole map to "${name}"?\n\nThis also clears the battle history and the change log. Everyone sees the change straight away. A backup file of everything is downloaded first, and you can still undo.`)) return;
     downloadBackup(state, "westeros-backup-before-reset");
     dispatch({ type: "loadScenario", scenarioId: resetTo, ...newMeta() });
     setPaintId(null);
   };
 
-  const saveToFile = () => {
-    downloadCampaign(state);
-    setSavedKey(key);
-    setNotice("Saved campaign.json to your Downloads folder. To publish it: replace public/campaign.json in the repository with this file, then commit and push.");
-  };
   const loadFromFile = async (file: File | undefined) => {
     if (!file) return;
     try {
       const loaded = normalizeState(JSON.parse(await file.text()));
       if (!loaded) throw new Error("not a Westeros map file");
-      if (!window.confirm(`Replace the current map with the one in "${file.name}"?\n\nYou can still undo.`)) return;
+      if (!window.confirm(`Replace the current map with the one in "${file.name}"?\n\nEveryone sees the change straight away. You can still undo.`)) return;
       dispatch({ type: "importState", state: loaded, ...newMeta() });
       setPaintId(null);
     } catch {
@@ -156,18 +154,15 @@ export function App() {
     }
   };
 
-  if (!loaded) return <div className="loading">Loading the map…</div>;
-
   return (
     <div className="app">
       <header className="topbar">
         <h1>Westeros Tracker</h1>
         {gm && <span className="badge">GM mode</span>}
-        {unsaved ? (
-          <span className="badge warn">Unsaved changes</span>
-        ) : (
-          unpublished && <span className="badge info">{gm ? "Saved to file, not published yet" : "Not published yet (only you see this)"}</span>
-        )}
+        <span role="status">
+          {gm && <span className={problem ? "badge warn" : "badge info"}>{problem ? "Not saved" : unsaved ? "Saving…" : "Saved"}</span>}
+          {cantRefresh && !unsaved && <span className="badge warn">Can't update, retrying</span>}
+        </span>
         <div className="spacer" />
         {gm && (
           <>
@@ -178,11 +173,6 @@ export function App() {
               Redo
             </button>
           </>
-        )}
-        {gm && (
-          <button className="primary" onClick={saveToFile} title="Download campaign.json to publish">
-            Save to file
-          </button>
         )}
         <button onClick={() => map.current?.fit()}>Fit all</button>
         <details className="layers">
@@ -201,14 +191,24 @@ export function App() {
         <button onClick={() => setSidebarOpen(!sidebarOpen)} aria-expanded={sidebarOpen}>
           {sidebarOpen ? "Hide panel" : "Show panel"}
         </button>
-        <button className={gm ? "gm-on" : ""} onClick={gm ? leaveGm : enterGm}>
+        <button className={gm ? "gm-on" : ""} onClick={gm ? leaveGm : enterGm} disabled={checking}>
           {gm ? "Exit GM mode" : "GM mode"}
         </button>
       </header>
-      {notice && (
-        <div className="notice-banner">
-          <span>{notice}</span>
-          <button onClick={() => setNotice(null)}>Dismiss</button>
+      {problem && (
+        <div className="notice-banner" role="alert">
+          <span>{PROBLEM_TEXT[problem]}</span>
+          {problem === "passcode" && (
+            <button onClick={enterGm} disabled={checking}>
+              Enter passcode
+            </button>
+          )}
+        </div>
+      )}
+      {clash && (
+        <div className="notice-banner" role="alert">
+          <span>The other GM saved first, so your last change wasn't kept. Check the map and make it again.</span>
+          <button onClick={sync.dismissClash}>Dismiss</button>
         </div>
       )}
       {gm && paintId && (
@@ -240,7 +240,7 @@ export function App() {
             <div hidden={tab !== "territory"}>
             {selected ? (
               <TerritoryPanel
-                key={selected.id + "|" + (state.territories[selected.id]?.note ?? "")}
+                key={selected.id}
                 territory={selected}
                 holder={holders[selected.id]}
                 note={state.territories[selected.id]?.note}
@@ -278,9 +278,10 @@ export function App() {
             <LogPanel log={state.log} factions={factions} />
             {gm && (
               <section className="reset">
-                <h2>Publish and load</h2>
-                <p className="muted small">Everyone sees the map in campaign.json. "Save to file" (top bar) downloads a new one; replace the file in the repository and push to publish it. Nothing is stored in this browser.</p>
+                <h2>Backup</h2>
+                <p className="muted small">Your changes save by themselves, and everyone sees them within a few seconds. A backup file is a copy to keep, which you can load again later.</p>
                 <div className="battle-actions">
+                  <button onClick={() => downloadBackup(state)}>Download backup</button>
                   <label className="file-button">
                     Load from file…
                     <input

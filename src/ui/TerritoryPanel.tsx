@@ -19,7 +19,7 @@ const STATE_TEXT = { controlled: "Held by its home faction", occupied: "Occupied
 
 export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHolder, onNote, onSelect, onZoom }: Props) {
   const name = (id: string) => (id === "neutral" ? "Unclaimed" : (factions.find((f) => f.id === id)?.name ?? id));
-  const [draft, setDraft] = useState(note ?? "");
+  const [draft, setDraft] = useState<string | null>(null); // the note being typed; an arriving update must not replace it
   const state = controlState(holder, t.homeFaction);
 
   return (
@@ -62,11 +62,14 @@ export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHol
         Notes
         {gm ? (
           <textarea
-            value={draft}
+            value={draft ?? note ?? ""}
             rows={3}
             placeholder="Anything to remember about this place"
             onChange={(e) => setDraft(e.target.value)}
-            onBlur={() => draft.trim() !== (note ?? "") && onNote(draft)}
+            onBlur={() => {
+              if (draft !== null && draft.trim() !== (note ?? "")) onNote(draft);
+              setDraft(null);
+            }}
           />
         ) : (
           <p className="note-text">{note || <span className="muted">No notes.</span>}</p>
