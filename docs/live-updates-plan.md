@@ -47,7 +47,7 @@ Azure Blob Storage: one private file, campaign.json
 | 1 (done 2026-12-23) | Set up the account, a budget alert and a resource group; put today's app online | Subscriptions, resource groups, Static Web Apps, deploying from GitHub | The map opens at an Azure link |
 | 2 (done 2026-12-23) | Create the storage, upload a copy of the campaign, add the read API | Storage accounts, Functions, app settings and secrets | `/api/campaign` returns the campaign |
 | 3 (done 2026-12-23) | Add the save API: passcodes, checks on the data, clash protection | Protecting an API, ETags (version tags on a file) | A wrong passcode or outdated save is refused, with tests |
-| 4 | Connect the app: autosave, 5-second refresh, "Saved" / "Not saved" status | Reading logs when something fails | A change on one device appears on another |
+| 4 (done 2026-12-25) | Connect the app: autosave, 5-second refresh, "Saved" / "Not saved" status | Reading logs: skipped for now | A change on one device appears on another |
 | 5 | Try it with both GMs on the copy, then switch | Monitoring and costs | The group uses the new link |
 
 Each step is one run through the stages, with your review in between.
@@ -65,7 +65,8 @@ Each step is one run through the stages, with your review in between.
 The owner postponed this on 2026-12-23 and asked that it not be forgotten.
 **Step 5 is not done until these are settled:**
 
-- [ ] Replace `password234` with a passcode that isn't in the code or on GitHub.
+- [x] Replace `password234` with a passcode that isn't in the code or on GitHub.
+      Done 2026-12-25. Never write the new one in this repository.
 - [ ] Make the GitHub repository private. It shows the site's link. Only do this
       once the group has moved: on GitHub's free plan it takes the old map
       offline.
@@ -93,6 +94,9 @@ Decide before the trial ends, and before the group switches in step 5.
 - The function runs on Node 22, and so does this computer.
 - The server's data check reuses `normalizeState` from src/, bundled by
   `npm run build:api`.
+
+- Azure logs (Application Insights) were skipped on 2026-12-24. The first 5 GB a
+  month is free, then US$4.03 per GB in East Asia. Set a daily limit if added.
 
 ## Not included
 

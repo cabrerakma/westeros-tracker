@@ -6,17 +6,17 @@
 | --- | --- |
 | src/types.ts | The data model (GameState, Faction, Territory, Battle, LogEntry) |
 | src/data/ | Static JSON data and index.ts that merges it. Scenarios in scenarios/. |
-| src/state/ | Logic with no React: the reducer and history (game.ts), battles, status, persistence, campaign loading, GM passcode |
+| src/state/ | Logic with no React: the reducer and history (game.ts), battles, status, backup download, talking to the server (server.ts), saving and live refresh (sync.ts) |
 | src/map/ | The SVG map: MapView, CastleIcon, colors, geometry |
 | src/ui/ | Sidebar panels: TerritoryPanel, BattlePanel, LogPanel, Legend |
 | src/App.tsx | Top bar, mode switching, wiring |
 | api/ | The Azure functions. Logic in api/src (campaign.js, save.js, passcodes.js: no Azure imports, tested); index.js connects it to Azure. api/shared/ reuses the map's data rules; api/generated/ is built from it |
-| scripts/ | Node build scripts (.mjs): generate, validate, check-colors |
+| scripts/ | Node scripts (.mjs): generate, validate, check-colors, and dev-api (the pretend server for `npm run dev`) |
 
 ## Rules
 
 - Every change to the game state goes through `historyReducer` in
-  src/state/game.ts, so it's logged and can be undone. The log is never
+  src/state/game.ts (from the app: `sync.dispatch`), so it's logged and can be undone. The log is never
   rewritten: undo adds a line.
 - Static data (src/data) stays separate from mutable state (GameState).
 - Derived values (counts, occupied state, stats) are computed, never stored.

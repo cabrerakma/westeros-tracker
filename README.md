@@ -1,10 +1,10 @@
 # Westeros Tracker
 
-A browser map of Westeros for tracking which faction holds which of 42 territories in a friends' wargame campaign, with a per-territory battle history. One game master (GM) edits; everyone else watches. Full design: [westeros-map-spec-v2.md](westeros-map-spec-v2.md).
+A browser map of Westeros for tracking which faction holds which of 42 territories in a friends' wargame campaign, with a per-territory battle history. Two game masters (GMs) can edit; everyone else watches. Full design: [westeros-map-spec-v2.md](westeros-map-spec-v2.md).
 
 **Live site:** https://cabrerakma.github.io/westeros-tracker/ (repository: https://github.com/cabrerakma/westeros-tracker)
 
-**Status:** map, GM editing, battle history and publishing through `campaign.json` done, and live on GitHub Pages. In progress on the `next` branch: automatic saving and live updates on Azure (see [docs/live-updates-plan.md](docs/live-updates-plan.md)).
+**Status:** the live campaign is on GitHub Pages (`main`), updated by hand through `campaign.json`. The `next` branch, on Azure, saves automatically and updates every open map live. The group moves there in the last step of [docs/live-updates-plan.md](docs/live-updates-plan.md). This README describes `next`.
 
 ## Run it
 
@@ -12,7 +12,7 @@ Requires Node 20+.
 
 ```sh
 npm install
-npm run dev        # start the app
+npm run dev        # start the app with a pretend campaign (GM passcode: local-test)
 npm test           # Vitest
 npm run validate   # check the data files
 npm run check-colors   # color-blind / grayscale check of faction colors
@@ -21,6 +21,8 @@ npm run build      # validate + typecheck + static build into dist/
 ```
 
 `npm run build` runs `validate` first, so bad data fails the build.
+
+`npm run dev` starts from `public/campaign.json` and keeps changes in memory (`scripts/dev-api.mjs`), so trying things out never touches the real campaign.
 
 ## Data files (all in `src/data`)
 
@@ -45,13 +47,13 @@ JSON can't hold comments, so the rules live here:
 - Tully and Arryn are not factions. The Riverlands start held by Stark (home faction Stark, so a captured Riverlands territory shows a Stark ring). The Vale starts `neutral`. The Dreadfort's home faction is Bolton.
 - Bolton is light pink (`#F0B8C8`), lightened from the first draft because it matched Stark's luminance.
 - `check-colors` is advisory. Under grayscale some pairs (for example Martell vs Free Folk) look alike by color alone, which is why every faction also has a glyph. No pair fails under red-green simulation at the default threshold.
-- The GM passcode is `password234`, both in the page (`src/state/gm.ts`) and for saving on the Azure site (an Azure setting). It is public, so it only stops casual edits. It must be replaced at go-live (see [docs/live-updates-plan.md](docs/live-updates-plan.md)).
+- The GM passcode for the Azure site is kept in an Azure setting and checked by the server. Never write it in this repository, which is public. The old site still uses `password234`, which no longer works on the Azure site. It is a simple passcode by the owner's choice (a game among friends, nothing sensitive).
 - The hosted site is reachable by anyone with the URL. It ships with `noindex` and `robots.txt` blocking crawlers; share the link only with your group.
 - Dev dependencies are pinned to Vite 5 and Vitest 2 because the installed Node is 20.11. `npm audit` reports advisories about the dev server only; they do not affect the built site.
 
 ## Coming later
 
-M1 static map, M2 control and GM mode, M3 GM tools and sharing, M4 battles and polish, M5 live sync, hosting and deploy. Live sync is being built on Azure: see [docs/live-updates-plan.md](docs/live-updates-plan.md).
+M1 static map, M2 control and GM mode, M3 GM tools and sharing, M4 battles and polish, M5 live sync, hosting and deploy. Live sync works on Azure; moving the group there is left: see [docs/live-updates-plan.md](docs/live-updates-plan.md).
 
 ## How the map is built
 
@@ -76,25 +78,19 @@ Map geography: *Game of Thrones* shapefiles. Map of Westeros by Tear (Cartograph
 ## Using it
 
 - **View mode** is the default: anyone can look, click territories and read the notes. Nothing can be changed.
-- **GM mode** (top bar) asks for the passcode, `password234`. It is set in `src/state/gm.ts` and is checked in the browser only, so it stops casual edits, not someone who reads the page's code.
+- **GM mode** (top bar) asks for the GM passcode, which the server checks. It is forgotten when you close or refresh the page.
 - In GM mode: pick a faction in "Who holds what", then click territories to give them to it (Esc stops). Or open a territory and use the "Held by" dropdown. Add notes there too.
 - **Undo / Redo** in the top bar, or Ctrl+Z and Shift+Ctrl+Z. The change log ("Recent changes") is never rewritten: undoing adds a line.
 - **Battles:** open a territory (the Territory tab) to see its battle history, with "fought N times" and "changed hands N times". In GM mode, "Record a battle": date, attacker and defender, the players on each side, the outcome (captured, repelled, draw) and a note. A capture can give the territory to the attacker in the same step. **Edit** and **Delete** fix a bad report; they change only the history, and if the battle had captured the territory you are asked whether to change the holder back. Deleting is the easy way out for a report that is too wrong to fix.
 - **Reset the map** (bottom of the Changes tab, GM mode): choose a starting position and confirm. It clears the holders, the battle history and the change log, after downloading a backup file of everything. It can still be undone.
-- **Nothing is stored in the browser.** Everyone sees the published map, `public/campaign.json`. Your edits live in memory until you save them (see Publishing). If you try to close or refresh the page with unsaved edits, the browser asks first.
+- **Changes save by themselves.** The top bar shows "Saving…", "Saved" or "Not saved". Every open map checks for changes every 5 seconds (not while its tab is hidden), so everyone sees a change straight away, including mistakes until you undo them.
+- **If a change can't be saved,** it stays on your screen and is retried. Keep the page open; the browser warns you if you try to close it.
+- **If both GMs save at the same moment,** the first save is kept. The other GM sees the newer map and a message to make their change again. An update from the other GM also clears your undo list, so you can't undo their work. Notes are the exception: if both write a note on the same territory, the last one finished wins.
+- **Backup:** "Download backup" (Changes tab, GM mode) saves a copy of everything. "Load from file" puts one back.
 
-## Publishing the map
+## Publishing the map (the old site only)
 
-The map everyone sees is **public/campaign.json** in the repository: holders, notes, battles and the change log. The page loads it every time it opens. To change what everyone sees:
-
-1. Open the site (or `npm run dev`), enter GM mode and make your changes.
-2. Click **Save to file** in the top bar. It downloads `campaign.json`.
-3. Replace `public/campaign.json` in the repository with that file, commit and push to `main`. (On github.com you can also open the file, choose Edit, and upload or paste the new contents.)
-4. GitHub rebuilds the site (about a minute); then everyone sees the new map after a refresh.
-
-The top bar tells you where you are: **Unsaved changes** (not yet in a file), **Saved to file, not published yet** (downloaded but not yet the repository's copy). If `campaign.json` is missing or broken the page shows the default start with a notice. `npm run validate` (and the deploy) check the file against the current map, so a file made for an older map is rejected before it goes live.
-
-Why not automatic? GitHub Pages is read-only, so the page cannot write the file itself. A database (live updates for everyone, no manual step) is the planned next step.
+Until the switch, the group's map on GitHub Pages shows `public/campaign.json` from `main`, and still uses the old steps: in GM mode there, click **Save to file**, replace `public/campaign.json` on `main` with the download, and push. `npm run validate` and the deploy reject a file made for an older map. On `next`, that file is only the starting map for `npm run dev`.
 
 ## Putting it on GitHub Pages
 
@@ -120,7 +116,7 @@ The test copy of the app runs at https://mango-flower-079add500.5.azurestaticapp
 | Deployment token | GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN` |
 
 - **Deploy:** push to `next`. `.github/workflows/deploy-azure.yml` runs the tests and the build, then publishes. If either fails, nothing is published.
-- **Campaign data:** `GET /api/campaign` returns the stored file (code in `api/`). Anyone with the address can read it. The map doesn't use it yet.
+- **Campaign data:** `GET /api/campaign` returns the stored file (code in `api/`). Anyone with the address can read it. The map checks it every 5 seconds and gets an empty "nothing changed" reply (304) if it has the latest version.
 - **Saving:** `PUT /api/campaign` with the headers `X-GM-Passcode` and `If-Match` (the version tag the change started from). An outdated save gets 412. Data the map would have to repair is refused, so history can't be lost unnoticed. `POST /api/gm-check` only checks a passcode.
 - **Change a passcode:** `az staticwebapp appsettings set --name westeros-tracker --resource-group rg-westeros-tracker --setting-names "GM_PASSCODE_OWNER=<new>" --output none`. It takes about a minute to settle.
 - **Earlier versions** of the file are kept for 30 days from when each was saved (`azure/storage-lifecycle.json`).
@@ -131,5 +127,4 @@ The test copy of the app runs at https://mango-flower-079add500.5.azurestaticapp
 
 ## Next up
 
-- Try the publish flow for real (change the map, Save to file, replace `public/campaign.json`, push).
-- A database, so changes show up for everyone without the manual publish step.
+- Move the group to the Azure site: step 5 of [docs/live-updates-plan.md](docs/live-updates-plan.md), including its must-fix list.
