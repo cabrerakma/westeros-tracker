@@ -3,7 +3,7 @@ import { stateKey } from "./campaign";
 import { historyReducer, initialHistory, type Action, type History } from "./game";
 import type { PasscodeResult, Server } from "./server";
 
-export const REFRESH_MS = 5000;
+export const REFRESH_MS = 5000; // how often to retry a failed load or save, and to look for updates when live
 
 /** Why a GM's change isn't saved yet. */
 export type SaveProblem = "offline" | "passcode" | "refused";
@@ -22,8 +22,9 @@ export type Sync = ReturnType<typeof createSync>;
 /**
  * Keeps the map on screen and the stored campaign the same. It owns the history, so a change and an
  * arriving update can never overlap: whichever comes first is fully applied before the other is looked at.
+ * With `live` off, the map is loaded once when the page opens, and only a page refresh shows newer changes.
  */
-export function createSync(server: Server) {
+export function createSync(server: Server, live: boolean) {
   let snap: Snapshot = { hist: null, gm: false, unsaved: false, problem: null, clash: false, cantRefresh: false };
   const listeners = new Set<() => void>();
 
@@ -105,7 +106,7 @@ export function createSync(server: Server) {
     else if (snap.cantRefresh !== (result.kind === "failed")) update({ cantRefresh: result.kind === "failed" });
   }
 
-  const tick = () => (snap.unsaved ? save() : visible ? refresh() : Promise.resolve());
+  const tick = () => (snap.unsaved ? save() : visible && (live || !snap.hist) ? refresh() : Promise.resolve());
 
   return {
     getSnapshot: () => snap,
@@ -118,7 +119,7 @@ export function createSync(server: Server) {
       timer = setInterval(() => void tick(), REFRESH_MS);
     },
     stop: () => clearInterval(timer),
-    /** A hidden tab doesn't ask for updates. It asks at once when it is shown again. */
+    /** A hidden tab doesn't ask for updates. When live, it asks at once when it is shown again. */
     setVisible(now: boolean) {
       const shown = now && !visible;
       visible = now;

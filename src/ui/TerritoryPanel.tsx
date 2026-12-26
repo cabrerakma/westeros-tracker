@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { REGIONS, TERRITORIES } from "../data";
+import { CAMPAIGN } from "../campaign";
 import { controlState } from "../state/status";
 import type { Faction, FactionId, Territory } from "../types";
 
@@ -15,21 +15,56 @@ interface Props {
   onZoom(): void;
 }
 
+const areaName = (id?: string) => CAMPAIGN.territories.find((x) => x.id === id)?.name;
+/** The board game map has no seat houses, but castles matter there. */
+const castleText = (t: Territory) => (t.tier === "fortress" ? "Stronghold" : t.tier === "castle" ? "Castle" : "None");
 const STATE_TEXT = { controlled: "Held by its home faction", occupied: "Occupied (held by another faction)", unclaimed: "Unclaimed" } as const;
 
 export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHolder, onNote, onSelect, onZoom }: Props) {
   const name = (id: string) => (id === "neutral" ? "Unclaimed" : (factions.find((f) => f.id === id)?.name ?? id));
   const [draft, setDraft] = useState<string | null>(null); // the note being typed; an arriving update must not replace it
   const state = controlState(holder, t.homeFaction);
+  const ports = CAMPAIGN.territories.filter((x) => x.port === t.id);
 
   return (
     <section className="territory-panel">
       <h2>{t.name}</h2>
       <dl>
-        <dt>Seat house</dt>
-        <dd>{t.seatHouse}</dd>
-        <dt>Region</dt>
-        <dd>{REGIONS.find((r) => r.id === t.region)?.name}</dd>
+        {t.seatHouse && (
+          <>
+            <dt>Seat house</dt>
+            <dd>{t.seatHouse}</dd>
+          </>
+        )}
+        {t.sea ? (
+          <>
+            <dt>Type</dt>
+            <dd>Sea</dd>
+          </>
+        ) : (
+          <>
+            <dt>Region</dt>
+            <dd>{CAMPAIGN.regions.find((r) => r.id === t.region)?.name}</dd>
+          </>
+        )}
+        {!t.seatHouse && !t.sea && (
+          <>
+            <dt>Castle</dt>
+            <dd>{castleText(t)}</dd>
+          </>
+        )}
+        {t.port && (
+          <>
+            <dt>Port</dt>
+            <dd>On {areaName(t.port)}</dd>
+          </>
+        )}
+        {ports.length > 0 && (
+          <>
+            <dt>Ports</dt>
+            <dd>{ports.map((p) => p.name).join(", ")}</dd>
+          </>
+        )}
         <dt>Held by</dt>
         <dd>
           {gm ? (
@@ -44,15 +79,19 @@ export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHol
             name(holder)
           )}
         </dd>
-        <dt>Home faction</dt>
-        <dd>{name(t.homeFaction)}</dd>
-        <dt>State</dt>
-        <dd>{STATE_TEXT[state]}</dd>
+        {!t.sea && (
+          <>
+            <dt>Home faction</dt>
+            <dd>{name(t.homeFaction)}</dd>
+            <dt>State</dt>
+            <dd>{STATE_TEXT[state]}</dd>
+          </>
+        )}
         <dt>Neighbors</dt>
         <dd>
           {t.adjacent.map((n) => (
             <button key={n} className="link" onClick={() => onSelect(n)}>
-              {TERRITORIES.find((x) => x.id === n)?.name}
+              {areaName(n)}
             </button>
           ))}
         </dd>

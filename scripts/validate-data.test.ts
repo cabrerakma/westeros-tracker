@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs module without types
-import { loadData, validateData } from "./validate-data.mjs";
+import { loadBoardData, loadData, validateData } from "./validate-data.mjs";
 
 const find = (d: any, id: string) => d.territories.find((t: any) => t.id === id);
 
@@ -99,5 +99,14 @@ describe("validator catches problems", () => {
     const d = fresh();
     d.regions.push({ id: "empty", name: "Empty", labelPos: [0, 0] });
     expect(validateData(d).join("\n")).toMatch(/has no territories/);
+  });
+});
+
+describe("board game map", () => {
+  it("is valid", () => expect(validateData(loadBoardData())).toEqual([]));
+  it("catches a port that opens onto a sea next to nothing", () => {
+    const data = loadBoardData();
+    data.territories.find((t: { id: string }) => t.id === "winterfell").port = "sea-of-dorne";
+    expect(validateData(data)).toHaveLength(1);
   });
 });

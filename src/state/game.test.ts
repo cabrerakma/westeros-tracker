@@ -188,3 +188,30 @@ describe("replaceHistory", () => {
     expect(h.present.log).toHaveLength(0);
   });
 });
+
+describe("the board game campaign", () => {
+  const board = () => initialHistory(initialState("board-game-start"));
+  it("changes, undoes and resets land and seas", () => {
+    let h = run(board(), setHolder("winterfell", "greyjoy"), setHolder("the-narrow-sea", "stark"));
+    expect([h.present.territories.winterfell.holder, h.present.territories["the-narrow-sea"].holder]).toEqual(["greyjoy", "stark"]);
+    h = run(h, { type: "undo", ...meta() });
+    expect(h.present.territories["the-narrow-sea"].holder).toBe("neutral");
+    h = run(h, { type: "loadScenario", scenarioId: "board-game-blank", ...meta() });
+    expect(new Set(Object.values(h.present.territories).map((t) => t.holder))).toEqual(new Set(["neutral"]));
+    expect(h.present.scenarioId).toBe("board-game-blank");
+  });
+  it("can't load the other map's starting position or a backup of it, and the reverse", () => {
+    const b = board();
+    const w = fresh();
+    expect(run(b, { type: "loadScenario", scenarioId: "blank", ...meta() })).toBe(b);
+    expect(run(b, { type: "importState", state: w.present, ...meta() })).toBe(b);
+    expect(run(w, { type: "loadScenario", scenarioId: "board-game-blank", ...meta() })).toBe(w);
+    expect(run(w, { type: "importState", state: b.present, ...meta() })).toBe(w);
+  });
+  it("survives saving and loading, with a battle at sea", () => {
+    const side = (faction: string) => ({ faction, players: ["A"] });
+    const h = run(board(), { type: "addBattle", battleId: "b1", territory: "ironmans-bay", date: "2026-12-26T12:00:00.000Z", attacker: side("lannister"), defender: side("greyjoy"), outcome: "captured", applyHolder: true, ...meta() });
+    expect(normalizeState(JSON.parse(JSON.stringify(h.present)))).toEqual(h.present);
+    expect(h.present.territories["ironmans-bay"].holder).toBe("lannister");
+  });
+});

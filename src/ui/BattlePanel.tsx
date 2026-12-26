@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { battlesFor, factionLabel, fromDateInput, knownPlayers, parsePlayers, territoryName, territoryStats, toDateInput } from "../state/battles";
+import { battlesFor, factionLabel, fromDateInput, knownPlayers, parsePlayers, territoryStats, toDateInput } from "../state/battles";
 import type { Battle, Faction, FactionId, Territory } from "../types";
 
 export interface BattleInput {
@@ -95,7 +95,7 @@ export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, o
               </div>
               {b.outcome === "captured" && b.holderAfter !== b.holderBefore && (
                 <div className="muted small">
-                  {territoryName(b.territory)} went from {label(b.holderBefore)} to {label(b.holderAfter)}.
+                  {territory.name} went from {label(b.holderBefore)} to {label(b.holderAfter)}.
                 </div>
               )}
               {b.note && <div className="battle-note">{b.note}</div>}

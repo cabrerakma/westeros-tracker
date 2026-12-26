@@ -21,15 +21,17 @@ export interface Region {
   labelRotate?: number; // degrees
 }
 
-export type Tier = "city" | "fortress" | "castle" | "holdfast";
+export type Tier = "city" | "fortress" | "castle" | "holdfast" | "none";
 
 export interface Territory {
   id: TerritoryId;
   name: string;
-  seatHouse: string;
+  seatHouse?: string; // not on the board game map
   region: RegionId;
   homeFaction: FactionId; // may be "neutral" (the Vale)
-  tier: Tier;
+  tier: Tier; // on the board game map: fortress = stronghold, none = no castle
+  sea?: boolean; // a sea area
+  port?: TerritoryId; // the sea this area's port opens onto
   seat: [number, number];
   path?: string; // merged from territories.geo.json (generated in M1)
   adjacent: TerritoryId[]; // land and sea links, symmetric
@@ -76,4 +78,15 @@ export interface Scenario {
   name: string;
   factions: Faction[];
   territories: Record<TerritoryId, TerritoryState>;
+}
+
+/** One of the maps on the site, with its own holders, battles and stored file. */
+export interface Campaign {
+  id: string;
+  name: string;
+  fileName: string; // start of a backup file's name
+  regions: Region[];
+  territories: Territory[];
+  scenarios: Record<string, Scenario>;
+  defaultScenarioId: string;
 }

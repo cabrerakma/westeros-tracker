@@ -1,6 +1,7 @@
 import type { Tier } from "../types";
+import { CASTLE_SHAPE, STRONGHOLD_SHAPE } from "./castleShapes";
 
-const SIZE: Record<Tier, number> = { city: 25, fortress: 20, castle: 16, holdfast: 12 };
+const SIZE: Record<Tier, number> = { city: 25, fortress: 20, castle: 16, holdfast: 12, none: 0 };
 
 /** Simple original castle mark, centered on the seat point. Size depends on tier. */
 export function CastleIcon({ tier }: { tier: Tier }) {
@@ -41,4 +42,13 @@ export function CastleIcon({ tier }: { tier: Tier }) {
       <path d={`M${-tw * 0.3} ${y + h}v-${h * 0.22}a${tw * 0.3} ${tw * 0.3} 0 0 1 ${tw * 0.6} 0v${h * 0.22}Z`} className="gate" />
     </g>
   );
+}
+
+/** Board game map: the owner's stronghold and castle icons, or a dot for an area with neither. */
+export function BoardIcon({ tier }: { tier: Tier }) {
+  if (tier === "none") return <circle r={2.6} className="castle-dot" />;
+  const [shape, width] = tier === "fortress" ? [STRONGHOLD_SHAPE, 27] : [CASTLE_SHAPE, 22];
+  const [x, y, w, h] = shape.box;
+  const scale = width / w;
+  return <path d={shape.d} transform={`translate(${-width / 2} ${8 - h * scale}) scale(${scale}) translate(${-x} ${-y})`} className="board-castle" strokeWidth={2.4 / scale} />;
 }

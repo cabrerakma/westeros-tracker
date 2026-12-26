@@ -70,7 +70,7 @@ const SAVED = { gm: true, unsaved: false, problem: null, clash: false };
 beforeEach(() => {
   vi.useFakeTimers();
   server = pretendServer();
-  sync = createSync(server.api);
+  sync = createSync(server.api, true);
 });
 afterEach(() => {
   sync.stop();
@@ -157,6 +157,51 @@ describe("live refresh", () => {
     release();
     await settle();
     expect(holder(shown(), "winterfell")).toBe("bolton");
+  });
+});
+
+describe("with live updates off", () => {
+  beforeEach(() => {
+    sync = createSync(server.api, false);
+  });
+  it("shows the other GM's change only after the page is refreshed", async () => {
+    await open();
+    server.other(give("winterfell", "bolton"));
+    await nextCheck();
+    sync.setVisible(false);
+    sync.setVisible(true);
+    await nextCheck();
+    expect(server.loads).toBe(1);
+    expect(holder(shown(), "winterfell")).toBe("stark");
+    sync.stop();
+    sync = createSync(server.api, false); // a refreshed page
+    await open();
+    expect(holder(shown(), "winterfell")).toBe("bolton");
+  });
+  it("still keeps trying until the map has loaded", async () => {
+    server.online = false;
+    await open();
+    server.online = true;
+    await nextCheck();
+    expect(shown()).toEqual(server.state);
+  });
+  it("still retries a failed save", async () => {
+    await openAsGm();
+    server.online = false;
+    sync.dispatch(give("winterfell", "bolton"));
+    await settle();
+    server.online = true;
+    await nextCheck();
+    expect(flags()).toEqual(SAVED);
+    expect(holder(server.state, "winterfell")).toBe("bolton");
+  });
+  it("still protects the other GM's change from a save made on an old map", async () => {
+    await openAsGm();
+    server.other(give("pyke", "stark"));
+    sync.dispatch(give("winterfell", "bolton"));
+    await settle();
+    expect(flags()).toEqual({ ...SAVED, clash: true });
+    expect(shown()).toEqual(server.state);
   });
 });
 

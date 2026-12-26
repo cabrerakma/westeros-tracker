@@ -17,6 +17,7 @@ button.link { border: none; background: none; color: var(--accent); text-decorat
 .app { display: flex; flex-direction: column; height: 100%; }
 .topbar { display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: #3b2f20; color: #f1e6c8; }
 .topbar h1 { font: 600 18px var(--font-display); letter-spacing: 0.08em; margin: 0; }
+.campaign { font: inherit; max-width: 100%; padding: 4px 6px; border: 1px solid var(--ink-soft); border-radius: 4px; background: var(--panel); color: var(--ink); }
 .topbar .turn { opacity: 0.8; }
 .topbar .spacer { flex: 1; }
 .layers { position: relative; }
@@ -49,6 +50,24 @@ button.link { border: none; background: none; color: var(--accent); text-decorat
 .river.big { stroke-width: 1.8; }
 .mountain { fill: #bfb394; stroke: #6f6247; stroke-width: 0.7; opacity: 0.85; }
 .road { fill: none; stroke: #8a7350; stroke-width: 1.1; stroke-dasharray: 4 4; opacity: 0.7; }
+/* board game map: one blue for all water, thicker borders, the owner's castle icons */
+.board .terr { stroke: #4f4130; stroke-width: 1.8; stroke-linejoin: round; }
+.board .terr.sea:not(:focus-visible) { stroke: none; }
+.board .scenery { fill: #dfe2d8; }
+.board .region-border { stroke: #33281a; stroke-width: 3; }
+.board .river { stroke: #4f86a8; opacity: 1; }
+.board .river.wide { stroke-width: 5; stroke-linejoin: round; }
+.board .mountain { fill: #d8ccac; stroke: #8a7c5e; stroke-width: 1; stroke-linejoin: round; opacity: 1; }
+.tree { fill: #a9b48c; stroke: #74805a; stroke-width: 0.9; }
+.bridge { fill: #c9b27c; stroke: #4f4130; stroke-width: 1.1; }
+.sea-border { fill: none; stroke: #e6f0f5; stroke-width: 2.2; stroke-dasharray: 8 6; }
+.board-castle { fill: #1d160d; fill-rule: evenodd; stroke: #f4ecd6; stroke-linejoin: round; paint-order: stroke; }
+.castle-dot { fill: #2c2115; }
+.port circle { fill: #f4ecd6; stroke: #29485a; stroke-width: 1.3; }
+.port path, .port .ring { fill: none; stroke: #29485a; stroke-width: 1.4; stroke-linecap: round; }
+.ship circle { stroke: #f4ecd6; stroke-width: 1.8; }
+.ship path { fill: #fff; }
+.sea-label { font-family: var(--font-body); font-style: italic; fill: #fff; paint-order: stroke; stroke: #2f5f7d; stroke-linejoin: round; }
 .region-name { font-family: var(--font-display); font-weight: 600; fill: #3a2c1a; paint-order: stroke; stroke: rgba(244, 236, 214, 0.75); stroke-width: 3px; stroke-linejoin: round; }
 .region-caption { font-family: var(--font-body); fill: #2f2415; paint-order: stroke; stroke: rgba(244, 236, 214, 0.8); stroke-width: 3px; }
 .castle { fill: #3b2f20; stroke: #f4ecd6; stroke-width: 1.2; stroke-linejoin: round; }

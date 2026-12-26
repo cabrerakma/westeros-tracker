@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import { getCampaign } from "../api/src/campaign.js";
+import { forCampaign } from "../api/src/campaigns.js";
 import { findGm } from "../api/src/passcodes.js";
 import { saveCampaign } from "../api/src/save.js";
 
 const PASSCODE = "local-test";
 
 /**
- * A pretend server for `npm run dev`, with the real load and save rules but the campaign kept in memory.
+ * A pretend server for `npm run dev`, with the real load and save rules but the campaigns kept in memory.
  * Trying things out can therefore never change the real campaign. Restarting starts over.
  */
 export function devApi() {
@@ -15,13 +16,21 @@ export function devApi() {
     apply: "serve",
     configureServer(vite) {
       let version = 1;
-      let file = { body: readFileSync(new URL("../public/campaign.json", import.meta.url)), etag: '"dev-1"' };
+      const files = { "campaign.json": { body: readFileSync(new URL("../public/campaign.json", import.meta.url)), etag: '"dev-1"' } };
+      /** The board game campaign has no published file, so it starts from its starting position. */
+      const stored = async (name) => {
+        if (!files[name]) {
+          const { initialState } = await vite.ssrLoadModule("/src/state/game.ts");
+          files[name] ??= { body: Buffer.from(JSON.stringify(initialState("board-game-start"))), etag: '"dev-1"' };
+        }
+        return files[name];
+      };
       const gm = (passcode) => findGm(passcode, { GM_PASSCODE_OWNER: PASSCODE });
       const logError = (err) => console.error("dev-api:", err);
-      const write = async (text, tag) => {
-        if (tag !== file.etag) throw Object.assign(new Error("newer version stored"), { statusCode: 412 });
-        file = { body: Buffer.from(text), etag: `"dev-${++version}"` };
-        return file.etag;
+      const write = (name) => async (text, tag) => {
+        if (tag !== (await stored(name)).etag) throw Object.assign(new Error("newer version stored"), { statusCode: 412 });
+        files[name] = { body: Buffer.from(text), etag: `"dev-${++version}"` };
+        return files[name].etag;
       };
       const readText = async (req) => {
         const chunks = [];
@@ -30,14 +39,17 @@ export function devApi() {
       };
 
       const answer = async (req) => {
-        const path = req.url.split("?")[0];
+        const { pathname: path, searchParams } = new URL(req.url, "http://localhost");
+        const name = searchParams.get("name");
         const passcode = req.headers["x-gm-passcode"];
         if (path === "/api/gm-check" && req.method === "POST") return { status: gm(passcode) ? 204 : 401 };
         if (path !== "/api/campaign") return { status: 404 };
-        if (req.method === "GET") return getCampaign(async () => file, req.headers["if-none-match"], logError);
+        if (req.method === "GET") return forCampaign(name, ({ file }) => getCampaign(() => stored(file), req.headers["if-none-match"], logError));
         if (req.method !== "PUT") return { status: 405 };
         const { isValidCampaign } = await vite.ssrLoadModule("/api/shared/check.ts");
-        return saveCampaign({ passcode, ifMatch: req.headers["if-match"], readText: () => readText(req) }, { findGm: gm, check: isValidCampaign, write, logError });
+        return forCampaign(name, ({ id, file }) =>
+          saveCampaign({ passcode, ifMatch: req.headers["if-match"], readText: () => readText(req) }, { findGm: gm, check: (data) => isValidCampaign(data, id), write: write(file), logError }),
+        );
       };
 
       vite.middlewares.use((req, res, next) => {
@@ -47,7 +59,7 @@ export function devApi() {
           res.end(jsonBody ? JSON.stringify(jsonBody) : body);
         }, next);
       });
-      vite.config.logger.info(`\n  Pretend campaign for testing. GM passcode: ${PASSCODE}\n`);
+      vite.config.logger.info(`\n  Pretend campaigns for testing. GM passcode: ${PASSCODE}\n`);
     },
   };
 }

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { FACTIONS, SCENARIOS, TERRITORIES } from "./data";
+import { CAMPAIGN } from "./campaign";
+import { CAMPAIGNS, FACTIONS, SECOND_CAMPAIGN } from "./data";
 import { MapView, type Layers, type MapHandle } from "./map/MapView";
-import { newMeta, normalizeState, type History } from "./state/game";
-import { downloadBackup } from "./state/persistence";
+import { newMeta, type History } from "./state/game";
+import { downloadBackup, readBackup } from "./state/persistence";
 import { createServer } from "./state/server";
 import { createSync, type SaveProblem, type Snapshot } from "./state/sync";
 import { BattlePanel, type BattleInput } from "./ui/BattlePanel";
@@ -10,7 +11,9 @@ import { Legend } from "./ui/Legend";
 import { LogPanel } from "./ui/LogPanel";
 import { TerritoryPanel } from "./ui/TerritoryPanel";
 
-const sync = createSync(createServer());
+/** Off: people refresh the page to see changes. On: open maps also check every few seconds. */
+const LIVE_UPDATES = false;
+const sync = createSync(createServer(document.baseURI, CAMPAIGN.id), LIVE_UPDATES);
 const { dispatch } = sync;
 
 const LAYER_LABELS: [keyof Layers, string][] = [
@@ -56,8 +59,8 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tab, setTab] = useState<"key" | "territory" | "changes">("key");
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [layers, setLayers] = useState<Layers>({ regionBorders: true, regionNames: true, regionCaptions: true, castleLabels: true });
-  const [resetTo, setResetTo] = useState("war-of-five-kings");
+  const [layers, setLayers] = useState<Layers>(CAMPAIGN.id === "board-game" ? { regionBorders: true, regionNames: false, regionCaptions: false, castleLabels: true } : { regionBorders: true, regionNames: true, regionCaptions: true, castleLabels: true });
+  const [resetTo, setResetTo] = useState(CAMPAIGN.defaultScenarioId);
 
   // Closing or refreshing with unsaved edits would lose them, so the browser asks first.
   useEffect(() => {
@@ -79,7 +82,7 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
     [cbSafe, factions],
   );
   const holders = useMemo(() => Object.fromEntries(Object.entries(state.territories).map(([id, s]) => [id, s.holder])), [state.territories]);
-  const selected = TERRITORIES.find((t) => t.id === selectedId);
+  const selected = CAMPAIGN.territories.find((t) => t.id === selectedId);
   const paintFaction = paintId ? factions.find((f) => f.id === paintId) : undefined;
   const paintName = paintId === "neutral" ? "Unclaimed" : paintFaction?.name;
 
@@ -134,30 +137,37 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
   }, [gm, undo, redo]);
 
   const reset = () => {
-    const name = SCENARIOS[resetTo].name;
-    if (!window.confirm(`Reset the whole map to "${name}"?\n\nThis also clears the battle history and the change log. Everyone sees the change straight away. A backup file of everything is downloaded first, and you can still undo.`)) return;
-    downloadBackup(state, "westeros-backup-before-reset");
+    const name = CAMPAIGN.scenarios[resetTo].name;
+    if (!window.confirm(`Reset the "${CAMPAIGN.name}" campaign to "${name}"?\n\nThis also clears its battle history and change log. ${SECOND_CAMPAIGN ? "The other campaign isn't touched. " : ""}Everyone sees the change when they open or refresh the map. A backup file of everything is downloaded first, and you can still undo.`)) return;
+    downloadBackup(state, "backup-before-reset");
     dispatch({ type: "loadScenario", scenarioId: resetTo, ...newMeta() });
     setPaintId(null);
   };
 
   const loadFromFile = async (file: File | undefined) => {
     if (!file) return;
-    try {
-      const loaded = normalizeState(JSON.parse(await file.text()));
-      if (!loaded) throw new Error("not a Westeros map file");
-      if (!window.confirm(`Replace the current map with the one in "${file.name}"?\n\nEveryone sees the change straight away. You can still undo.`)) return;
-      dispatch({ type: "importState", state: loaded, ...newMeta() });
-      setPaintId(null);
-    } catch {
-      window.alert("That file could not be read as a Westeros map. Nothing was changed.");
-    }
+    const read = readBackup(await file.text().catch(() => ""), CAMPAIGN.id);
+    if ("error" in read) return window.alert(read.error);
+    if (!window.confirm(`Replace the "${CAMPAIGN.name}" campaign with the one in "${file.name}"?\n\nEveryone sees the change when they open or refresh the map. You can still undo.`)) return;
+    dispatch({ type: "importState", state: read.state, ...newMeta() });
+    setPaintId(null);
   };
 
   return (
     <div className="app">
       <header className="topbar">
         <h1>Westeros Tracker</h1>
+        {/* Opens the campaign's own address, so the page loads again and nothing carries over. If an unsaved
+            change makes the browser ask first and the GM stays, the menu still shows this campaign. */}
+        {SECOND_CAMPAIGN && (
+          <select className="campaign" aria-label="Campaign" value={CAMPAIGN.id} onChange={(e) => window.location.assign(`?campaign=${e.target.value}`)}>
+            {Object.values(CAMPAIGNS).map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        )}
         {gm && <span className="badge">GM mode</span>}
         <span role="status">
           {gm && <span className={problem ? "badge warn" : "badge info"}>{problem ? "Not saved" : unsaved ? "Saving…" : "Saved"}</span>}
@@ -253,7 +263,7 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
               />
             ) : (
               <section>
-                <h2>Westeros</h2>
+                <h2>{CAMPAIGN.name}</h2>
                 <p>Click a territory to see its details. Drag to pan, scroll or pinch to zoom.</p>
               </section>
             )}
@@ -279,7 +289,7 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
             {gm && (
               <section className="reset">
                 <h2>Backup</h2>
-                <p className="muted small">Your changes save by themselves, and everyone sees them within a few seconds. A backup file is a copy to keep, which you can load again later.</p>
+                <p className="muted small">Your changes save by themselves, and everyone sees them when they open or refresh the map. A backup file is a copy to keep, which you can load again later.</p>
                 <div className="battle-actions">
                   <button onClick={() => downloadBackup(state)}>Download backup</button>
                   <label className="file-button">
@@ -297,7 +307,7 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
                 <h2>Reset the map</h2>
                 <p className="muted small">Puts every holder back to a starting position and clears the battle history and change log. A backup file of everything downloads first, and you can undo.</p>
                 <select value={resetTo} onChange={(e) => setResetTo(e.target.value)} aria-label="Starting position">
-                  {Object.values(SCENARIOS).map((s) => (
+                  {Object.values(CAMPAIGN.scenarios).map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.name}
                     </option>

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { controlState, regionSummary, shortFactionName } from "./status";
-import { FACTIONS, REGIONS, SCENARIOS, TERRITORIES } from "../data";
+import { CAMPAIGNS, FACTIONS } from "../data";
+
+const { regions: REGIONS, territories: TERRITORIES, scenarios: SCENARIOS } = CAMPAIGNS.westeros;
 
 describe("controlState", () => {
   it("controlled when holder is home", () => expect(controlState("lannister", "lannister")).toBe("controlled"));

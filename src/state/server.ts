@@ -1,3 +1,4 @@
+import { WESTEROS_ID, campaignOf } from "../data";
 import type { GameState } from "../types";
 import { normalizeState } from "./game";
 
@@ -19,19 +20,20 @@ export interface Server {
 /** Without a limit, a phone that loses signal mid-request could wait for minutes. */
 const TIMEOUT_MS = 15_000;
 
-/** The campaign API (see api/). It never throws: every problem becomes a result the map can act on. */
-export function createServer(base: string = document.baseURI): Server {
+/** The API for one campaign (see api/). It never throws: every problem becomes a result the map can act on. */
+export function createServer(base: string = document.baseURI, campaignId: string = WESTEROS_ID): Server {
+  const address = campaignId === WESTEROS_ID ? "api/campaign" : `api/campaign?name=${campaignId}`;
   const call = (path: string, init: RequestInit) => fetch(new URL(path, base), { cache: "no-store", signal: AbortSignal.timeout?.(TIMEOUT_MS), ...init }); // ?. for older phones without it
 
   return {
     async load(tag) {
       try {
-        const res = await call("api/campaign", { headers: tag ? { "If-None-Match": tag } : {} });
+        const res = await call(address, { headers: tag ? { "If-None-Match": tag } : {} });
         if (res.status === 304) return { kind: "same" };
         const newTag = res.headers.get("ETag");
         if (!res.ok || !newTag) return { kind: "failed" };
         const state = normalizeState(await res.json());
-        return state ? { kind: "new", state, tag: newTag } : { kind: "failed" };
+        return state && campaignOf(state.scenarioId).id === campaignId ? { kind: "new", state, tag: newTag } : { kind: "failed" };
       } catch {
         return { kind: "failed" };
       }
@@ -39,7 +41,7 @@ export function createServer(base: string = document.baseURI): Server {
 
     async save(state, tag, passcode) {
       try {
-        const res = await call("api/campaign", {
+        const res = await call(address, {
           method: "PUT",
           headers: { "Content-Type": "application/json", "If-Match": tag, "X-GM-Passcode": passcode },
           body: JSON.stringify(state),

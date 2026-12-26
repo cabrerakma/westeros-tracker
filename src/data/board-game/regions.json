@@ -1,0 +1,84 @@
+[
+  {
+    "id": "the-north",
+    "name": "The North",
+    "labelPos": [
+      446.1,
+      276
+    ],
+    "labelSize": 36
+  },
+  {
+    "id": "the-riverlands",
+    "name": "The Riverlands",
+    "labelPos": [
+      376.7,
+      829.4
+    ],
+    "labelSize": 21
+  },
+  {
+    "id": "the-vale",
+    "name": "The Vale",
+    "labelPos": [
+      547.9,
+      752.4
+    ],
+    "labelSize": 36
+  },
+  {
+    "id": "the-iron-islands",
+    "name": "The Iron Islands",
+    "labelPos": [
+      44.6,
+      705.5
+    ],
+    "labelSize": 15,
+    "labelRotate": -90
+  },
+  {
+    "id": "the-westerlands",
+    "name": "The Westerlands",
+    "labelPos": [
+      216.4,
+      907
+    ],
+    "labelSize": 13
+  },
+  {
+    "id": "the-crownlands",
+    "name": "The Crownlands",
+    "labelPos": [
+      414.5,
+      984.3
+    ],
+    "labelSize": 14.8
+  },
+  {
+    "id": "the-reach-region",
+    "name": "The Reach",
+    "labelPos": [
+      301.1,
+      1158.7
+    ],
+    "labelSize": 36
+  },
+  {
+    "id": "the-stormlands",
+    "name": "The Stormlands",
+    "labelPos": [
+      597.6,
+      1201.8
+    ],
+    "labelSize": 13
+  },
+  {
+    "id": "dorne",
+    "name": "Dorne",
+    "labelPos": [
+      371.3,
+      1374.5
+    ],
+    "labelSize": 33.6
+  }
+]

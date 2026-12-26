@@ -1,3 +1,4 @@
+import { WESTEROS_ID, campaignOf } from "../../src/data";
 import { normalizeState } from "../../src/state/game";
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
@@ -11,13 +12,13 @@ function same(a: unknown, b: unknown): boolean {
 }
 
 /**
- * May this be stored as the campaign? normalizeState repairs bad data by dropping it, which is fine when
+ * May this be stored as this campaign? Data for the other campaign's map is refused. normalizeState repairs bad data by dropping it, which is fine when
  * opening a file but would silently erase history when saving. So anything it would change is refused.
  */
-export function isValidCampaign(raw: unknown): boolean {
+export function isValidCampaign(raw: unknown, campaignId: string = WESTEROS_ID): boolean {
   try {
     const state = normalizeState(raw);
-    return state !== null && same(raw, state);
+    return state !== null && campaignOf(state.scenarioId).id === campaignId && same(raw, state);
   } catch {
     return false;
   }

@@ -2,13 +2,22 @@ import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo,
 import { select } from "d3-selection";
 import "d3-transition";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
-import { REGIONS, TERRITORIES } from "../data";
+import { CAMPAIGN } from "../campaign";
 import type { Faction, FactionId, Territory } from "../types";
 import { controlState } from "../state/status";
 import { regionSummary } from "../state/status";
-import { LAKES, MOUNTAINS, REGION_PATHS, RIVERS, ROADS, SCENERY, SCENERY_LABELS, SEA_LINKS, TERRITORY_PATHS, VIEWBOX } from "./geo";
-import { CastleIcon } from "./CastleIcon";
+import { BRIDGES, IS_BOARD, LAKES, MOUNTAINS, PORTS, REGION_PATHS, RIVERS, ROADS, SCENERY, SCENERY_LABELS, SEA_BORDERS, SEA_LINKS, SHIP_BESIDE, TERRITORY_PATHS, TREES, VIEWBOX } from "./geo";
+import { BoardIcon, CastleIcon } from "./CastleIcon";
 import { holderFill } from "./colors";
+
+const { regions: REGIONS, territories: TERRITORIES } = CAMPAIGN;
+const LAND = TERRITORIES.filter((t) => !t.sea);
+const SEAS = TERRITORIES.filter((t) => t.sea);
+const WATER = "#6a9cbd"; // board game map: every sea keeps this blue, so it never looks like land
+const isWide = (r: { size: number }) => r.size >= 3; // a river that blocks the way, drawn over the borders
+
+/** "Winterfell, House Stark, The North", or "Bay of Ice, sea". */
+const describePlace = (t: Territory) => [t.name, t.seatHouse, t.sea ? "sea" : REGIONS.find((r) => r.id === t.region)?.name].filter(Boolean).join(", ");
 
 export interface Layers {
   regionBorders: boolean;
@@ -37,18 +46,19 @@ interface ShapeProps {
   d: string;
   fill: string;
   label: string;
+  sea?: boolean;
   selected: boolean;
   hovered: boolean;
   onSelect(id: string): void;
   onHover(id: string | null, e?: React.MouseEvent): void;
 }
 
-const TerritoryShape = memo(function TerritoryShape({ id, d, fill, label, selected, hovered, onSelect, onHover }: ShapeProps) {
+const TerritoryShape = memo(function TerritoryShape({ id, d, fill, label, sea, selected, hovered, onSelect, onHover }: ShapeProps) {
   return (
     <path
       d={d}
       fill={fill}
-      className={"terr" + (hovered ? " hovered" : "") + (selected ? " selected" : "")}
+      className={"terr" + (sea ? " sea" : "") + (hovered ? " hovered" : "") + (selected ? " selected" : "")}
       vectorEffect="non-scaling-stroke"
       role="button"
       tabIndex={0}
@@ -134,6 +144,10 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
   const fills = useMemo(() => {
     const out: Record<string, string> = {};
     for (const t of TERRITORIES) {
+      if (t.sea) {
+        out[t.id] = WATER;
+        continue;
+      }
       const holder = holders[t.id];
       const f = factionById[holder];
       out[t.id] = holder === "neutral" || !f ? "url(#hatch)" : holderFill(f.color);
@@ -144,7 +158,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
   // Occupied: held by someone other than the home faction (and not unclaimed). Ring uses the home colour.
   const occupied = useMemo(
     () =>
-      TERRITORIES.filter((t) => controlState(holders[t.id], t.homeFaction) === "occupied" && factionById[t.homeFaction]).map((t) => ({
+      LAND.filter((t) => controlState(holders[t.id], t.homeFaction) === "occupied" && factionById[t.homeFaction]).map((t) => ({
         id: t.id,
         color: factionById[t.homeFaction].color,
       })),
@@ -162,12 +176,30 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
   const showLabel = (t: Territory) => {
     if (t.id === selectedId || t.id === hoverId) return true;
     if (!layers.castleLabels) return false;
+    // The board game map shows no region names when zoomed out, so its strongholds are named from the start.
+    if (IS_BOARD) return t.tier === "fortress" || k >= 1.5;
     return t.tier === "city" || t.tier === "fortress" ? k >= 1.6 : k >= 2.4;
   };
 
+  const shape = (t: Territory) => (
+    <TerritoryShape
+      key={t.id}
+      id={t.id}
+      d={TERRITORY_PATHS[t.id]}
+      fill={fills[t.id]}
+      label={`${describePlace(t)}. Held by ${factionById[holders[t.id]]?.name ?? holders[t.id]}`}
+      sea={t.sea}
+      selected={t.id === selectedId}
+      hovered={t.id === hoverId}
+      onSelect={onSelectCb}
+      onHover={onHover}
+    />
+  );
+  const shallows = IS_BOARD ? { fill: "#b9d3e2", stroke: "#b9d3e2", strokeWidth: 7 } : { fill: "#c3d2d8", stroke: "#c3d2d8", strokeWidth: 22 };
+
   return (
     <div className={"map-wrap" + (paintMode ? " painting" : "")} ref={wrapRef}>
-      <svg ref={svgRef} className="map-svg" viewBox={`0 0 ${VIEWBOX[2]} ${VIEWBOX[3]}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label="Map of Westeros" onClick={(e) => e.target === e.currentTarget && onSelect(null)}>
+      <svg ref={svgRef} className={"map-svg" + (IS_BOARD ? " board" : "")} viewBox={`0 0 ${VIEWBOX[2]} ${VIEWBOX[3]}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label={`Map: ${CAMPAIGN.name}`} onClick={(e) => e.target === e.currentTarget && onSelect(null)}>
         <defs>
           <radialGradient id="ocean" cx="50%" cy="45%" r="75%">
             <stop offset="0%" stopColor="#b9c9d0" />
@@ -183,14 +215,22 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
             </clipPath>
           ))}
         </defs>
-        <rect x={-2000} y={-2000} width={5000} height={6000} fill="url(#ocean)" onClick={() => onSelect(null)} />
+        <rect x={-2000} y={-2000} width={5000} height={6000} fill={IS_BOARD ? WATER : "url(#ocean)"} onClick={() => onSelect(null)} />
         <g ref={gRef}>
+          {/* sea areas and the borders between them (board game map) */}
+          {SEAS.map(shape)}
+          <g pointerEvents="none">
+            {SEA_BORDERS.map((d, i) => (
+              <path key={i} d={d} className="sea-border" vectorEffect="non-scaling-stroke" />
+            ))}
+          </g>
+
           {/* coastal shallows, drawn under the land */}
           <g className="shallows" pointerEvents="none">
             {Object.values(REGION_PATHS).map((d, i) => (
-              <path key={i} d={d} fill="#c3d2d8" stroke="#c3d2d8" strokeWidth={22} strokeLinejoin="round" />
+              <path key={i} d={d} {...shallows} strokeLinejoin="round" />
             ))}
-            <path d={SCENERY} fill="#c3d2d8" stroke="#c3d2d8" strokeWidth={22} strokeLinejoin="round" />
+            <path d={SCENERY} {...shallows} strokeLinejoin="round" />
           </g>
 
           {/* sea links for islands */}
@@ -207,19 +247,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
 
           {/* territories */}
           <g>
-            {TERRITORIES.map((t) => (
-              <TerritoryShape
-                key={t.id}
-                id={t.id}
-                d={TERRITORY_PATHS[t.id]}
-                fill={fills[t.id]}
-                label={`${t.name}, ${t.seatHouse}, ${REGIONS.find((r) => r.id === t.region)?.name}. Held by ${factionById[holders[t.id]]?.name ?? holders[t.id]}`}
-                selected={t.id === selectedId}
-                hovered={t.id === hoverId}
-                onSelect={onSelectCb}
-                onHover={onHover}
-              />
-            ))}
+            {LAND.map(shape)}
           </g>
 
           {/* occupied rings: a band in the home faction's colour just inside the border */}
@@ -233,14 +261,17 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
             {LAKES.map((d, i) => (
               <path key={"l" + i} d={d} className="lake" vectorEffect="non-scaling-stroke" />
             ))}
-            {RIVERS.map((r, i) => (
+            {RIVERS.filter((r) => !isWide(r)).map((r, i) => (
               <path key={"r" + i} d={r.d} className={r.size >= 2 ? "river big" : "river"} vectorEffect="non-scaling-stroke" />
             ))}
             {ROADS.map((r, i) => (
               <path key={"d" + i} d={r.d} className="road" vectorEffect="non-scaling-stroke" />
             ))}
+            {TREES.map(([x, y], i) => (
+              <path key={"t" + i} d={`M${x} ${y + 5}V${y + 1}M${x - 3.6} ${y + 2}L${x} ${y - 6}L${x + 3.6} ${y + 2}Z`} className="tree" vectorEffect="non-scaling-stroke" />
+            ))}
             {MOUNTAINS.map(([x, y], i) => (
-              <path key={"m" + i} d={`M${x - 4.5} ${y + 3}L${x - 1} ${y - 3.5}L${x + 1} ${y - 1}L${x + 2.5} ${y - 3}L${x + 5} ${y + 3}Z`} className="mountain" vectorEffect="non-scaling-stroke" />
+              <path key={"m" + i} d={IS_BOARD ? `M${x - 7} ${y + 5}L${x} ${y - 6}L${x + 7} ${y + 5}Z` : `M${x - 4.5} ${y + 3}L${x - 1} ${y - 3.5}L${x + 1} ${y - 1}L${x + 2.5} ${y - 3}L${x + 5} ${y + 3}Z`} className="mountain" vectorEffect="non-scaling-stroke" />
             ))}
           </g>
 
@@ -252,6 +283,16 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
               ))}
             </g>
           )}
+
+          {/* wide rivers block the way, except at a bridge (board game map) */}
+          <g pointerEvents="none">
+            {RIVERS.filter(isWide).map((r, i) => (
+              <path key={i} d={r.d} className="river wide" vectorEffect="non-scaling-stroke" />
+            ))}
+            {BRIDGES.map(([x, y], i) => (
+              <path key={"b" + i} transform={`translate(${x} ${y})`} d="M-13 5Q0 -9 13 5L13 9Q0 -2 -13 9Z" className="bridge" vectorEffect="non-scaling-stroke" />
+            ))}
+          </g>
 
           {/* selection / hover outline, on top of borders */}
           {(selectedId || hoverId) && (
@@ -294,11 +335,32 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
 
           {/* castles */}
           <g pointerEvents="none">
-            {TERRITORIES.map((t) => (
+            {LAND.map((t) => (
               <g key={t.id} transform={`translate(${t.seat[0]} ${t.seat[1]}) scale(${iconScale})`}>
-                <CastleIcon tier={t.tier} />
+                {IS_BOARD ? <BoardIcon tier={t.tier} /> : <CastleIcon tier={t.tier} />}
               </g>
             ))}
+            {Object.entries(PORTS).map(([id, [x, y]]) => (
+              <g key={"port-" + id} transform={`translate(${x} ${y}) scale(${iconScale})`} className="port">
+                <circle r={9} />
+                <path d="M0 -3V5.5M-3 -1H3M-5 1.5Q-4 5.5 0 5.5Q4 5.5 5 1.5" />
+                <circle cy={-4.6} r={1.6} className="ring" />
+              </g>
+            ))}
+            {/* a held sea shows a ship in its holder's color */}
+            {SEAS.map((t) => {
+              const f = factionById[holders[t.id]];
+              if (!f || f.id === "neutral") return null;
+              const beside = SHIP_BESIDE.includes(t.id);
+              const dx = beside && showLabel(t) ? t.name.length * labelSize * 0.27 + 14 * iconScale : 0;
+              const dy = beside ? -labelSize * 0.3 : 15 * iconScale;
+              return (
+                <g key={"ship-" + t.id} transform={`translate(${t.seat[0] + dx} ${t.seat[1] + dy}) scale(${iconScale})`} className="ship">
+                  <circle r={11} fill={f.color} />
+                  <path d="M-6.5 3H6.5L4.5 6.5H-4.5ZM-.6 -7V2H-5.5ZM1 -5V2H5Z" />
+                </g>
+              );
+            })}
           </g>
 
           {/* castle names */}
@@ -307,11 +369,11 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
               <text
                 key={t.id}
                 x={t.seat[0]}
-                y={t.seat[1] + (t.tier === "city" ? 16 : 13) * iconScale + labelSize * 0.9}
+                y={t.sea ? t.seat[1] : t.seat[1] + (t.tier === "city" ? 16 : t.tier === "none" ? 3 : 13 - (IS_BOARD ? 4 : 0)) * iconScale + labelSize * 0.9}
                 textAnchor="middle"
                 fontSize={labelSize}
                 strokeWidth={labelSize * 0.28}
-                className="castle-label"
+                className={t.sea ? "sea-label" : "castle-label"}
               >
                 {t.name}
               </text>
@@ -326,12 +388,12 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
             top: tip.y + 14 + 120 > (wrapRef.current?.clientHeight ?? Infinity) ? Math.max(0, tip.y - 134) : tip.y + 14,
           }} role="tooltip">
           <strong>{hovered.name}</strong>
-          <div>{hovered.seatHouse}</div>
-          <div>{REGIONS.find((r) => r.id === hovered.region)?.name}</div>
+          {hovered.seatHouse && <div>{hovered.seatHouse}</div>}
+          <div>{hovered.sea ? "Sea" : REGIONS.find((r) => r.id === hovered.region)?.name}</div>
           <div>
             Held by <b>{hoveredHolder?.name ?? holders[hovered.id]}</b>
           </div>
-          <div className="muted">{controlState(holders[hovered.id], hovered.homeFaction)}</div>
+          {!hovered.sea && <div className="muted">{controlState(holders[hovered.id], hovered.homeFaction)}</div>}
         </div>
       )}
     </div>

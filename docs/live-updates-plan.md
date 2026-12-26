@@ -8,11 +8,15 @@ something you can see working.
 
 Replaces docs/multi-session-plan.md.
 
+**Changed 2026-12-25 (owner's choice):** open maps no longer check every 5
+seconds. People refresh the page to see changes. The live version is still in
+the code: set `LIVE_UPDATES` to `true` in src/App.tsx to bring it back.
+
 ## How it fits together
 
 ```
 Browser (the same React app)
-   |  GET  /api/campaign    everyone, every 5 seconds
+   |  GET  /api/campaign    everyone, when the page opens
    |  PUT  /api/campaign    GMs only, sent with their passcode
    v
 Azure Static Web Apps, free plan: the website + a small API (Azure Functions)
@@ -27,8 +31,8 @@ Azure Blob Storage: one private file, campaign.json
 - **One passcode per GM**, stored in Azure settings and checked by the API,
   never in the page's code. `password234` is public, so it is retired. Use long
   random passcodes, because the first version has no limit on guesses.
-- **Check every 5 seconds**, and pause while the tab is hidden. Truly instant
-  updates (Azure SignalR) can come later if this feels slow.
+- **Update on page refresh only** (since 2026-12-25). Checking every 5 seconds,
+  paused while the tab is hidden, is built and switched off.
 - **Send the full map only when it changed.** Otherwise the API replies "nothing
   changed", which keeps data use far below the free plan's monthly limit.
 - **Two GMs saving at once:** the second save is refused, that GM's map
@@ -49,6 +53,9 @@ Azure Blob Storage: one private file, campaign.json
 | 3 (done 2026-12-23) | Add the save API: passcodes, checks on the data, clash protection | Protecting an API, ETags (version tags on a file) | A wrong passcode or outdated save is refused, with tests |
 | 4 (done 2026-12-25) | Connect the app: autosave, 5-second refresh, "Saved" / "Not saved" status | Reading logs: skipped for now | A change on one device appears on another |
 | 5 | Try it with both GMs on the copy, then switch | Monitoring and costs | The group uses the new link |
+
+**Before step 5 (owner, 2026-12-25):** add a second campaign on the same map, so
+the group has a reason to move. It is its own run.
 
 Each step is one run through the stages, with your review in between.
 
@@ -100,4 +107,4 @@ Decide before the trial ends, and before the group switches in step 5.
 
 ## Not included
 
-Multiple campaigns, player accounts, players logging battles, a custom domain.
+Player accounts, players logging battles, a custom domain.

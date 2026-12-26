@@ -2,27 +2,28 @@ import { app } from "@azure/functions";
 import { BlobServiceClient } from "@azure/storage-blob";
 import { isValidCampaign } from "../generated/check.js"; // built from shared/check.ts by `npm run build:api`
 import { getCampaign } from "./campaign.js";
+import { forCampaign } from "./campaigns.js";
 import { findGm } from "./passcodes.js";
 import { saveCampaign } from "./save.js";
 
-function campaignFile() {
+function campaignFile(file) {
   const connection = process.env.CAMPAIGN_STORAGE;
   if (!connection) throw new Error("The CAMPAIGN_STORAGE setting is missing");
-  // CAMPAIGN_FILE is for trying things locally without touching the real file.
-  return BlobServiceClient.fromConnectionString(connection).getContainerClient("campaign").getBlockBlobClient(process.env.CAMPAIGN_FILE || "campaign.json");
+  // CAMPAIGN_FILE_PREFIX is for trying things locally without touching the real files.
+  return BlobServiceClient.fromConnectionString(connection).getContainerClient("campaign").getBlockBlobClient((process.env.CAMPAIGN_FILE_PREFIX ?? "") + file);
 }
 
-async function readFile() {
+async function readFile(file) {
   // One download gives the file and its tag together, so they always belong to the same version.
-  const res = await campaignFile().download();
+  const res = await campaignFile(file).download();
   const chunks = [];
   for await (const chunk of res.readableStreamBody) chunks.push(chunk);
   return { body: Buffer.concat(chunks), etag: res.etag };
 }
 
 /** Storage itself compares the tag, so two saves at the same moment can't both succeed. */
-async function writeFile(text, tag, gm) {
-  const res = await campaignFile().upload(text, Buffer.byteLength(text), {
+async function writeFile(file, text, tag, gm) {
+  const res = await campaignFile(file).upload(text, Buffer.byteLength(text), {
     conditions: { ifMatch: tag },
     metadata: { savedby: gm },
     blobHTTPHeaders: { blobContentType: "application/json" },
@@ -37,7 +38,8 @@ app.http("campaign", {
   route: "campaign",
   methods: ["GET"],
   authLevel: "anonymous",
-  handler: (request, context) => getCampaign(readFile, request.headers.get("if-none-match"), logger(context, "Reading the campaign")),
+  handler: (request, context) =>
+    forCampaign(request.query.get("name"), ({ file }) => getCampaign(() => readFile(file), request.headers.get("if-none-match"), logger(context, `Reading ${file}`))),
 });
 
 app.http("campaign-save", {
@@ -45,9 +47,11 @@ app.http("campaign-save", {
   methods: ["PUT"],
   authLevel: "anonymous",
   handler: (request, context) =>
-    saveCampaign(
-      { passcode: request.headers.get("x-gm-passcode"), ifMatch: request.headers.get("if-match"), readText: () => request.text() },
-      { findGm: gmFor, check: isValidCampaign, write: writeFile, logError: logger(context, "Saving the campaign") },
+    forCampaign(request.query.get("name"), ({ id, file }) =>
+      saveCampaign(
+        { passcode: request.headers.get("x-gm-passcode"), ifMatch: request.headers.get("if-match"), readText: () => request.text() },
+        { findGm: gmFor, check: (data) => isValidCampaign(data, id), write: (...args) => writeFile(file, ...args), logError: logger(context, `Saving ${file}`) },
+      ),
     ),
 });
 

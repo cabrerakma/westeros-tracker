@@ -34,3 +34,17 @@ describe("isValidCampaign", () => {
     ["extra content", changed((s) => { s.extra = "x"; })],
   ])("refuses %s", (_, raw) => expect(isValidCampaign(raw)).toBe(false));
 });
+
+describe("isValidCampaign for each campaign", () => {
+  const board = JSON.parse(JSON.stringify(initialState("board-game-start")));
+  it("accepts a campaign's own map and refuses the other one's", () => {
+    expect(isValidCampaign(board, "board-game")).toBe(true);
+    expect(isValidCampaign(withBattle(), "westeros")).toBe(true);
+    expect(isValidCampaign(board, "westeros")).toBe(false);
+    expect(isValidCampaign(withBattle(), "board-game")).toBe(false);
+  });
+  it("refuses a map with the other campaign's scenario name on it", () => {
+    expect(isValidCampaign({ ...board, scenarioId: "war-of-five-kings" }, "westeros")).toBe(false);
+    expect(isValidCampaign({ ...withBattle(), scenarioId: "board-game-start" }, "board-game")).toBe(false);
+  });
+});

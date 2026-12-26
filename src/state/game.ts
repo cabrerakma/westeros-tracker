@@ -1,4 +1,4 @@
-import { DEFAULT_SCENARIO_ID, SCENARIOS, TERRITORIES } from "../data";
+import { CAMPAIGNS, WESTEROS_ID, campaignOf } from "../data";
 import type { Battle, Faction, FactionId, GameState, LogEntry, TerritoryId } from "../types";
 
 /** All changes go through this reducer, so every one is undoable and logged. */
@@ -32,12 +32,14 @@ export function newMeta(): Meta {
   return { id, at: new Date().toISOString() };
 }
 
-export function initialState(scenarioId: string = DEFAULT_SCENARIO_ID): GameState {
-  const scenario = SCENARIOS[scenarioId] ?? SCENARIOS[DEFAULT_SCENARIO_ID];
+export function initialState(scenarioId: string = CAMPAIGNS[WESTEROS_ID].defaultScenarioId): GameState {
+  const campaign = campaignOf(scenarioId);
+  const known = Object.prototype.hasOwnProperty.call(campaign.scenarios, scenarioId);
+  const scenario = campaign.scenarios[known ? scenarioId : campaign.defaultScenarioId];
   return {
     version: 1,
     scenarioId: scenario.id,
-    territories: Object.fromEntries(TERRITORIES.map((t) => [t.id, { holder: scenario.territories[t.id]?.holder ?? "neutral" }])),
+    territories: Object.fromEntries(campaign.territories.map((t) => [t.id, { holder: scenario.territories[t.id]?.holder ?? "neutral" }])),
     factions: scenario.factions.map((f) => ({ ...f })),
     log: [],
     battles: [],
@@ -122,13 +124,15 @@ export function historyReducer(h: History, a: Action): History {
       });
     }
     case "loadScenario": {
-      if (!SCENARIOS[a.scenarioId]) return h;
+      const scenario = campaignOf(s.scenarioId).scenarios[a.scenarioId];
+      if (!scenario) return h; // unknown, or for the other campaign's map
       const fresh = initialState(a.scenarioId);
       // A reset starts fresh: holders, battles and the change log are cleared. The app downloads a backup
       // file first, and undo brings everything back.
-      return commit(h, { ...fresh, log: [entry(a, { action: "scenario-loaded", note: SCENARIOS[a.scenarioId].name })] });
+      return commit(h, { ...fresh, log: [entry(a, { action: "scenario-loaded", note: scenario.name })] });
     }
     case "importState": {
+      if (campaignOf(a.state.scenarioId) !== campaignOf(s.scenarioId)) return h;
       return commit(h, { ...a.state, log: [entry(a, { action: "imported" }), ...a.state.log] });
     }
     case "undo": {
@@ -159,22 +163,21 @@ const OUTCOMES = ["captured", "repelled", "draw"];
 const isSide = (x: unknown) => !!x && typeof x === "object" && typeof (x as Battle["attacker"]).faction === "string" && Array.isArray((x as Battle["attacker"]).players);
 const isBattle = (b: unknown): b is Battle =>
   !!b && typeof b === "object" && typeof (b as Battle).id === "string" && typeof (b as Battle).territory === "string" && typeof (b as Battle).timestamp === "string" &&
-  OUTCOMES.includes((b as Battle).outcome) && isSide((b as Battle).attacker) && isSide((b as Battle).defender) &&
-  TERRITORIES.some((t) => t.id === (b as Battle).territory);
+  OUTCOMES.includes((b as Battle).outcome) && isSide((b as Battle).attacker) && isSide((b as Battle).defender);
 
 /**
- * Turn saved or imported data into a valid state for the current map. Unknown version -> null.
+ * Turn saved or imported data into a valid state for the map its scenario belongs to. Unknown version -> null.
  * Territories that no longer exist are dropped; new ones take the scenario's holder.
  */
 export function normalizeState(raw: unknown): GameState | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Partial<GameState>;
   if (r.version !== 1 || !r.territories || typeof r.territories !== "object") return null;
-  const base = initialState(typeof r.scenarioId === "string" ? r.scenarioId : DEFAULT_SCENARIO_ID);
+  const base = initialState(typeof r.scenarioId === "string" ? r.scenarioId : undefined);
   const factions = Array.isArray(r.factions) && r.factions.length && r.factions.every(isFaction) ? (r.factions as Faction[]) : base.factions;
   const ids = new Set(factions.map((f) => f.id));
   const territories = { ...base.territories };
-  for (const t of TERRITORIES) {
+  for (const t of campaignOf(base.scenarioId).territories) {
     const saved = (r.territories as GameState["territories"])[t.id];
     if (saved && typeof saved.holder === "string" && ids.has(saved.holder)) {
       territories[t.id] = typeof saved.note === "string" && saved.note ? { holder: saved.holder, note: saved.note } : { holder: saved.holder };
@@ -188,6 +191,6 @@ export function normalizeState(raw: unknown): GameState | null {
     territories,
     factions,
     log: Array.isArray(r.log) ? (r.log.filter((e) => e && typeof e.id === "string" && typeof e.action === "string") as LogEntry[]) : [],
-    battles: Array.isArray(r.battles) ? r.battles.filter(isBattle) : [],
+    battles: Array.isArray(r.battles) ? r.battles.filter(isBattle).filter((b) => Object.prototype.hasOwnProperty.call(territories, b.territory)) : [],
   };
 }

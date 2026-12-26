@@ -75,3 +75,21 @@ describe("checking a passcode", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 });
+
+describe("the board game campaign", () => {
+  const board = createServer("https://map.test/?campaign=board-game", "board-game");
+  it("loads from and saves to its own address", async () => {
+    const start = initialState("board-game-start");
+    const get = respond(200, start, { ETag: '"1"' });
+    expect((await board.load(null)).kind).toBe("new");
+    const put = respond(200, { saved: true }, { ETag: '"2"' });
+    expect((await board.save(start, '"1"', "a passcode")).kind).toBe("saved");
+    expect([get, put].map((f) => String(f.mock.calls[0][0]))).toEqual(Array(2).fill("https://map.test/api/campaign?name=board-game"));
+  });
+  it("never shows the other campaign's data", async () => {
+    respond(200, initialState(), { ETag: '"1"' });
+    expect(await board.load(null)).toEqual({ kind: "failed" });
+    respond(200, initialState("board-game-start"), { ETag: '"1"' });
+    expect(await server.load(null)).toEqual({ kind: "failed" });
+  });
+});

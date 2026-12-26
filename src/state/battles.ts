@@ -1,4 +1,3 @@
-import { TERRITORIES } from "../data";
 import type { Battle, Faction, FactionId, TerritoryId } from "../types";
 
 /** Battles on one territory, newest first. */
@@ -30,8 +29,6 @@ export const parsePlayers = (text: string): string[] =>
     .filter(Boolean);
 
 export const factionLabel = (factions: Faction[], id: FactionId): string => (id === "neutral" ? "Unclaimed" : (factions.find((f) => f.id === id)?.name.replace(/^House /, "") ?? id));
-
-export const territoryName = (id: TerritoryId): string => TERRITORIES.find((t) => t.id === id)?.name ?? id;
 
 /** "YYYY-MM-DD" for a date input, in local time. */
 export function toDateInput(iso: string): string {

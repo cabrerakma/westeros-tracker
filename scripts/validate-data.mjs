@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const HEX = /^#[0-9a-fA-F]{6}$/;
-const TIERS = ["city", "fortress", "castle", "holdfast"];
+const TIERS = ["city", "fortress", "castle", "holdfast", "none"];
 
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 
@@ -28,6 +28,12 @@ export function loadData() {
     campaign: existsSync(join(root, "public/campaign.json")) ? readJson("public/campaign.json") : null,
     scenarios,
   };
+}
+
+/** The board game map. Its starting positions are worked out from the areas, so there are no files to check. */
+export function loadBoardData() {
+  const read = (file) => readJson(`src/data/board-game/${file}.json`);
+  return { factions: readJson("src/data/factions.json"), glyphs: readJson("src/data/glyphs.json"), regions: read("regions"), territories: read("territories"), geo: read("territories.geo"), campaign: null, scenarios: [] };
 }
 
 /** Returns an array of human-readable error strings; empty means valid. */
@@ -64,7 +70,9 @@ export function validateData({ factions, regions, territories, glyphs, geo, scen
   }
   const regionCount = Object.fromEntries([...regionIds].map((r) => [r, 0]));
   for (const t of territories) {
-    if (!regionIds.has(t.region)) err(`territory "${t.id}": unknown region "${t.region}"`);
+    if (t.port && !(t.adjacent.includes(t.port) && byId.get(t.port)?.sea)) err(`territory "${t.id}": its port must open onto a neighboring sea`);
+    if (t.sea) regionIds.has(t.region) && err(`sea "${t.id}": seas are not part of a region`);
+    else if (!regionIds.has(t.region)) err(`territory "${t.id}": unknown region "${t.region}"`);
     else regionCount[t.region]++;
     if (!factionIds.has(t.homeFaction)) err(`territory "${t.id}": unknown homeFaction "${t.homeFaction}"`);
     if (!TIERS.includes(t.tier)) err(`territory "${t.id}": invalid tier "${t.tier}"`);
@@ -142,13 +150,14 @@ export function validateData({ factions, regions, territories, glyphs, geo, scen
 // Run as a CLI.
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const data = loadData();
-  const errors = validateData(data);
+  const board = loadBoardData();
+  const errors = [...validateData(data), ...validateData(board).map((e) => `board game map: ${e}`)];
   if (errors.length) {
     console.error(`Data validation FAILED (${errors.length} problem${errors.length === 1 ? "" : "s"}):`);
     for (const e of errors) console.error("  - " + e);
     process.exit(1);
   }
   console.log(
-    `Data OK: ${data.factions.length} factions, ${data.regions.length} regions, ${data.territories.length} territories, ${data.scenarios.length} scenarios.`,
+    `Data OK: ${data.factions.length} factions, ${data.regions.length} regions, ${data.territories.length} territories, ${data.scenarios.length} scenarios. Board game map: ${board.territories.length} areas.`,
   );
 }

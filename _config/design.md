@@ -18,3 +18,6 @@
   click on a territory.
 - New screens (for example Home and Create session) use the same parchment
   panel style as the sidebar.
+- War of the Five Kings map: its own look, under `.board` in src/styles.css. As
+  minimalist as possible (owner). All water is one blue; a ship in the holder's
+  color marks a held sea. Thick borders. No region names unless turned on in Layers.

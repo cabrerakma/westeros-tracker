@@ -1,4 +1,4 @@
-import { TERRITORIES } from "../data";
+import { CAMPAIGN } from "../campaign";
 import type { Faction, LogEntry } from "../types";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 function describe(e: LogEntry, factionName: (id?: string) => string): string {
-  const place = TERRITORIES.find((t) => t.id === e.territory)?.name;
+  const place = CAMPAIGN.territories.find((t) => t.id === e.territory)?.name;
   switch (e.action) {
     case "holder-changed":
       return `${place}: ${factionName(e.from)} to ${factionName(e.to)}`;

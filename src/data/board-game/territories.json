@@ -1,0 +1,976 @@
+[
+  {
+    "id": "the-shadow-tower",
+    "name": "Shadow Tower",
+    "region": "the-north",
+    "homeFaction": "night-watch",
+    "tier": "castle",
+    "seat": [
+      396,
+      84
+    ],
+    "adjacent": [
+      "bay-of-ice",
+      "castle-black",
+      "the-gift"
+    ]
+  },
+  {
+    "id": "castle-black",
+    "name": "Castle Black",
+    "region": "the-north",
+    "homeFaction": "night-watch",
+    "tier": "castle",
+    "seat": [
+      486,
+      72
+    ],
+    "adjacent": [
+      "eastwatch",
+      "the-gift",
+      "the-shadow-tower"
+    ]
+  },
+  {
+    "id": "eastwatch",
+    "name": "Eastwatch",
+    "region": "the-north",
+    "homeFaction": "night-watch",
+    "tier": "castle",
+    "port": "the-shivering-sea",
+    "seat": [
+      564,
+      56
+    ],
+    "adjacent": [
+      "castle-black",
+      "karhold",
+      "the-shivering-sea"
+    ]
+  },
+  {
+    "id": "the-gift",
+    "name": "The Gift",
+    "region": "the-north",
+    "homeFaction": "night-watch",
+    "tier": "none",
+    "seat": [
+      468,
+      160
+    ],
+    "adjacent": [
+      "castle-black",
+      "karhold",
+      "the-shadow-tower",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "karhold",
+    "name": "Karhold",
+    "region": "the-north",
+    "homeFaction": "stark",
+    "tier": "none",
+    "seat": [
+      631.2,
+      175.5
+    ],
+    "adjacent": [
+      "eastwatch",
+      "the-gift",
+      "the-shivering-sea",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "winterfell",
+    "name": "Winterfell",
+    "region": "the-north",
+    "homeFaction": "stark",
+    "tier": "fortress",
+    "port": "bay-of-ice",
+    "seat": [
+      382.9,
+      265.3
+    ],
+    "adjacent": [
+      "bay-of-ice",
+      "karhold",
+      "moat-cailin",
+      "the-gift",
+      "the-shivering-sea",
+      "the-stony-shore",
+      "white-harbor"
+    ]
+  },
+  {
+    "id": "white-harbor",
+    "name": "White Harbor",
+    "region": "the-north",
+    "homeFaction": "stark",
+    "tier": "castle",
+    "port": "the-narrow-sea",
+    "seat": [
+      487.6,
+      396.9
+    ],
+    "adjacent": [
+      "moat-cailin",
+      "the-narrow-sea",
+      "the-shivering-sea",
+      "widows-watch",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "the-stony-shore",
+    "name": "The Stony Shore",
+    "region": "the-north",
+    "homeFaction": "stark",
+    "tier": "none",
+    "seat": [
+      191.4,
+      349
+    ],
+    "adjacent": [
+      "bay-of-ice",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "widows-watch",
+    "name": "Widow's Watch",
+    "region": "the-north",
+    "homeFaction": "stark",
+    "tier": "none",
+    "seat": [
+      573.1,
+      387.9
+    ],
+    "adjacent": [
+      "the-narrow-sea",
+      "the-shivering-sea",
+      "white-harbor"
+    ]
+  },
+  {
+    "id": "greywater-watch",
+    "name": "Greywater Watch",
+    "region": "the-north",
+    "homeFaction": "stark",
+    "tier": "none",
+    "seat": [
+      278.2,
+      540.5
+    ],
+    "adjacent": [
+      "bay-of-ice",
+      "flints-finger",
+      "ironmans-bay",
+      "moat-cailin",
+      "seagard"
+    ]
+  },
+  {
+    "id": "flints-finger",
+    "name": "Flint's Finger",
+    "region": "the-north",
+    "homeFaction": "stark",
+    "tier": "castle",
+    "seat": [
+      158.5,
+      555.4
+    ],
+    "adjacent": [
+      "bay-of-ice",
+      "greywater-watch",
+      "ironmans-bay",
+      "sunset-sea"
+    ]
+  },
+  {
+    "id": "moat-cailin",
+    "name": "Moat Cailin",
+    "region": "the-north",
+    "homeFaction": "stark",
+    "tier": "castle",
+    "seat": [
+      394.9,
+      522.5
+    ],
+    "adjacent": [
+      "greywater-watch",
+      "seagard",
+      "the-narrow-sea",
+      "the-twins",
+      "white-harbor",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "the-fingers",
+    "name": "The Fingers",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "none",
+    "seat": [
+      541.4,
+      630.2
+    ],
+    "adjacent": [
+      "the-mountains-of-the-moon",
+      "the-narrow-sea",
+      "the-twins"
+    ]
+  },
+  {
+    "id": "seagard",
+    "name": "Seagard",
+    "region": "the-riverlands",
+    "homeFaction": "stark",
+    "tier": "fortress",
+    "seat": [
+      326.1,
+      690
+    ],
+    "adjacent": [
+      "greywater-watch",
+      "ironmans-bay",
+      "moat-cailin",
+      "riverrun",
+      "the-twins"
+    ]
+  },
+  {
+    "id": "the-twins",
+    "name": "The Twins",
+    "region": "the-riverlands",
+    "homeFaction": "stark",
+    "tier": "none",
+    "seat": [
+      427.8,
+      663.1
+    ],
+    "adjacent": [
+      "moat-cailin",
+      "seagard",
+      "the-fingers",
+      "the-mountains-of-the-moon",
+      "the-narrow-sea"
+    ]
+  },
+  {
+    "id": "pyke",
+    "name": "Pyke",
+    "region": "the-iron-islands",
+    "homeFaction": "greyjoy",
+    "tier": "fortress",
+    "port": "ironmans-bay",
+    "seat": [
+      140.6,
+      696
+    ],
+    "adjacent": [
+      "ironmans-bay"
+    ]
+  },
+  {
+    "id": "the-mountains-of-the-moon",
+    "name": "The Mountains of the Moon",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "none",
+    "seat": [
+      496.6,
+      734.9
+    ],
+    "adjacent": [
+      "crackclaw-point",
+      "the-eyrie",
+      "the-fingers",
+      "the-narrow-sea",
+      "the-twins"
+    ]
+  },
+  {
+    "id": "the-eyrie",
+    "name": "The Eyrie",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      601.3,
+      776.8
+    ],
+    "adjacent": [
+      "the-mountains-of-the-moon",
+      "the-narrow-sea"
+    ]
+  },
+  {
+    "id": "riverrun",
+    "name": "Riverrun",
+    "region": "the-riverlands",
+    "homeFaction": "stark",
+    "tier": "fortress",
+    "seat": [
+      359,
+      785.8
+    ],
+    "adjacent": [
+      "harrenhal",
+      "ironmans-bay",
+      "lannisport",
+      "seagard",
+      "stoney-sept",
+      "the-golden-sound"
+    ]
+  },
+  {
+    "id": "lannisport",
+    "name": "Lannisport",
+    "region": "the-westerlands",
+    "homeFaction": "lannister",
+    "tier": "fortress",
+    "port": "the-golden-sound",
+    "seat": [
+      224.4,
+      875.5
+    ],
+    "adjacent": [
+      "riverrun",
+      "searoad-marches",
+      "stoney-sept",
+      "the-golden-sound"
+    ]
+  },
+  {
+    "id": "harrenhal",
+    "name": "Harrenhal",
+    "region": "the-riverlands",
+    "homeFaction": "stark",
+    "tier": "castle",
+    "seat": [
+      433.7,
+      842.6
+    ],
+    "adjacent": [
+      "blackwater",
+      "crackclaw-point",
+      "riverrun",
+      "stoney-sept"
+    ]
+  },
+  {
+    "id": "dragonstone",
+    "name": "Dragonstone",
+    "region": "the-crownlands",
+    "homeFaction": "baratheon",
+    "tier": "fortress",
+    "port": "shipbreaker-bay",
+    "seat": [
+      768.8,
+      905.4
+    ],
+    "adjacent": [
+      "shipbreaker-bay"
+    ]
+  },
+  {
+    "id": "stoney-sept",
+    "name": "Stoney Sept",
+    "region": "the-riverlands",
+    "homeFaction": "stark",
+    "tier": "none",
+    "seat": [
+      335,
+      899.4
+    ],
+    "adjacent": [
+      "blackwater",
+      "harrenhal",
+      "lannisport",
+      "riverrun",
+      "searoad-marches"
+    ]
+  },
+  {
+    "id": "crackclaw-point",
+    "name": "Crackclaw Point",
+    "region": "the-crownlands",
+    "homeFaction": "lannister",
+    "tier": "castle",
+    "seat": [
+      550.4,
+      893.5
+    ],
+    "adjacent": [
+      "blackwater",
+      "blackwater-bay",
+      "harrenhal",
+      "kings-landing",
+      "shipbreaker-bay",
+      "the-mountains-of-the-moon",
+      "the-narrow-sea"
+    ]
+  },
+  {
+    "id": "searoad-marches",
+    "name": "Searoad Marches",
+    "region": "the-reach-region",
+    "homeFaction": "tyrell",
+    "tier": "none",
+    "seat": [
+      194.4,
+      1025.1
+    ],
+    "adjacent": [
+      "blackwater",
+      "highgarden",
+      "lannisport",
+      "stoney-sept",
+      "sunset-sea",
+      "the-golden-sound",
+      "the-reach",
+      "west-summer-sea"
+    ]
+  },
+  {
+    "id": "blackwater",
+    "name": "Blackwater",
+    "region": "the-crownlands",
+    "homeFaction": "lannister",
+    "tier": "none",
+    "seat": [
+      370.9,
+      995.2
+    ],
+    "adjacent": [
+      "crackclaw-point",
+      "harrenhal",
+      "kings-landing",
+      "searoad-marches",
+      "stoney-sept",
+      "the-reach"
+    ]
+  },
+  {
+    "id": "kings-landing",
+    "name": "King's Landing",
+    "region": "the-crownlands",
+    "homeFaction": "lannister",
+    "tier": "fortress",
+    "seat": [
+      535.5,
+      977.2
+    ],
+    "adjacent": [
+      "blackwater",
+      "blackwater-bay",
+      "crackclaw-point",
+      "kingswood",
+      "the-reach"
+    ]
+  },
+  {
+    "id": "kingswood",
+    "name": "Kingswood",
+    "region": "the-crownlands",
+    "homeFaction": "tyrell",
+    "tier": "none",
+    "seat": [
+      568.4,
+      1096.9
+    ],
+    "adjacent": [
+      "blackwater-bay",
+      "kings-landing",
+      "shipbreaker-bay",
+      "storms-end",
+      "the-boneway",
+      "the-reach"
+    ]
+  },
+  {
+    "id": "highgarden",
+    "name": "Highgarden",
+    "region": "the-reach-region",
+    "homeFaction": "tyrell",
+    "tier": "fortress",
+    "seat": [
+      236.3,
+      1138.8
+    ],
+    "adjacent": [
+      "dornish-marches",
+      "oldtown",
+      "redwyne-straits",
+      "searoad-marches",
+      "the-reach",
+      "west-summer-sea"
+    ]
+  },
+  {
+    "id": "the-reach",
+    "name": "The Reach",
+    "region": "the-reach-region",
+    "homeFaction": "tyrell",
+    "tier": "castle",
+    "seat": [
+      412.8,
+      1108.8
+    ],
+    "adjacent": [
+      "blackwater",
+      "dornish-marches",
+      "highgarden",
+      "kings-landing",
+      "kingswood",
+      "searoad-marches",
+      "the-boneway"
+    ]
+  },
+  {
+    "id": "dornish-marches",
+    "name": "Dornish Marches",
+    "region": "the-reach-region",
+    "homeFaction": "tyrell",
+    "tier": "none",
+    "seat": [
+      326.1,
+      1201.6
+    ],
+    "adjacent": [
+      "highgarden",
+      "oldtown",
+      "princes-pass",
+      "the-boneway",
+      "the-reach",
+      "three-towers"
+    ]
+  },
+  {
+    "id": "storms-end",
+    "name": "Storm's End",
+    "region": "the-stormlands",
+    "homeFaction": "tyrell",
+    "tier": "castle",
+    "port": "shipbreaker-bay",
+    "seat": [
+      604.3,
+      1186.6
+    ],
+    "adjacent": [
+      "east-summer-sea",
+      "kingswood",
+      "sea-of-dorne",
+      "shipbreaker-bay",
+      "the-boneway"
+    ]
+  },
+  {
+    "id": "the-boneway",
+    "name": "The Boneway",
+    "region": "dorne",
+    "homeFaction": "martell",
+    "tier": "none",
+    "seat": [
+      472.6,
+      1216.5
+    ],
+    "adjacent": [
+      "dornish-marches",
+      "kingswood",
+      "princes-pass",
+      "sea-of-dorne",
+      "storms-end",
+      "the-reach",
+      "yronwood"
+    ]
+  },
+  {
+    "id": "oldtown",
+    "name": "Oldtown",
+    "region": "the-reach-region",
+    "homeFaction": "tyrell",
+    "tier": "fortress",
+    "port": "redwyne-straits",
+    "seat": [
+      164.5,
+      1288.3
+    ],
+    "adjacent": [
+      "dornish-marches",
+      "highgarden",
+      "redwyne-straits",
+      "three-towers"
+    ]
+  },
+  {
+    "id": "princes-pass",
+    "name": "Prince's Pass",
+    "region": "dorne",
+    "homeFaction": "martell",
+    "tier": "none",
+    "seat": [
+      350,
+      1288.3
+    ],
+    "adjacent": [
+      "dornish-marches",
+      "starfall",
+      "the-boneway",
+      "three-towers",
+      "yronwood"
+    ]
+  },
+  {
+    "id": "three-towers",
+    "name": "Three Towers",
+    "region": "the-reach-region",
+    "homeFaction": "tyrell",
+    "tier": "none",
+    "seat": [
+      239.3,
+      1354.1
+    ],
+    "adjacent": [
+      "dornish-marches",
+      "oldtown",
+      "princes-pass",
+      "redwyne-straits",
+      "west-summer-sea"
+    ]
+  },
+  {
+    "id": "yronwood",
+    "name": "Yronwood",
+    "region": "dorne",
+    "homeFaction": "martell",
+    "tier": "castle",
+    "seat": [
+      448.7,
+      1354.1
+    ],
+    "adjacent": [
+      "princes-pass",
+      "salt-shore",
+      "sea-of-dorne",
+      "starfall",
+      "sunspear",
+      "the-boneway"
+    ]
+  },
+  {
+    "id": "sunspear",
+    "name": "Sunspear",
+    "region": "dorne",
+    "homeFaction": "martell",
+    "tier": "fortress",
+    "port": "east-summer-sea",
+    "seat": [
+      646.1,
+      1354.1
+    ],
+    "adjacent": [
+      "east-summer-sea",
+      "salt-shore",
+      "sea-of-dorne",
+      "yronwood"
+    ]
+  },
+  {
+    "id": "salt-shore",
+    "name": "Salt Shore",
+    "region": "dorne",
+    "homeFaction": "martell",
+    "tier": "none",
+    "seat": [
+      538.4,
+      1411
+    ],
+    "adjacent": [
+      "east-summer-sea",
+      "starfall",
+      "sunspear",
+      "yronwood"
+    ]
+  },
+  {
+    "id": "starfall",
+    "name": "Starfall",
+    "region": "dorne",
+    "homeFaction": "martell",
+    "tier": "castle",
+    "seat": [
+      353,
+      1414
+    ],
+    "adjacent": [
+      "east-summer-sea",
+      "princes-pass",
+      "salt-shore",
+      "west-summer-sea",
+      "yronwood"
+    ]
+  },
+  {
+    "id": "the-arbor",
+    "name": "The Arbor",
+    "region": "the-reach-region",
+    "homeFaction": "tyrell",
+    "tier": "none",
+    "seat": [
+      80.8,
+      1458.8
+    ],
+    "adjacent": [
+      "redwyne-straits",
+      "west-summer-sea"
+    ]
+  },
+  {
+    "id": "bay-of-ice",
+    "name": "Bay of Ice",
+    "region": "the-seas",
+    "homeFaction": "neutral",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      71.8,
+      127.7
+    ],
+    "adjacent": [
+      "flints-finger",
+      "greywater-watch",
+      "sunset-sea",
+      "the-shadow-tower",
+      "the-stony-shore",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "the-shivering-sea",
+    "name": "The Shivering Sea",
+    "region": "the-seas",
+    "homeFaction": "stark",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      768.8,
+      322.1
+    ],
+    "adjacent": [
+      "eastwatch",
+      "karhold",
+      "the-narrow-sea",
+      "white-harbor",
+      "widows-watch",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "the-narrow-sea",
+    "name": "The Narrow Sea",
+    "region": "the-seas",
+    "homeFaction": "neutral",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      768.8,
+      498.6
+    ],
+    "adjacent": [
+      "crackclaw-point",
+      "moat-cailin",
+      "shipbreaker-bay",
+      "the-eyrie",
+      "the-fingers",
+      "the-mountains-of-the-moon",
+      "the-shivering-sea",
+      "the-twins",
+      "white-harbor",
+      "widows-watch"
+    ]
+  },
+  {
+    "id": "sunset-sea",
+    "name": "Sunset Sea",
+    "region": "the-seas",
+    "homeFaction": "neutral",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      46.7,
+      537.5
+    ],
+    "adjacent": [
+      "bay-of-ice",
+      "flints-finger",
+      "ironmans-bay",
+      "searoad-marches",
+      "the-golden-sound",
+      "west-summer-sea"
+    ]
+  },
+  {
+    "id": "ironmans-bay",
+    "name": "Ironman's Bay",
+    "region": "the-seas",
+    "homeFaction": "greyjoy",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      140.6,
+      621.2
+    ],
+    "adjacent": [
+      "flints-finger",
+      "greywater-watch",
+      "pyke",
+      "riverrun",
+      "seagard",
+      "sunset-sea",
+      "the-golden-sound"
+    ]
+  },
+  {
+    "id": "the-golden-sound",
+    "name": "The Golden Sound",
+    "region": "the-seas",
+    "homeFaction": "lannister",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      70.6,
+      911.4
+    ],
+    "adjacent": [
+      "ironmans-bay",
+      "lannisport",
+      "riverrun",
+      "searoad-marches",
+      "sunset-sea"
+    ]
+  },
+  {
+    "id": "west-summer-sea",
+    "name": "West Summer Sea",
+    "region": "the-seas",
+    "homeFaction": "neutral",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      248.3,
+      1515.7
+    ],
+    "adjacent": [
+      "east-summer-sea",
+      "highgarden",
+      "redwyne-straits",
+      "searoad-marches",
+      "starfall",
+      "sunset-sea",
+      "the-arbor",
+      "three-towers"
+    ]
+  },
+  {
+    "id": "redwyne-straits",
+    "name": "Redwyne Straits",
+    "region": "the-seas",
+    "homeFaction": "tyrell",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      89.7,
+      1384
+    ],
+    "adjacent": [
+      "highgarden",
+      "oldtown",
+      "the-arbor",
+      "three-towers",
+      "west-summer-sea"
+    ]
+  },
+  {
+    "id": "sea-of-dorne",
+    "name": "Sea of Dorne",
+    "region": "the-seas",
+    "homeFaction": "martell",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      574.3,
+      1288.3
+    ],
+    "adjacent": [
+      "east-summer-sea",
+      "storms-end",
+      "sunspear",
+      "the-boneway",
+      "yronwood"
+    ]
+  },
+  {
+    "id": "east-summer-sea",
+    "name": "East Summer Sea",
+    "region": "the-seas",
+    "homeFaction": "neutral",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      616.2,
+      1515.7
+    ],
+    "adjacent": [
+      "salt-shore",
+      "sea-of-dorne",
+      "shipbreaker-bay",
+      "starfall",
+      "storms-end",
+      "sunspear",
+      "west-summer-sea"
+    ]
+  },
+  {
+    "id": "shipbreaker-bay",
+    "name": "Shipbreaker Bay",
+    "region": "the-seas",
+    "homeFaction": "baratheon",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      777.8,
+      1061
+    ],
+    "adjacent": [
+      "blackwater-bay",
+      "crackclaw-point",
+      "dragonstone",
+      "east-summer-sea",
+      "kingswood",
+      "storms-end",
+      "the-narrow-sea"
+    ]
+  },
+  {
+    "id": "blackwater-bay",
+    "name": "Blackwater Bay",
+    "region": "the-seas",
+    "homeFaction": "neutral",
+    "tier": "none",
+    "sea": true,
+    "seat": [
+      625.2,
+      962.3
+    ],
+    "adjacent": [
+      "crackclaw-point",
+      "kings-landing",
+      "kingswood",
+      "shipbreaker-bay"
+    ]
+  }
+]
