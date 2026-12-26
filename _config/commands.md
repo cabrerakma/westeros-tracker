@@ -10,6 +10,7 @@
 | `npm run build:api` | Bundles the server's data check into api/generated/. Part of `npm run build` | Before running the functions locally |
 | `npm run generate` | Rebuilds territory shapes and adjacency. Overwrites territories.geo.json, seats, adjacency and region labels. | Only when the task is about map geometry |
 | `npm run generate:board` | Redraws the War of the Five Kings map into src/data/board-game/, and stops if the drawing and the connections disagree. | Only when the task is about that map |
+| `npm run generate:dance` | Redraws the Dance of the Dragons map into src/data/dance/ (not factions.json). | Only when the task is about that map |
 | `npm run preview` | Serves dist/ | To check the built site |
 
 Notes:

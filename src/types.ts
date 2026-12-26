@@ -8,6 +8,8 @@ export interface Faction {
   name: string;
   color: string; // hex
   altColor?: string; // color-blind-safe override
+  accent?: string; // second color, for castles and names (Dance of the Dragons)
+  leader?: string; // shown after the name in the key
   glyph: string; // id in glyphs.json; "none" is built in
   isPlayer: boolean;
   playerName?: string;
@@ -26,6 +28,7 @@ export type Tier = "city" | "fortress" | "castle" | "holdfast" | "none";
 export interface Territory {
   id: TerritoryId;
   name: string;
+  label?: string; // the name on the map, when that isn't the place's: "Stark", "Aegon II"
   seatHouse?: string; // not on the board game map
   region: RegionId;
   homeFaction: FactionId; // may be "neutral" (the Vale)
@@ -64,6 +67,13 @@ export interface Battle {
   note?: string;
 }
 
+/** Someone in the campaign, kept by the GM. Only for campaigns with teams. */
+export interface Player {
+  id: string;
+  name: string;
+  faction: FactionId; // one of the campaign's teams
+}
+
 export interface GameState {
   version: 1;
   scenarioId: string;
@@ -71,6 +81,7 @@ export interface GameState {
   factions: Faction[]; // state copy so GM edits persist
   log: LogEntry[];
   battles: Battle[]; // the only store of battles
+  players?: Player[]; // present exactly when the campaign has teams
 }
 
 export interface Scenario {
@@ -89,4 +100,6 @@ export interface Campaign {
   territories: Territory[];
   scenarios: Record<string, Scenario>;
   defaultScenarioId: string;
+  /** Two sides that fight each other, each with its own players. The winner of a battle gets the area. */
+  teams?: [FactionId, FactionId];
 }

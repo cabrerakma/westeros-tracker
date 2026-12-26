@@ -44,11 +44,11 @@ export function CastleIcon({ tier }: { tier: Tier }) {
   );
 }
 
-/** Board game map: the owner's stronghold and castle icons, or a dot for an area with neither. */
-export function BoardIcon({ tier }: { tier: Tier }) {
+/** The owner's stronghold and castle icons, or a dot for an area with neither. `ink` is [fill, edge], if not the usual. */
+export function BoardIcon({ tier, ink }: { tier: Tier; ink?: [string, string] }) {
   if (tier === "none") return <circle r={2.6} className="castle-dot" />;
   const [shape, width] = tier === "fortress" ? [STRONGHOLD_SHAPE, 27] : [CASTLE_SHAPE, 22];
   const [x, y, w, h] = shape.box;
   const scale = width / w;
-  return <path d={shape.d} transform={`translate(${-width / 2} ${8 - h * scale}) scale(${scale}) translate(${-x} ${-y})`} className="board-castle" strokeWidth={2.4 / scale} />;
+  return <path d={shape.d} transform={`translate(${-width / 2} ${8 - h * scale}) scale(${scale}) translate(${-x} ${-y})`} className="board-castle" style={ink && { fill: ink[0], stroke: ink[1] }} strokeWidth={2.4 / scale} />;
 }

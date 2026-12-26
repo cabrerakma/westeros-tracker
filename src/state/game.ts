@@ -1,5 +1,6 @@
 import { CAMPAIGNS, WESTEROS_ID, campaignOf } from "../data";
-import type { Battle, Faction, FactionId, GameState, LogEntry, TerritoryId } from "../types";
+import type { Battle, Faction, FactionId, GameState, LogEntry, Player, TerritoryId } from "../types";
+import { cleanName, nameProblem } from "./players";
 
 /** All changes go through this reducer, so every one is undoable and logged. */
 export interface History {
@@ -19,6 +20,9 @@ export type Action =
   | ({ type: "addBattle"; battleId: string; territory: TerritoryId; date: string; attacker: Battle["attacker"]; defender: Battle["defender"]; outcome: Battle["outcome"]; note?: string; applyHolder: boolean } & Meta)
   | ({ type: "editBattle"; battleId: string; changes: Partial<Pick<Battle, "timestamp" | "attacker" | "defender" | "outcome" | "note">> } & Meta)
   | ({ type: "deleteBattle"; battleId: string } & Meta)
+  | ({ type: "addPlayer"; playerId: string; name: string; faction: FactionId } & Meta)
+  | ({ type: "editPlayer"; playerId: string; name: string; faction: FactionId } & Meta)
+  | ({ type: "removePlayer"; playerId: string } & Meta)
   | ({ type: "loadScenario"; scenarioId: string } & Meta)
   | ({ type: "importState"; state: GameState } & Meta)
   | { type: "replaceHistory"; state: GameState } // load a map as the starting point (no log entry, no undo)
@@ -43,6 +47,7 @@ export function initialState(scenarioId: string = CAMPAIGNS[WESTEROS_ID].default
     factions: scenario.factions.map((f) => ({ ...f })),
     log: [],
     battles: [],
+    ...(campaign.teams ? { players: [] } : {}),
   };
 }
 
@@ -53,6 +58,8 @@ const entry = (meta: Meta, e: Omit<LogEntry, "id" | "timestamp">): LogEntry => (
 function commit(h: History, next: GameState): History {
   return { past: [...h.past, h.present].slice(-MAX_HISTORY), present: next, future: [] };
 }
+
+const isTeam = (s: GameState, faction: FactionId) => campaignOf(s.scenarioId).teams?.includes(faction) ?? false;
 
 export function historyReducer(h: History, a: Action): History {
   if (a.type === "replaceHistory") return initialHistory(a.state);
@@ -123,13 +130,37 @@ export function historyReducer(h: History, a: Action): History {
         log: [entry(a, { territory: old.territory, action: "battle-deleted", from: old.attacker.faction, to: old.defender.faction, note: old.outcome }), ...s.log],
       });
     }
+    case "addPlayer": {
+      if (!s.players || !isTeam(s, a.faction) || nameProblem(s.players, a.name)) return h;
+      const player: Player = { id: a.playerId, name: cleanName(a.name), faction: a.faction };
+      return commit(h, { ...s, players: [...s.players, player], log: [entry(a, { action: "player-added", to: a.faction, note: player.name }), ...s.log] });
+    }
+    case "editPlayer": {
+      const old = s.players?.find((p) => p.id === a.playerId);
+      if (!s.players || !old || !isTeam(s, a.faction) || nameProblem(s.players, a.name, old.id)) return h;
+      const next: Player = { ...old, name: cleanName(a.name), faction: a.faction };
+      if (next.name === old.name && next.faction === old.faction) return h;
+      // A new name corrects the battles too. Changing sides doesn't: those were fought for the old side.
+      const rename = (side: Battle["attacker"]) => ({ ...side, players: side.players.map((n) => (n === old.name ? next.name : n)) });
+      return commit(h, {
+        ...s,
+        players: s.players.map((p) => (p.id === old.id ? next : p)),
+        battles: next.name === old.name ? s.battles : s.battles.map((b) => ({ ...b, attacker: rename(b.attacker), defender: rename(b.defender) })),
+        log: [entry(a, { action: "player-edited", from: old.faction, to: next.faction, note: old.name === next.name ? next.name : `${old.name} → ${next.name}` }), ...s.log],
+      });
+    }
+    case "removePlayer": {
+      const old = s.players?.find((p) => p.id === a.playerId);
+      if (!s.players || !old) return h;
+      return commit(h, { ...s, players: s.players.filter((p) => p.id !== old.id), log: [entry(a, { action: "player-removed", from: old.faction, note: old.name }), ...s.log] });
+    }
     case "loadScenario": {
       const scenario = campaignOf(s.scenarioId).scenarios[a.scenarioId];
       if (!scenario) return h; // unknown, or for the other campaign's map
       const fresh = initialState(a.scenarioId);
       // A reset starts fresh: holders, battles and the change log are cleared. The app downloads a backup
-      // file first, and undo brings everything back.
-      return commit(h, { ...fresh, log: [entry(a, { action: "scenario-loaded", note: scenario.name })] });
+      // file first, and undo brings everything back. The players stay: it is the same group of people.
+      return commit(h, { ...fresh, ...(s.players ? { players: s.players } : {}), log: [entry(a, { action: "scenario-loaded", note: scenario.name })] });
     }
     case "importState": {
       if (campaignOf(a.state.scenarioId) !== campaignOf(s.scenarioId)) return h;
@@ -165,6 +196,17 @@ const isBattle = (b: unknown): b is Battle =>
   !!b && typeof b === "object" && typeof (b as Battle).id === "string" && typeof (b as Battle).territory === "string" && typeof (b as Battle).timestamp === "string" &&
   OUTCOMES.includes((b as Battle).outcome) && isSide((b as Battle).attacker) && isSide((b as Battle).defender);
 
+/** The usable players: known team, a name of their own. */
+function normalizePlayers(raw: unknown, teams: FactionId[]): Player[] {
+  const players: Player[] = [];
+  for (const p of Array.isArray(raw) ? (raw as Player[]) : []) {
+    if (!p || typeof p !== "object" || typeof p.id !== "string" || typeof p.name !== "string" || !teams.includes(p.faction)) continue;
+    if (nameProblem(players, p.name) || players.some((x) => x.id === p.id)) continue;
+    players.push({ id: p.id, name: cleanName(p.name), faction: p.faction });
+  }
+  return players;
+}
+
 /**
  * Turn saved or imported data into a valid state for the map its scenario belongs to. Unknown version -> null.
  * Territories that no longer exist are dropped; new ones take the scenario's holder.
@@ -185,6 +227,7 @@ export function normalizeState(raw: unknown): GameState | null {
       territories[t.id] = { holder: "neutral" };
     }
   }
+  const { teams } = campaignOf(base.scenarioId);
   return {
     version: 1,
     scenarioId: base.scenarioId,
@@ -192,5 +235,6 @@ export function normalizeState(raw: unknown): GameState | null {
     factions,
     log: Array.isArray(r.log) ? (r.log.filter((e) => e && typeof e.id === "string" && typeof e.action === "string") as LogEntry[]) : [],
     battles: Array.isArray(r.battles) ? r.battles.filter(isBattle).filter((b) => Object.prototype.hasOwnProperty.call(territories, b.territory)) : [],
+    ...(teams ? { players: normalizePlayers(r.players, teams) } : {}),
   };
 }

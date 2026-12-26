@@ -48,3 +48,23 @@ describe("isValidCampaign for each campaign", () => {
     expect(isValidCampaign({ ...withBattle(), scenarioId: "board-game-start" }, "board-game")).toBe(false);
   });
 });
+
+describe("isValidCampaign for the Dance of the Dragons", () => {
+  const dance = JSON.parse(JSON.stringify({ ...initialState("dance-start"), players: [{ id: "1", name: "Ann", faction: "greens" }] }));
+  const other = { westeros: withBattle(), "board-game": JSON.parse(JSON.stringify(initialState("board-game-start"))) };
+  it("accepts its own map with players", () => expect(isValidCampaign(dance, "dance")).toBe(true));
+  it.each(["westeros", "board-game"] as const)("is never mixed up with %s", (id) => {
+    expect(isValidCampaign(dance, id)).toBe(false);
+    expect(isValidCampaign(other[id], "dance")).toBe(false);
+    expect(isValidCampaign({ ...other[id], players: [] }, id)).toBe(false);
+  });
+  it.each<[string, unknown]>([
+    ["no player list", undefined],
+    ["a player without a team", [{ id: "1", name: "Ann" }]],
+    ["a player on an unknown team", [{ id: "1", name: "Ann", faction: "neutral" }]],
+    ["two players with one name", [{ id: "1", name: "Ann", faction: "greens" }, { id: "2", name: "ann", faction: "blacks" }]],
+  ])("refuses %s", (_, players) => {
+    const { players: _old, ...rest } = dance;
+    expect(isValidCampaign(players === undefined ? rest : { ...rest, players }, "dance")).toBe(false);
+  });
+});

@@ -4,12 +4,12 @@
 
 | Folder | Holds |
 | --- | --- |
-| src/types.ts | The data model (GameState, Faction, Territory, Battle, LogEntry, Campaign) |
-| src/data/ | Static JSON data and index.ts, which lists the two campaigns. Westeros scenarios in scenarios/, the War of the Five Kings map in board-game/ (generated) |
+| src/types.ts | The data model (GameState, Faction, Territory, Battle, LogEntry, Player, Campaign) |
+| src/data/ | Static JSON data and index.ts, which lists the campaigns and their on/off switches. Westeros scenarios in scenarios/, the War of the Five Kings map in board-game/ and the Dance of the Dragons map in dance/ (both generated, except dance/factions.json) |
 | src/campaign.ts | The campaign this page shows, from its address. For components and src/map/ only: src/state/ works it out from the state's `scenarioId` |
-| src/state/ | Logic with no React: the reducer and history (game.ts), battles, status, backup download, talking to the server (server.ts), saving and live refresh (sync.ts) |
-| src/map/ | The SVG map: MapView, CastleIcon, colors, geometry |
-| src/ui/ | Sidebar panels: TerritoryPanel, BattlePanel, LogPanel, Legend |
+| src/state/ | Logic with no React: the reducer and history (game.ts), battles, players, find, status, backup download, talking to the server (server.ts), saving and live refresh (sync.ts) |
+| src/map/ | The SVG map: MapView, CastleIcon, IceWall, colors, geometry, name placement (labels.ts) |
+| src/ui/ | Sidebar panels: TerritoryPanel, BattlePanel, TeamBattleForm, PlayersPanel, LogPanel, Legend. FindBox in the top bar |
 | src/App.tsx | Top bar, mode switching, wiring |
 | api/ | The Azure functions. Logic in api/src (campaign.js, campaigns.js, save.js, passcodes.js: no Azure imports, tested); index.js connects it to Azure. api/shared/ reuses the map's data rules; api/generated/ is built from it |
 | scripts/ | Node scripts (.mjs): generate, validate, check-colors, and dev-api (the pretend server for `npm run dev`) |

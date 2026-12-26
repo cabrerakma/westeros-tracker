@@ -1,5 +1,5 @@
 /** The campaigns the server accepts, and the file each one is stored in. */
-const FILES = { westeros: "campaign.json", "board-game": "board-game.json" };
+const FILES = { westeros: "campaign.json", "board-game": "board-game.json", dance: "dance-of-the-dragons.json" };
 
 /**
  * Runs `answer` with the campaign a request is for. No name means Westeros, which was the only campaign

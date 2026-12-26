@@ -21,3 +21,7 @@
 - War of the Five Kings map: its own look, under `.board` in src/styles.css. As
   minimalist as possible (owner). All water is one blue; a ship in the holder's
   color marks a held sea. Thick borders. No region names unless turned on in Layers.
+- Dance of the Dragons map: under `.dance` in src/styles.css. Greens are green with
+  gold castles and names, Blacks black with red ones, plus a small G or B badge. House
+  name with the place under it; names that don't fit wait until you zoom in. The key
+  shows only the three counts (owner).

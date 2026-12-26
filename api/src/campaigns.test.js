@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { forCampaign } from "./campaigns.js";
 
 describe("forCampaign", () => {
-  it.each([[null, "westeros", "campaign.json"], ["westeros", "westeros", "campaign.json"], ["board-game", "board-game", "board-game.json"]])("name %j uses %s", async (name, id, file) => {
+  it.each([[null, "westeros", "campaign.json"], ["westeros", "westeros", "campaign.json"], ["board-game", "board-game", "board-game.json"], ["dance", "dance", "dance-of-the-dragons.json"]])("name %j uses %s", async (name, id, file) => {
     const answer = vi.fn(async () => "reply");
     expect(await forCampaign(name, answer)).toBe("reply");
     expect(answer).toHaveBeenCalledWith({ id, file });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { historyReducer, initialHistory, initialState, normalizeState, type Action, type History } from "./game";
+import { fromTeamResult } from "./battles";
 
 let n = 0;
 const meta = () => ({ id: `id${++n}`, at: "2026-11-24T12:00:00.000Z" });
@@ -213,5 +214,68 @@ describe("the board game campaign", () => {
     const h = run(board(), { type: "addBattle", battleId: "b1", territory: "ironmans-bay", date: "2026-12-26T12:00:00.000Z", attacker: side("lannister"), defender: side("greyjoy"), outcome: "captured", applyHolder: true, ...meta() });
     expect(normalizeState(JSON.parse(JSON.stringify(h.present)))).toEqual(h.present);
     expect(h.present.territories["ironmans-bay"].holder).toBe("lannister");
+  });
+});
+
+describe("the Dance of the Dragons campaign", () => {
+  const dance = () => initialHistory(initialState("dance-start"));
+  const add = (name: string, faction: string, playerId = name.toLowerCase()): Action => ({ type: "addPlayer", playerId, name, faction, ...meta() });
+  const edit = (playerId: string, name: string, faction: string): Action => ({ type: "editPlayer", playerId, name, faction, ...meta() });
+  const fight = (territory: string, winner: string | null, battleId = "b1"): Action => ({
+    type: "addBattle", battleId, territory, date: "2026-12-26T12:00:00.000Z", applyHolder: true, ...fromTeamResult(["greens", "blacks"], { players: { greens: "Ann", blacks: "Bob" }, winner }), ...meta(),
+  });
+  const team = (h: History) => h.present.players!.map((p) => [p.name, p.faction]);
+
+  it("changes an area by hand, undoes it and resets to its own starting positions", () => {
+    let h = run(dance(), setHolder("winterfell", "blacks"));
+    expect([h.present.territories.winterfell.holder, h.present.log[0].action]).toEqual(["blacks", "holder-changed"]);
+    expect(run(h, { type: "undo", ...meta() }).present.territories.winterfell.holder).toBe("neutral");
+    expect(run(h, setHolder("winterfell", "stark"))).toBe(h);
+    h = run(h, { type: "loadScenario", scenarioId: "dance-start", ...meta() });
+    expect(h.present.territories.winterfell.holder).toBe("neutral");
+    expect(run(h, { type: "loadScenario", scenarioId: "board-game-start", ...meta() })).toBe(h);
+  });
+  it.each([["winterfell", "greens"], ["harrenhal", "blacks"], ["harrenhal", "greens"], ["dragonstone", "greens"]])("gives %s to the winner, the %s, whoever held it", (place, winner) => {
+    const before = dance();
+    const h = run(before, fight(place, winner));
+    expect(h.present.territories[place].holder).toBe(winner);
+    expect(run(h, { type: "undo", ...meta() }).present.territories).toEqual(before.present.territories);
+  });
+  it("leaves the area alone after a draw", () => {
+    const h = run(dance(), fight("winterfell", null));
+    expect([h.present.territories.winterfell.holder, h.present.battles.length]).toEqual(["neutral", 1]);
+  });
+  it("adds players, with a name each", () => {
+    const h = run(dance(), add(" Ann  Lee ", "greens"), add("Bob", "blacks"));
+    expect(team(h)).toEqual([["Ann Lee", "greens"], ["Bob", "blacks"]]);
+    for (const bad of [add("ann lee", "blacks", "x"), add("  ", "greens"), add("Cy", "neutral"), add("n".repeat(41), "greens")]) expect(run(h, bad)).toBe(h);
+    expect(team(run(h, { type: "undo", ...meta() }))).toEqual([["Ann Lee", "greens"]]);
+  });
+  it("keeps recorded battles when a player moves or leaves, and corrects them on a new name", () => {
+    let h = run(dance(), add("Ann", "greens"), add("Bob", "blacks"), fight("winterfell", "greens"));
+    const { battles } = h.present;
+    h = run(h, edit("ann", "Ann", "blacks"));
+    expect([team(h)[0], h.present.battles]).toEqual([["Ann", "blacks"], battles]);
+    h = run(h, edit("ann", "Anna", "blacks"));
+    expect(h.present.battles[0].attacker).toEqual({ faction: "greens", players: ["Anna"] });
+    expect(run(h, edit("ann", "bob", "blacks"))).toBe(h);
+    h = run(h, { type: "removePlayer", playerId: "ann", ...meta() });
+    expect([team(h), h.present.battles[0].attacker.players]).toEqual([[["Bob", "blacks"]], ["Anna"]]);
+  });
+  it("keeps the players on a reset, and in a saved copy", () => {
+    const h = run(dance(), add("Ann", "greens"), fight("winterfell", "greens"));
+    const reset = run(h, { type: "loadScenario", scenarioId: "dance-blank", ...meta() });
+    expect([team(reset), reset.present.battles]).toEqual([[["Ann", "greens"]], []]);
+    expect(normalizeState(JSON.parse(JSON.stringify(h.present)))).toEqual(h.present);
+  });
+  it("drops unusable players when loading, and gives the other campaigns none", () => {
+    const players = [{ id: "1", name: "Ann", faction: "greens" }, { id: "2", name: "ANN", faction: "blacks" }, { id: "3", name: "Cy", faction: "stark" }, { id: "1", name: "Di", faction: "greens" }, null, "x"];
+    expect(normalizeState({ ...dance().present, players })!.players).toEqual([players[0]]);
+    expect(normalizeState({ ...dance().present, players: undefined })!.players).toEqual([]);
+    for (const other of [initialState(), initialState("board-game-start")]) {
+      expect("players" in other).toBe(false);
+      expect("players" in normalizeState({ ...other, players })!).toBe(false);
+      expect(run(initialHistory(other), add("Ann", "greens")).past).toEqual([]);
+    }
   });
 });

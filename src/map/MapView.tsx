@@ -6,14 +6,18 @@ import { CAMPAIGN } from "../campaign";
 import type { Faction, FactionId, Territory } from "../types";
 import { controlState } from "../state/status";
 import { regionSummary } from "../state/status";
-import { BRIDGES, IS_BOARD, LAKES, MOUNTAINS, PORTS, REGION_PATHS, RIVERS, ROADS, SCENERY, SCENERY_LABELS, SEA_BORDERS, SEA_LINKS, SHIP_BESIDE, TERRITORY_PATHS, TREES, VIEWBOX } from "./geo";
+import { BRIDGES, IS_BOARD, IS_DANCE, LAKES, MOUNTAINS, PORTS, REGION_PATHS, RIVERS, ROADS, SCENERY, SCENERY_LABELS, SEA_BORDERS, SEA_LINKS, SHIP_BESIDE, TERRITORY_PATHS, TREES, VIEWBOX } from "./geo";
 import { BoardIcon, CastleIcon } from "./CastleIcon";
+import { IceWall } from "./IceWall";
 import { holderFill } from "./colors";
+import { placeLabels } from "./labels";
 
 const { regions: REGIONS, territories: TERRITORIES } = CAMPAIGN;
 const LAND = TERRITORIES.filter((t) => !t.sea);
 const SEAS = TERRITORIES.filter((t) => t.sea);
 const WATER = "#6a9cbd"; // board game map: every sea keeps this blue, so it never looks like land
+const CLEAN = IS_BOARD || IS_DANCE; // the newer maps share one plain look
+const SIDE_WORD = CAMPAIGN.teams ? "Side" : "Held by";
 const isWide = (r: { size: number }) => r.size >= 3; // a river that blocks the way, drawn over the borders
 
 /** "Winterfell, House Stark, The North", or "Bay of Ice, sea". */
@@ -79,6 +83,23 @@ const TerritoryShape = memo(function TerritoryShape({ id, d, fill, label, sea, s
   );
 });
 
+/** [fill, edge] for the castle and names of an area: the holder's second color, or dark on light. */
+const inkOf = (f?: Faction): [string, string] => (f?.accent ? [f.accent, "#120e10"] : ["#1d160d", "#f7efdc"]);
+
+const FONTS = { stronghold: '600 100px "Cinzel"', castle: '100px "IM Fell English"', place: 'italic 100px "IM Fell English"' };
+const measured = new Map<string, number>();
+/** Width of a text at letter height 1, measured once per text. */
+function textWidth(text: string, kind: keyof typeof FONTS): number {
+  const key = kind + text;
+  let w = measured.get(key);
+  if (w === undefined) {
+    const context = document.createElement("canvas").getContext("2d");
+    if (context) context.font = FONTS[kind] + ", Georgia, serif";
+    measured.set(key, (w = context ? context.measureText(text).width / 100 : text.length * 0.6));
+  }
+  return w;
+}
+
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, factions, selectedId, onSelect, layers, paintMode }, ref) {
@@ -89,6 +110,15 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
   const [k, setK] = useState(1);
   const [u, setU] = useState(0.4); // screen pixels per map unit at k = 1
   const [hoverId, setHoverId] = useState<string | null>(null);
+  const [, setFontsReady] = useState(false);
+  useEffect(() => {
+    if (!IS_DANCE) return;
+    // Names measured before the fonts arrived have the wrong width.
+    document.fonts.ready.then(() => {
+      measured.clear();
+      setFontsReady(true);
+    });
+  }, []);
   const [tip, setTip] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -150,7 +180,8 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
       }
       const holder = holders[t.id];
       const f = factionById[holder];
-      out[t.id] = holder === "neutral" || !f ? "url(#hatch)" : holderFill(f.color);
+      if (IS_DANCE && f) out[t.id] = f.color;
+      else out[t.id] = holder === "neutral" || !f ? "url(#hatch)" : holderFill(f.color);
     }
     return out;
   }, [holders, factionById]);
@@ -158,7 +189,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
   // Occupied: held by someone other than the home faction (and not unclaimed). Ring uses the home colour.
   const occupied = useMemo(
     () =>
-      LAND.filter((t) => controlState(holders[t.id], t.homeFaction) === "occupied" && factionById[t.homeFaction]).map((t) => ({
+      (IS_DANCE ? [] : LAND).filter((t) => controlState(holders[t.id], t.homeFaction) === "occupied" && factionById[t.homeFaction]).map((t) => ({
         id: t.id,
         color: factionById[t.homeFaction].color,
       })),
@@ -172,6 +203,10 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
   const captionFade = clamp01((5 - k) / 1.5);
   const hovered = hoverId ? TERRITORIES.find((t) => t.id === hoverId) : undefined;
   const hoveredHolder = hovered ? factionById[holders[hovered.id]] : undefined;
+
+  const danceLabels = IS_DANCE
+    ? placeLabels(layers.castleLabels ? LAND : LAND.filter((t) => t.id === selectedId || t.id === hoverId), { size: labelSize, iconScale, first: [selectedId, hoverId], places: u * k > 0.35, width: textWidth })
+    : [];
 
   const showLabel = (t: Territory) => {
     if (t.id === selectedId || t.id === hoverId) return true;
@@ -187,7 +222,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
       id={t.id}
       d={TERRITORY_PATHS[t.id]}
       fill={fills[t.id]}
-      label={`${describePlace(t)}. Held by ${factionById[holders[t.id]]?.name ?? holders[t.id]}`}
+      label={`${describePlace(t)}. ${SIDE_WORD} ${factionById[holders[t.id]]?.name ?? holders[t.id]}`}
       sea={t.sea}
       selected={t.id === selectedId}
       hovered={t.id === hoverId}
@@ -195,11 +230,11 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
       onHover={onHover}
     />
   );
-  const shallows = IS_BOARD ? { fill: "#b9d3e2", stroke: "#b9d3e2", strokeWidth: 7 } : { fill: "#c3d2d8", stroke: "#c3d2d8", strokeWidth: 22 };
+  const shallows = CLEAN ? { fill: "#b9d3e2", stroke: "#b9d3e2", strokeWidth: 7 } : { fill: "#c3d2d8", stroke: "#c3d2d8", strokeWidth: 22 };
 
   return (
     <div className={"map-wrap" + (paintMode ? " painting" : "")} ref={wrapRef}>
-      <svg ref={svgRef} className={"map-svg" + (IS_BOARD ? " board" : "")} viewBox={`0 0 ${VIEWBOX[2]} ${VIEWBOX[3]}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label={`Map: ${CAMPAIGN.name}`} onClick={(e) => e.target === e.currentTarget && onSelect(null)}>
+      <svg ref={svgRef} className={"map-svg" + (CLEAN ? " board" : "") + (IS_DANCE ? " dance" : "")} viewBox={`0 0 ${VIEWBOX[2]} ${VIEWBOX[3]}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label={`Map: ${CAMPAIGN.name}`} onClick={(e) => e.target === e.currentTarget && onSelect(null)}>
         <defs>
           <radialGradient id="ocean" cx="50%" cy="45%" r="75%">
             <stop offset="0%" stopColor="#b9c9d0" />
@@ -215,7 +250,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
             </clipPath>
           ))}
         </defs>
-        <rect x={-2000} y={-2000} width={5000} height={6000} fill={IS_BOARD ? WATER : "url(#ocean)"} onClick={() => onSelect(null)} />
+        <rect x={-2000} y={-2000} width={5000} height={6000} fill={CLEAN ? WATER : "url(#ocean)"} onClick={() => onSelect(null)} />
         <g ref={gRef}>
           {/* sea areas and the borders between them (board game map) */}
           {SEAS.map(shape)}
@@ -306,6 +341,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
           <g pointerEvents="none" className="region-labels">
             {layers.regionNames &&
               regionFade > 0 &&
+              !IS_DANCE &&
               SCENERY_LABELS.map((l) => (
                 <text key={l.name} x={l.pos[0]} y={l.pos[1]} textAnchor="middle" className="region-name" fontSize={l.size} letterSpacing={l.size * 0.22} opacity={regionFade * 0.45}>
                   {l.name}
@@ -333,11 +369,31 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
             })}
           </g>
 
+          <IceWall />
+          {IS_DANCE && (
+            <g pointerEvents="none">
+              {SCENERY_LABELS.map((l) => (
+                <text key={l.name} x={l.pos[0]} y={l.pos[1]} textAnchor="middle" className="scenery-label" fontSize={Math.min(17, labelSize)}>
+                  {l.name}
+                </text>
+              ))}
+            </g>
+          )}
+
           {/* castles */}
           <g pointerEvents="none">
             {LAND.map((t) => (
               <g key={t.id} transform={`translate(${t.seat[0]} ${t.seat[1]}) scale(${iconScale})`}>
-                {IS_BOARD ? <BoardIcon tier={t.tier} /> : <CastleIcon tier={t.tier} />}
+                {CLEAN ? <BoardIcon tier={t.tier} ink={IS_DANCE ? inkOf(factionById[holders[t.id]]) : undefined} /> : <CastleIcon tier={t.tier} />}
+                {/* the side's first letter, so nobody has to rely on color */}
+                {IS_DANCE && holders[t.id] !== "neutral" && (
+                  <g className="side-badge" transform={`translate(${t.tier === "fortress" ? 20 : 18} -3)`} style={{ fill: inkOf(factionById[holders[t.id]])[0] }}>
+                    <circle r={5.5} />
+                    <text y={3} textAnchor="middle">
+                      {factionById[holders[t.id]]?.name[0]}
+                    </text>
+                  </g>
+                )}
               </g>
             ))}
             {Object.entries(PORTS).map(([id, [x, y]]) => (
@@ -365,7 +421,23 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
 
           {/* castle names */}
           <g pointerEvents="none" className="castle-labels">
-            {TERRITORIES.filter(showLabel).map((t) => (
+            {danceLabels.map(({ area, name, size, x, anchor, nameY, place }) => {
+              const [fill, stroke] = inkOf(factionById[holders[area.id]]);
+              const common = { x, textAnchor: anchor, strokeWidth: size * 0.28, style: { fill, stroke } };
+              return (
+                <g key={area.id} data-area={area.id}>
+                  <text {...common} y={nameY} fontSize={size} className={area.tier === "fortress" ? "castle-label stronghold" : "castle-label"}>
+                    {name}
+                  </text>
+                  {place && (
+                    <text {...common} y={place.y} fontSize={place.size} className="castle-label place">
+                      {area.name}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+            {(IS_DANCE ? [] : TERRITORIES.filter(showLabel)).map((t) => (
               <text
                 key={t.id}
                 x={t.seat[0]}
@@ -391,9 +463,9 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView({ holders, 
           {hovered.seatHouse && <div>{hovered.seatHouse}</div>}
           <div>{hovered.sea ? "Sea" : REGIONS.find((r) => r.id === hovered.region)?.name}</div>
           <div>
-            Held by <b>{hoveredHolder?.name ?? holders[hovered.id]}</b>
+            {SIDE_WORD} <b>{hoveredHolder?.name ?? holders[hovered.id]}</b>
           </div>
-          {!hovered.sea && <div className="muted">{controlState(holders[hovered.id], hovered.homeFaction)}</div>}
+          {!hovered.sea && !CAMPAIGN.teams && <div className="muted">{controlState(holders[hovered.id], hovered.homeFaction)}</div>}
         </div>
       )}
     </div>

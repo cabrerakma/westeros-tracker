@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { battlesFor, fromDateInput, knownPlayers, parsePlayers, territoryStats, toDateInput } from "./battles";
+import { battlesFor, fromDateInput, fromTeamResult, knownPlayers, parsePlayers, territoryStats, toDateInput, toTeamResult } from "./battles";
 import type { Battle } from "../types";
 
 const b = (id: string, territory: string, ts: string, outcome: Battle["outcome"], before = "stark", after = before): Battle => ({
@@ -35,5 +35,18 @@ describe("helpers", () => {
   it("round-trips a date without shifting the day", () => {
     expect(toDateInput(fromDateInput("2026-11-24"))).toBe("2026-11-24");
     expect(toDateInput(fromDateInput("2026-01-01"))).toBe("2026-01-01");
+  });
+});
+
+describe("battles between two teams", () => {
+  const teams: [string, string] = ["greens", "blacks"];
+  const players = { greens: "Ann", blacks: "Bob" };
+  it.each([["greens", "blacks"], ["blacks", "greens"]])("stores %s beating %s as a capture by the winner", (winner, loser) => {
+    const stored = fromTeamResult(teams, { players, winner });
+    expect(stored).toEqual({ attacker: { faction: winner, players: [players[winner as "greens"]] }, defender: { faction: loser, players: [players[loser as "greens"]] }, outcome: "captured" });
+  });
+  it.each(["greens", "blacks", null])("reads back what was stored (winner %s)", (winner) => {
+    const stored = { ...b("1", "harrenhal", "2026-12-26T12:00:00Z", "draw"), ...fromTeamResult(teams, { players, winner }) };
+    expect(toTeamResult(stored)).toEqual({ players, winner });
   });
 });

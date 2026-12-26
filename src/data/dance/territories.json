@@ -1,0 +1,1240 @@
+[
+  {
+    "id": "winterfell",
+    "name": "Winterfell",
+    "label": "Stark",
+    "seatHouse": "House Stark",
+    "region": "the-north",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      458.4,
+      456.1
+    ],
+    "adjacent": [
+      "barrowton",
+      "bear-island",
+      "deepwood-motte",
+      "last-hearth",
+      "the-dreadfort",
+      "white-harbor"
+    ]
+  },
+  {
+    "id": "white-harbor",
+    "name": "White Harbor",
+    "label": "Manderly",
+    "seatHouse": "House Manderly",
+    "region": "the-north",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      541.6,
+      640
+    ],
+    "adjacent": [
+      "barrowton",
+      "greywater-watch",
+      "the-dreadfort",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "the-dreadfort",
+    "name": "The Dreadfort",
+    "label": "Bolton",
+    "seatHouse": "House Bolton",
+    "region": "the-north",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      646.1,
+      429.4
+    ],
+    "adjacent": [
+      "karhold",
+      "last-hearth",
+      "white-harbor",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "karhold",
+    "name": "Karhold",
+    "label": "Karstark",
+    "seatHouse": "House Karstark",
+    "region": "the-north",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      776.5,
+      354.7
+    ],
+    "adjacent": [
+      "last-hearth",
+      "the-dreadfort"
+    ]
+  },
+  {
+    "id": "last-hearth",
+    "name": "Last Hearth",
+    "label": "Umber",
+    "seatHouse": "House Umber",
+    "region": "the-north",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      627,
+      289.9
+    ],
+    "adjacent": [
+      "bear-island",
+      "karhold",
+      "the-dreadfort",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "deepwood-motte",
+    "name": "Deepwood Motte",
+    "label": "Glover",
+    "seatHouse": "House Glover",
+    "region": "the-north",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      321.1,
+      359.3
+    ],
+    "adjacent": [
+      "barrowton",
+      "bear-island",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "bear-island",
+    "name": "Bear Island",
+    "label": "Mormont",
+    "seatHouse": "House Mormont",
+    "region": "the-north",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      318.8,
+      267
+    ],
+    "adjacent": [
+      "deepwood-motte",
+      "last-hearth",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "barrowton",
+    "name": "Barrowton",
+    "label": "Dustin",
+    "seatHouse": "House Dustin",
+    "region": "the-north",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      340.2,
+      622.4
+    ],
+    "adjacent": [
+      "deepwood-motte",
+      "greywater-watch",
+      "white-harbor",
+      "winterfell"
+    ]
+  },
+  {
+    "id": "greywater-watch",
+    "name": "Greywater Watch",
+    "label": "Reed",
+    "seatHouse": "House Reed",
+    "region": "the-north",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      436.3,
+      771.9
+    ],
+    "adjacent": [
+      "barrowton",
+      "the-twins",
+      "white-harbor"
+    ]
+  },
+  {
+    "id": "the-eyrie",
+    "name": "The Eyrie",
+    "label": "Arryn",
+    "seatHouse": "House Arryn",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      646.8,
+      961.1
+    ],
+    "adjacent": [
+      "darry",
+      "hearts-home",
+      "ironoaks",
+      "maidenpool",
+      "redfort",
+      "the-three-sisters",
+      "the-twins"
+    ]
+  },
+  {
+    "id": "gulltown",
+    "name": "Gulltown",
+    "label": "Grafton",
+    "seatHouse": "House Grafton",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      800.9,
+      1000.8
+    ],
+    "adjacent": [
+      "ironoaks",
+      "redfort"
+    ]
+  },
+  {
+    "id": "runestone",
+    "name": "Runestone",
+    "label": "Royce",
+    "seatHouse": "House Royce",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      829.9,
+      961.1
+    ],
+    "adjacent": [
+      "hearts-home",
+      "ironoaks",
+      "the-three-sisters"
+    ]
+  },
+  {
+    "id": "redfort",
+    "name": "Redfort",
+    "label": "Redfort",
+    "seatHouse": "House Redfort",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      707.9,
+      1005.3
+    ],
+    "adjacent": [
+      "gulltown",
+      "ironoaks",
+      "maidenpool",
+      "the-eyrie"
+    ]
+  },
+  {
+    "id": "ironoaks",
+    "name": "Ironoaks",
+    "label": "Waynwood",
+    "seatHouse": "House Waynwood",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      741.4,
+      955.8
+    ],
+    "adjacent": [
+      "gulltown",
+      "hearts-home",
+      "redfort",
+      "runestone",
+      "the-eyrie"
+    ]
+  },
+  {
+    "id": "hearts-home",
+    "name": "Heart's Home",
+    "label": "Corbray",
+    "seatHouse": "House Corbray",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      678.9,
+      905.4
+    ],
+    "adjacent": [
+      "ironoaks",
+      "runestone",
+      "the-eyrie",
+      "the-three-sisters"
+    ]
+  },
+  {
+    "id": "the-three-sisters",
+    "name": "The Three Sisters",
+    "label": "Sunderland",
+    "seatHouse": "House Sunderland",
+    "region": "the-vale",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      607.2,
+      747.5
+    ],
+    "adjacent": [
+      "hearts-home",
+      "runestone",
+      "the-eyrie",
+      "the-twins"
+    ]
+  },
+  {
+    "id": "riverrun",
+    "name": "Riverrun",
+    "label": "Tully",
+    "seatHouse": "House Tully",
+    "region": "the-riverlands",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      414.2,
+      1056.4
+    ],
+    "adjacent": [
+      "golden-tooth",
+      "pinkmaiden",
+      "seagard",
+      "stone-hedge"
+    ]
+  },
+  {
+    "id": "the-twins",
+    "name": "The Twins",
+    "label": "Frey",
+    "seatHouse": "House Frey",
+    "region": "the-riverlands",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      414.2,
+      881.8
+    ],
+    "adjacent": [
+      "greywater-watch",
+      "seagard",
+      "the-eyrie",
+      "the-three-sisters"
+    ]
+  },
+  {
+    "id": "seagard",
+    "name": "Seagard",
+    "label": "Mallister",
+    "seatHouse": "House Mallister",
+    "region": "the-riverlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      418,
+      932.1
+    ],
+    "adjacent": [
+      "darry",
+      "riverrun",
+      "stone-hedge",
+      "the-twins"
+    ]
+  },
+  {
+    "id": "raventree-hall",
+    "name": "Raventree Hall",
+    "label": "Blackwood",
+    "seatHouse": "House Blackwood",
+    "region": "the-riverlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      489.7,
+      1103
+    ],
+    "adjacent": [
+      "darry",
+      "harrenhal",
+      "pinkmaiden",
+      "stone-hedge"
+    ]
+  },
+  {
+    "id": "stone-hedge",
+    "name": "Stone Hedge",
+    "label": "Bracken",
+    "seatHouse": "House Bracken",
+    "region": "the-riverlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      483.6,
+      1046.5
+    ],
+    "adjacent": [
+      "darry",
+      "pinkmaiden",
+      "raventree-hall",
+      "riverrun",
+      "seagard"
+    ]
+  },
+  {
+    "id": "harrenhal",
+    "name": "Harrenhal",
+    "label": "Strong",
+    "seatHouse": "House Strong",
+    "region": "the-riverlands",
+    "homeFaction": "greens",
+    "tier": "fortress",
+    "seat": [
+      552.3,
+      1160.9
+    ],
+    "adjacent": [
+      "darry",
+      "kings-landing",
+      "maidenpool",
+      "pinkmaiden",
+      "raventree-hall",
+      "tumbleton"
+    ]
+  },
+  {
+    "id": "darry",
+    "name": "Darry",
+    "label": "Darry",
+    "seatHouse": "House Darry",
+    "region": "the-riverlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      556.8,
+      1061
+    ],
+    "adjacent": [
+      "harrenhal",
+      "maidenpool",
+      "raventree-hall",
+      "seagard",
+      "stone-hedge",
+      "the-eyrie"
+    ]
+  },
+  {
+    "id": "maidenpool",
+    "name": "Maidenpool",
+    "label": "Mooton",
+    "seatHouse": "House Mooton",
+    "region": "the-riverlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      654.5,
+      1109.1
+    ],
+    "adjacent": [
+      "darry",
+      "duskendale",
+      "harrenhal",
+      "kings-landing",
+      "redfort",
+      "rooks-rest",
+      "the-eyrie"
+    ]
+  },
+  {
+    "id": "pinkmaiden",
+    "name": "Pinkmaiden",
+    "label": "Piper",
+    "seatHouse": "House Piper",
+    "region": "the-riverlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      403.5,
+      1122.8
+    ],
+    "adjacent": [
+      "golden-tooth",
+      "harrenhal",
+      "raventree-hall",
+      "riverrun",
+      "stone-hedge",
+      "tumbleton"
+    ]
+  },
+  {
+    "id": "pyke",
+    "name": "Pyke",
+    "label": "Greyjoy",
+    "seatHouse": "House Greyjoy",
+    "region": "the-iron-islands",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      184.6,
+      973.3
+    ],
+    "adjacent": [
+      "harlaw"
+    ]
+  },
+  {
+    "id": "harlaw",
+    "name": "Harlaw",
+    "label": "Harlaw",
+    "seatHouse": "House Harlaw",
+    "region": "the-iron-islands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      263.9,
+      967.2
+    ],
+    "adjacent": [
+      "pyke"
+    ]
+  },
+  {
+    "id": "casterly-rock",
+    "name": "Casterly Rock",
+    "label": "Lannister",
+    "seatHouse": "House Lannister",
+    "region": "the-westerlands",
+    "homeFaction": "greens",
+    "tier": "fortress",
+    "seat": [
+      205.9,
+      1199.1
+    ],
+    "adjacent": [
+      "castamere",
+      "crakehall",
+      "golden-tooth",
+      "goldengrove"
+    ]
+  },
+  {
+    "id": "golden-tooth",
+    "name": "Golden Tooth",
+    "label": "Lefford",
+    "seatHouse": "House Lefford",
+    "region": "the-westerlands",
+    "homeFaction": "greens",
+    "tier": "castle",
+    "seat": [
+      320.4,
+      1133.5
+    ],
+    "adjacent": [
+      "bitterbridge",
+      "castamere",
+      "casterly-rock",
+      "goldengrove",
+      "pinkmaiden",
+      "riverrun",
+      "the-crag",
+      "tumbleton"
+    ]
+  },
+  {
+    "id": "the-crag",
+    "name": "The Crag",
+    "label": "Westerling",
+    "seatHouse": "House Westerling",
+    "region": "the-westerlands",
+    "homeFaction": "greens",
+    "tier": "castle",
+    "seat": [
+      263.2,
+      1061.8
+    ],
+    "adjacent": [
+      "castamere",
+      "golden-tooth"
+    ]
+  },
+  {
+    "id": "castamere",
+    "name": "Castamere",
+    "label": "Reyne",
+    "seatHouse": "House Reyne",
+    "region": "the-westerlands",
+    "homeFaction": "greens",
+    "tier": "castle",
+    "seat": [
+      248.7,
+      1125.9
+    ],
+    "adjacent": [
+      "casterly-rock",
+      "golden-tooth",
+      "the-crag"
+    ]
+  },
+  {
+    "id": "crakehall",
+    "name": "Crakehall",
+    "label": "Crakehall",
+    "seatHouse": "House Crakehall",
+    "region": "the-westerlands",
+    "homeFaction": "greens",
+    "tier": "castle",
+    "seat": [
+      177,
+      1308.9
+    ],
+    "adjacent": [
+      "casterly-rock",
+      "goldengrove",
+      "old-oak"
+    ]
+  },
+  {
+    "id": "fair-isle",
+    "name": "Fair Isle",
+    "label": "Farman",
+    "seatHouse": "House Farman",
+    "region": "the-westerlands",
+    "homeFaction": "greens",
+    "tier": "castle",
+    "seat": [
+      187.6,
+      1139.6
+    ],
+    "adjacent": []
+  },
+  {
+    "id": "kings-landing",
+    "name": "King's Landing",
+    "label": "Aegon II",
+    "seatHouse": "House Targaryen",
+    "region": "the-crownlands",
+    "homeFaction": "greens",
+    "tier": "fortress",
+    "seat": [
+      617.1,
+      1251
+    ],
+    "adjacent": [
+      "bronzegate",
+      "duskendale",
+      "harrenhal",
+      "maidenpool",
+      "stonedance",
+      "tumbleton"
+    ]
+  },
+  {
+    "id": "dragonstone",
+    "name": "Dragonstone",
+    "label": "Rhaenyra",
+    "seatHouse": "House Targaryen",
+    "region": "the-crownlands",
+    "homeFaction": "blacks",
+    "tier": "fortress",
+    "seat": [
+      827.6,
+      1126.6
+    ],
+    "adjacent": []
+  },
+  {
+    "id": "driftmark",
+    "name": "Driftmark",
+    "label": "Velaryon",
+    "seatHouse": "House Velaryon",
+    "region": "the-crownlands",
+    "homeFaction": "blacks",
+    "tier": "fortress",
+    "seat": [
+      762.8,
+      1170.9
+    ],
+    "adjacent": []
+  },
+  {
+    "id": "claw-isle",
+    "name": "Claw Isle",
+    "label": "Celtigar",
+    "seatHouse": "House Celtigar",
+    "region": "the-crownlands",
+    "homeFaction": "blacks",
+    "tier": "castle",
+    "seat": [
+      843.6,
+      1069.4
+    ],
+    "adjacent": []
+  },
+  {
+    "id": "duskendale",
+    "name": "Duskendale",
+    "label": "Darklyn",
+    "seatHouse": "House Darklyn",
+    "region": "the-crownlands",
+    "homeFaction": "blacks",
+    "tier": "castle",
+    "seat": [
+      681.9,
+      1183.8
+    ],
+    "adjacent": [
+      "kings-landing",
+      "maidenpool",
+      "rooks-rest"
+    ]
+  },
+  {
+    "id": "rooks-rest",
+    "name": "Rook's Rest",
+    "label": "Staunton",
+    "seatHouse": "House Staunton",
+    "region": "the-crownlands",
+    "homeFaction": "blacks",
+    "tier": "castle",
+    "seat": [
+      718.5,
+      1127.4
+    ],
+    "adjacent": [
+      "duskendale",
+      "dyre-den",
+      "maidenpool"
+    ]
+  },
+  {
+    "id": "stonedance",
+    "name": "Stonedance",
+    "label": "Massey",
+    "seatHouse": "House Massey",
+    "region": "the-crownlands",
+    "homeFaction": "blacks",
+    "tier": "castle",
+    "seat": [
+      764.3,
+      1258.6
+    ],
+    "adjacent": [
+      "bronzegate",
+      "kings-landing"
+    ]
+  },
+  {
+    "id": "dyre-den",
+    "name": "Dyre Den",
+    "label": "Brune",
+    "seatHouse": "House Brune",
+    "region": "the-crownlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      791.8,
+      1075.5
+    ],
+    "adjacent": [
+      "rooks-rest"
+    ]
+  },
+  {
+    "id": "storms-end",
+    "name": "Storm's End",
+    "label": "Baratheon",
+    "seatHouse": "House Baratheon",
+    "region": "the-stormlands",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      746,
+      1405
+    ],
+    "adjacent": [
+      "bronzegate",
+      "estermont",
+      "stonehelm"
+    ]
+  },
+  {
+    "id": "bronzegate",
+    "name": "Bronzegate",
+    "label": "Buckler",
+    "seatHouse": "House Buckler",
+    "region": "the-stormlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      720.8,
+      1344
+    ],
+    "adjacent": [
+      "blackhaven",
+      "kings-landing",
+      "stonedance",
+      "stonehelm",
+      "storms-end",
+      "tumbleton"
+    ]
+  },
+  {
+    "id": "tarth",
+    "name": "Tarth",
+    "label": "Tarth",
+    "seatHouse": "House Tarth",
+    "region": "the-stormlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      823.8,
+      1380.6
+    ],
+    "adjacent": []
+  },
+  {
+    "id": "nightsong",
+    "name": "Nightsong",
+    "label": "Caron",
+    "seatHouse": "House Caron",
+    "region": "the-stormlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      451.6,
+      1496.6
+    ],
+    "adjacent": [
+      "blackhaven",
+      "cider-hall",
+      "horn-hill",
+      "skyreach",
+      "wyl"
+    ]
+  },
+  {
+    "id": "blackhaven",
+    "name": "Blackhaven",
+    "label": "Dondarrion",
+    "seatHouse": "House Dondarrion",
+    "region": "the-stormlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      574.4,
+      1489.7
+    ],
+    "adjacent": [
+      "bitterbridge",
+      "bronzegate",
+      "cider-hall",
+      "nightsong",
+      "stonehelm",
+      "tumbleton",
+      "wyl"
+    ]
+  },
+  {
+    "id": "stonehelm",
+    "name": "Stonehelm",
+    "label": "Swann",
+    "seatHouse": "House Swann",
+    "region": "the-stormlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      651.4,
+      1496.6
+    ],
+    "adjacent": [
+      "blackhaven",
+      "bronzegate",
+      "estermont",
+      "storms-end"
+    ]
+  },
+  {
+    "id": "estermont",
+    "name": "Estermont",
+    "label": "Estermont",
+    "seatHouse": "House Estermont",
+    "region": "the-stormlands",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      779.6,
+      1533.2
+    ],
+    "adjacent": [
+      "stonehelm",
+      "storms-end"
+    ]
+  },
+  {
+    "id": "highgarden",
+    "name": "Highgarden",
+    "label": "Tyrell",
+    "seatHouse": "House Tyrell",
+    "region": "the-reach",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      323.4,
+      1486.7
+    ],
+    "adjacent": [
+      "brightwater-keep",
+      "cider-hall",
+      "goldengrove",
+      "horn-hill",
+      "old-oak"
+    ]
+  },
+  {
+    "id": "oldtown",
+    "name": "Oldtown",
+    "label": "Hightower",
+    "seatHouse": "House Hightower",
+    "region": "the-reach",
+    "homeFaction": "greens",
+    "tier": "fortress",
+    "seat": [
+      219.7,
+      1620.1
+    ],
+    "adjacent": [
+      "brightwater-keep",
+      "honeyholt",
+      "starfall",
+      "three-towers"
+    ]
+  },
+  {
+    "id": "honeyholt",
+    "name": "Honeyholt",
+    "label": "Beesbury",
+    "seatHouse": "House Beesbury",
+    "region": "the-reach",
+    "homeFaction": "blacks",
+    "tier": "castle",
+    "seat": [
+      261.6,
+      1577.4
+    ],
+    "adjacent": [
+      "brightwater-keep",
+      "horn-hill",
+      "oldtown",
+      "starfall"
+    ]
+  },
+  {
+    "id": "bitterbridge",
+    "name": "Bitterbridge",
+    "label": "Caswell",
+    "seatHouse": "House Caswell",
+    "region": "the-reach",
+    "homeFaction": "blacks",
+    "tier": "castle",
+    "seat": [
+      453.1,
+      1363.8
+    ],
+    "adjacent": [
+      "blackhaven",
+      "cider-hall",
+      "golden-tooth",
+      "goldengrove",
+      "tumbleton"
+    ]
+  },
+  {
+    "id": "horn-hill",
+    "name": "Horn Hill",
+    "label": "Tarly",
+    "seatHouse": "House Tarly",
+    "region": "the-reach",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      326.5,
+      1545.4
+    ],
+    "adjacent": [
+      "brightwater-keep",
+      "cider-hall",
+      "highgarden",
+      "honeyholt",
+      "nightsong",
+      "skyreach",
+      "starfall"
+    ]
+  },
+  {
+    "id": "goldengrove",
+    "name": "Goldengrove",
+    "label": "Rowan",
+    "seatHouse": "House Rowan",
+    "region": "the-reach",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      325.7,
+      1363.8
+    ],
+    "adjacent": [
+      "bitterbridge",
+      "casterly-rock",
+      "cider-hall",
+      "crakehall",
+      "golden-tooth",
+      "highgarden",
+      "old-oak"
+    ]
+  },
+  {
+    "id": "the-arbor",
+    "name": "The Arbor",
+    "label": "Redwyne",
+    "seatHouse": "House Redwyne",
+    "region": "the-reach",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      157.1,
+      1757.4
+    ],
+    "adjacent": []
+  },
+  {
+    "id": "brightwater-keep",
+    "name": "Brightwater Keep",
+    "label": "Florent",
+    "seatHouse": "House Florent",
+    "region": "the-reach",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      207.5,
+      1528.6
+    ],
+    "adjacent": [
+      "highgarden",
+      "honeyholt",
+      "horn-hill",
+      "old-oak",
+      "oldtown"
+    ]
+  },
+  {
+    "id": "old-oak",
+    "name": "Old Oak",
+    "label": "Oakheart",
+    "seatHouse": "House Oakheart",
+    "region": "the-reach",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      205.2,
+      1395.9
+    ],
+    "adjacent": [
+      "brightwater-keep",
+      "crakehall",
+      "goldengrove",
+      "highgarden"
+    ]
+  },
+  {
+    "id": "cider-hall",
+    "name": "Cider Hall",
+    "label": "Fossoway",
+    "seatHouse": "House Fossoway",
+    "region": "the-reach",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      401.2,
+      1434.8
+    ],
+    "adjacent": [
+      "bitterbridge",
+      "blackhaven",
+      "goldengrove",
+      "highgarden",
+      "horn-hill",
+      "nightsong"
+    ]
+  },
+  {
+    "id": "three-towers",
+    "name": "Three Towers",
+    "label": "Costayne",
+    "seatHouse": "House Costayne",
+    "region": "the-reach",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      199.8,
+      1673.5
+    ],
+    "adjacent": [
+      "oldtown",
+      "starfall"
+    ]
+  },
+  {
+    "id": "tumbleton",
+    "name": "Tumbleton",
+    "label": "Footly",
+    "seatHouse": "House Footly",
+    "region": "the-reach",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      536.2,
+      1307.4
+    ],
+    "adjacent": [
+      "bitterbridge",
+      "blackhaven",
+      "bronzegate",
+      "golden-tooth",
+      "harrenhal",
+      "kings-landing",
+      "pinkmaiden"
+    ]
+  },
+  {
+    "id": "sunspear",
+    "name": "Sunspear",
+    "label": "Martell",
+    "seatHouse": "House Martell",
+    "region": "dorne",
+    "homeFaction": "neutral",
+    "tier": "fortress",
+    "seat": [
+      802.4,
+      1694.9
+    ],
+    "adjacent": [
+      "hellholt",
+      "yronwood"
+    ]
+  },
+  {
+    "id": "yronwood",
+    "name": "Yronwood",
+    "label": "Yronwood",
+    "seatHouse": "House Yronwood",
+    "region": "dorne",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      539.3,
+      1632.3
+    ],
+    "adjacent": [
+      "hellholt",
+      "skyreach",
+      "sunspear",
+      "wyl"
+    ]
+  },
+  {
+    "id": "starfall",
+    "name": "Starfall",
+    "label": "Dayne",
+    "seatHouse": "House Dayne",
+    "region": "dorne",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      348.6,
+      1675.8
+    ],
+    "adjacent": [
+      "hellholt",
+      "honeyholt",
+      "horn-hill",
+      "oldtown",
+      "skyreach",
+      "three-towers"
+    ]
+  },
+  {
+    "id": "wyl",
+    "name": "Wyl",
+    "label": "Wyl",
+    "seatHouse": "House Wyl",
+    "region": "dorne",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      564.5,
+      1542.3
+    ],
+    "adjacent": [
+      "blackhaven",
+      "nightsong",
+      "skyreach",
+      "yronwood"
+    ]
+  },
+  {
+    "id": "skyreach",
+    "name": "Skyreach",
+    "label": "Fowler",
+    "seatHouse": "House Fowler",
+    "region": "dorne",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      443.9,
+      1645.3
+    ],
+    "adjacent": [
+      "hellholt",
+      "horn-hill",
+      "nightsong",
+      "starfall",
+      "wyl",
+      "yronwood"
+    ]
+  },
+  {
+    "id": "hellholt",
+    "name": "Hellholt",
+    "label": "Uller",
+    "seatHouse": "House Uller",
+    "region": "dorne",
+    "homeFaction": "neutral",
+    "tier": "castle",
+    "seat": [
+      515.6,
+      1710.1
+    ],
+    "adjacent": [
+      "skyreach",
+      "starfall",
+      "sunspear",
+      "yronwood"
+    ]
+  }
+]

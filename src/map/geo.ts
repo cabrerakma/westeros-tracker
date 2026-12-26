@@ -1,10 +1,13 @@
 import { CAMPAIGN } from "../campaign";
 import boardJson from "../data/board-game/territories.geo.json";
+import danceJson from "../data/dance/territories.geo.json";
 import geoJson from "../data/territories.geo.json";
 
 /** The board game map has its own look: seas, ports, thick borders and the owner's castle icons. */
 export const IS_BOARD = CAMPAIGN.id === "board-game";
-const geo = (IS_BOARD ? boardJson : geoJson) as unknown as Record<string, unknown>;
+/** The Dance of the Dragons map: houses, two sides with two colors each, and the ice wall. */
+export const IS_DANCE = CAMPAIGN.id === "dance";
+const geo = (IS_BOARD ? boardJson : IS_DANCE ? danceJson : geoJson) as unknown as Record<string, unknown>;
 
 /** [minX, minY, width, height] of the map space. */
 export const VIEWBOX = geo._viewBox as [number, number, number, number];
@@ -24,7 +27,8 @@ export const ROADS = geo._roads as { name: string | null; size: number; d: strin
 export const SCENERY = geo._scenery as string;
 /** Names for scenery regions (the Vale). */
 export const SCENERY_LABELS = geo._sceneryLabels as { name: string; pos: [number, number]; size: number }[];
-export const WALL_LINE = geo._wall as string;
+/** The ice wall, from coast to coast (Dance of the Dragons only). */
+export const ICE_WALL = (IS_DANCE ? geo._wall : []) as [number, number][];
 
 // Only on the board game map:
 /** Borders between seas, each drawn once so the dashes stay even. */

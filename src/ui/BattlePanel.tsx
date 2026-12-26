@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { battlesFor, factionLabel, fromDateInput, knownPlayers, parsePlayers, territoryStats, toDateInput } from "../state/battles";
-import type { Battle, Faction, FactionId, Territory } from "../types";
+import type { Battle, Faction, FactionId, Player, Territory } from "../types";
+import { TeamBattleForm } from "./TeamBattleForm";
 
 export interface BattleInput {
   date: string; // ISO
@@ -16,6 +17,10 @@ interface Props {
   battles: Battle[]; // all battles; filtered here
   factions: Faction[];
   gm: boolean;
+  /** Set when two teams fight over areas: battles are then picked from the player list, and the winner gets the area. */
+  teams?: [FactionId, FactionId];
+  teamPlayers?: Player[];
+  onAddPlayer(name: string, team: FactionId): void;
   onAdd(input: BattleInput, applyHolder: boolean): void;
   onEdit(id: string, input: BattleInput): void;
   onDelete(id: string): void;
@@ -26,7 +31,7 @@ const OUTCOME_LABEL: Record<Battle["outcome"], string> = { captured: "Captured",
 const dateText = (iso: string) => new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 const todayInput = () => toDateInput(new Date().toISOString());
 
-export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, onEdit, onDelete, onSetHolder }: Props) {
+export function BattlePanel({ territory, holder, battles, factions, gm, teams, teamPlayers = [], onAddPlayer, onAdd, onEdit, onDelete, onSetHolder }: Props) {
   const [editing, setEditing] = useState<Battle | "new" | null>(null);
   const label = (id: FactionId) => factionLabel(factions, id);
   const stored = battlesFor(battles, territory.id);
@@ -38,6 +43,9 @@ export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, o
 
   const side = (s: Battle["attacker"]) => (s.players.length ? `${label(s.faction)} (${s.players.join(", ")})` : label(s.faction));
 
+  const winnerText = (b: Battle) => (b.outcome === "draw" ? "Draw" : `${label(b.attacker.faction)} won`);
+  const verb = (b: Battle) => (!teams ? "attacked" : b.outcome === "draw" ? "drew with" : "beat");
+
   const save = (input: BattleInput, applyHolder: boolean, existing?: Battle) => {
     if (!existing) {
       onAdd(input, applyHolder);
@@ -47,11 +55,12 @@ export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, o
       onEdit(existing.id, input);
       // Editing only changes the history. If the holder no longer matches what the battle says, ask.
       const wasCapture = existing.outcome === "captured" && existing.holderAfter !== existing.holderBefore;
+      const newResult = input.outcome !== existing.outcome || input.attacker.faction !== existing.attacker.faction;
       const nowAfter = input.outcome === "captured" ? input.attacker.faction : existing.holderBefore;
       if (wasCapture && holder === existing.holderAfter && nowAfter !== existing.holderAfter) {
         if (window.confirm(`This battle used to give ${territory.name} to ${label(existing.holderAfter)}.\n\nSet ${territory.name} to ${label(nowAfter)} now?`)) onSetHolder(nowAfter);
-      } else if (!wasCapture && input.outcome === "captured" && holder !== input.attacker.faction) {
-        if (window.confirm(`This battle now counts as a capture.\n\nGive ${territory.name} to ${label(input.attacker.faction)}?`)) onSetHolder(input.attacker.faction);
+      } else if (!wasCapture && (!teams || newResult) && input.outcome === "captured" && holder !== input.attacker.faction) {
+        if (window.confirm(`${teams ? `The ${label(input.attacker.faction)} now count as the winner.` : "This battle now counts as a capture."}\n\nGive ${territory.name} to ${label(input.attacker.faction)}?`)) onSetHolder(input.attacker.faction);
       }
     }
     setEditing(null);
@@ -65,6 +74,12 @@ export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, o
     }
   };
 
+  const form = (existing?: Battle) => {
+    const cancel = () => setEditing(null);
+    if (teams) return <TeamBattleForm territory={territory} factions={factions} teams={teams} players={teamPlayers} existing={existing} onAddPlayer={onAddPlayer} onSave={(i) => save(i, true, existing)} onCancel={cancel} />;
+    return <BattleForm territory={territory} holder={holder} factions={factions} players={players} existing={existing} onSave={(i, apply) => save(i, apply, existing)} onCancel={cancel} />;
+  };
+
   return (
     <section className="battles">
       <h2>Battles</h2>
@@ -73,25 +88,23 @@ export function BattlePanel({ territory, holder, battles, factions, gm, onAdd, o
       </p>
 
       {gm && editing === null && <button onClick={() => setEditing("new")}>Record a battle</button>}
-      {gm && editing === "new" && (
-        <BattleForm territory={territory} holder={holder} factions={factions} players={players} onSave={(i, apply) => save(i, apply)} onCancel={() => setEditing(null)} />
-      )}
+      {gm && editing === "new" && form()}
 
       <ul className="battle-list">
         {list.map((b) =>
           gm && editing !== null && editing !== "new" && editing.id === b.id ? (
             <li key={b.id}>
               {deleted && <p className="form-error">This battle has since been deleted. Saving adds it back as a new battle.</p>}
-              <BattleForm territory={territory} holder={holder} factions={factions} players={players} existing={b} onSave={(i, apply) => save(i, apply, b)} onCancel={() => setEditing(null)} />
+              {form(b)}
             </li>
           ) : (
             <li key={b.id}>
               <div className="battle-head">
                 <span className="battle-date">{dateText(b.timestamp)}</span>
-                <span className={"battle-outcome " + b.outcome}>{OUTCOME_LABEL[b.outcome]}</span>
+                <span className={"battle-outcome " + b.outcome}>{teams ? winnerText(b) : OUTCOME_LABEL[b.outcome]}</span>
               </div>
               <div>
-                {side(b.attacker)} attacked {side(b.defender)}
+                {side(b.attacker)} {verb(b)} {side(b.defender)}
               </div>
               {b.outcome === "captured" && b.holderAfter !== b.holderBefore && (
                 <div className="muted small">

@@ -16,5 +16,12 @@ describe("readBackup", () => {
     expect(readBackup(published, "board-game")).toEqual({ error: expect.stringContaining('backup of "Westeros"') });
     expect(readBackup(JSON.stringify(board), "westeros")).toEqual({ error: expect.stringContaining('backup of "War of the Five Kings"') });
   });
+  it("keeps the Dance of the Dragons apart from both, with its players", () => {
+    const dance = JSON.stringify({ ...initialState("dance-start"), players: [{ id: "1", name: "Ann", faction: "greens" }] });
+    const r = readBackup(dance, "dance");
+    expect("state" in r && r.state.players).toEqual([{ id: "1", name: "Ann", faction: "greens" }]);
+    for (const id of ["westeros", "board-game"]) expect(readBackup(dance, id)).toEqual({ error: expect.stringContaining('backup of "Dance of the Dragons"') });
+    expect("error" in readBackup(JSON.stringify(board), "dance")).toBe(true);
+  });
   it.each(["", "{oops", "null", '{"version":2}'])("refuses %j", (text) => expect("error" in readBackup(text, "westeros")).toBe(true));
 });

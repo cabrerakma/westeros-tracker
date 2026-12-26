@@ -12,7 +12,8 @@
     "check-colors": "node scripts/check-colors.mjs",
     "test": "vitest run",
     "generate": "node scripts/generate-territories.mjs",
-    "generate:board": "node scripts/generate-board-map.mjs"
+    "generate:board": "node scripts/generate-board-map.mjs",
+    "generate:dance": "node scripts/generate-dance-map.mjs"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.3.0",

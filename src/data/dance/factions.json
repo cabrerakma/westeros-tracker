@@ -1,0 +1,5 @@
+[
+  { "id": "greens", "name": "Greens", "leader": "Aegon II", "color": "#266242", "accent": "#f6cf5c", "glyph": "dragon", "isPlayer": true },
+  { "id": "blacks", "name": "Blacks", "leader": "Rhaenyra", "color": "#221e21", "accent": "#ff6a5e", "glyph": "dragon", "isPlayer": true },
+  { "id": "neutral", "name": "Undeclared", "color": "#e9dcbe", "glyph": "none", "isPlayer": false }
+]

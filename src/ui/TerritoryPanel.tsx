@@ -21,7 +21,7 @@ const castleText = (t: Territory) => (t.tier === "fortress" ? "Stronghold" : t.t
 const STATE_TEXT = { controlled: "Held by its home faction", occupied: "Occupied (held by another faction)", unclaimed: "Unclaimed" } as const;
 
 export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHolder, onNote, onSelect, onZoom }: Props) {
-  const name = (id: string) => (id === "neutral" ? "Unclaimed" : (factions.find((f) => f.id === id)?.name ?? id));
+  const name = (id: string) => factions.find((f) => f.id === id)?.name ?? (id === "neutral" ? "Unclaimed" : id);
   const [draft, setDraft] = useState<string | null>(null); // the note being typed; an arriving update must not replace it
   const state = controlState(holder, t.homeFaction);
   const ports = CAMPAIGN.territories.filter((x) => x.port === t.id);
@@ -32,8 +32,11 @@ export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHol
       <dl>
         {t.seatHouse && (
           <>
-            <dt>Seat house</dt>
-            <dd>{t.seatHouse}</dd>
+            <dt>{CAMPAIGN.teams ? "House" : "Seat house"}</dt>
+            <dd>
+              {t.seatHouse}
+              {t.label && !t.seatHouse.endsWith(t.label) && ` (${t.label})`}
+            </dd>
           </>
         )}
         {t.sea ? (
@@ -47,7 +50,7 @@ export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHol
             <dd>{CAMPAIGN.regions.find((r) => r.id === t.region)?.name}</dd>
           </>
         )}
-        {!t.seatHouse && !t.sea && (
+        {(!t.seatHouse || CAMPAIGN.teams) && !t.sea && (
           <>
             <dt>Castle</dt>
             <dd>{castleText(t)}</dd>
@@ -65,7 +68,7 @@ export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHol
             <dd>{ports.map((p) => p.name).join(", ")}</dd>
           </>
         )}
-        <dt>Held by</dt>
+        <dt>{CAMPAIGN.teams ? "Side" : "Held by"}</dt>
         <dd>
           {gm ? (
             <select value={holder} onChange={(e) => onHolder(e.target.value)} aria-label="Holder">
@@ -79,7 +82,7 @@ export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHol
             name(holder)
           )}
         </dd>
-        {!t.sea && (
+        {!t.sea && !CAMPAIGN.teams && (
           <>
             <dt>Home faction</dt>
             <dd>{name(t.homeFaction)}</dd>
@@ -89,6 +92,7 @@ export function TerritoryPanel({ territory: t, holder, note, factions, gm, onHol
         )}
         <dt>Neighbors</dt>
         <dd>
+          {t.adjacent.length === 0 && "None by land"}
           {t.adjacent.map((n) => (
             <button key={n} className="link" onClick={() => onSelect(n)}>
               {areaName(n)}

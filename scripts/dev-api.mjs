@@ -17,11 +17,12 @@ export function devApi() {
     configureServer(vite) {
       let version = 1;
       const files = { "campaign.json": { body: readFileSync(new URL("../public/campaign.json", import.meta.url)), etag: '"dev-1"' } };
-      /** The board game campaign has no published file, so it starts from its starting position. */
+      /** The newer campaigns have no published file, so they start from their starting positions. */
+      const START = { "board-game.json": "board-game-start", "dance-of-the-dragons.json": "dance-start" };
       const stored = async (name) => {
         if (!files[name]) {
           const { initialState } = await vite.ssrLoadModule("/src/state/game.ts");
-          files[name] ??= { body: Buffer.from(JSON.stringify(initialState("board-game-start"))), etag: '"dev-1"' };
+          files[name] ??= { body: Buffer.from(JSON.stringify(initialState(START[name]))), etag: '"dev-1"' };
         }
         return files[name];
       };

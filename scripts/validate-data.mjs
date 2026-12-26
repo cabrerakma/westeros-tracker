@@ -31,13 +31,17 @@ export function loadData() {
 }
 
 /** The board game map. Its starting positions are worked out from the areas, so there are no files to check. */
-export function loadBoardData() {
-  const read = (file) => readJson(`src/data/board-game/${file}.json`);
-  return { factions: readJson("src/data/factions.json"), glyphs: readJson("src/data/glyphs.json"), regions: read("regions"), territories: read("territories"), geo: read("territories.geo"), campaign: null, scenarios: [] };
+export const loadBoardData = () => loadMap("board-game", "src/data/factions.json");
+/** Its neighbors are land borders only, so its islands have none. */
+export const loadDanceData = () => ({ ...loadMap("dance", "src/data/dance/factions.json"), islands: true });
+
+function loadMap(folder, factions) {
+  const read = (file) => readJson(`src/data/${folder}/${file}.json`);
+  return { factions: readJson(factions), glyphs: readJson("src/data/glyphs.json"), regions: read("regions"), territories: read("territories"), geo: read("territories.geo"), campaign: null, scenarios: [] };
 }
 
 /** Returns an array of human-readable error strings; empty means valid. */
-export function validateData({ factions, regions, territories, glyphs, geo, scenarios, campaign }) {
+export function validateData({ factions, regions, territories, glyphs, geo, scenarios, campaign, islands }) {
   const errors = [];
   const err = (m) => errors.push(m);
 
@@ -86,7 +90,7 @@ export function validateData({ factions, regions, territories, glyphs, geo, scen
   for (const [r, n] of Object.entries(regionCount)) if (n === 0) err(`region "${r}" has no territories`);
 
   // Connected graph (BFS from the first territory).
-  if (territories.length > 0) {
+  if (territories.length > 0 && !islands) {
     const seen = new Set([territories[0].id]);
     const queue = [territories[0].id];
     while (queue.length) {
@@ -151,13 +155,14 @@ export function validateData({ factions, regions, territories, glyphs, geo, scen
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const data = loadData();
   const board = loadBoardData();
-  const errors = [...validateData(data), ...validateData(board).map((e) => `board game map: ${e}`)];
+  const dance = loadDanceData();
+  const errors = [...validateData(data), ...validateData(board).map((e) => `board game map: ${e}`), ...validateData(dance).map((e) => `dance map: ${e}`)];
   if (errors.length) {
     console.error(`Data validation FAILED (${errors.length} problem${errors.length === 1 ? "" : "s"}):`);
     for (const e of errors) console.error("  - " + e);
     process.exit(1);
   }
   console.log(
-    `Data OK: ${data.factions.length} factions, ${data.regions.length} regions, ${data.territories.length} territories, ${data.scenarios.length} scenarios. Board game map: ${board.territories.length} areas.`,
+    `Data OK: ${data.factions.length} factions, ${data.regions.length} regions, ${data.territories.length} territories, ${data.scenarios.length} scenarios. Board game map: ${board.territories.length} areas. Dance map: ${dance.territories.length} areas.`,
   );
 }

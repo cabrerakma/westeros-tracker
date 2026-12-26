@@ -1,20 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CAMPAIGN } from "./campaign";
-import { CAMPAIGNS, FACTIONS, SECOND_CAMPAIGN } from "./data";
+import { SHOWN_CAMPAIGNS } from "./data";
 import { MapView, type Layers, type MapHandle } from "./map/MapView";
 import { newMeta, type History } from "./state/game";
 import { downloadBackup, readBackup } from "./state/persistence";
 import { createServer } from "./state/server";
 import { createSync, type SaveProblem, type Snapshot } from "./state/sync";
 import { BattlePanel, type BattleInput } from "./ui/BattlePanel";
+import { FindBox } from "./ui/FindBox";
 import { Legend } from "./ui/Legend";
 import { LogPanel } from "./ui/LogPanel";
+import { PlayersPanel } from "./ui/PlayersPanel";
 import { TerritoryPanel } from "./ui/TerritoryPanel";
 
 /** Off: people refresh the page to see changes. On: open maps also check every few seconds. */
 const LIVE_UPDATES = false;
 const sync = createSync(createServer(document.baseURI, CAMPAIGN.id), LIVE_UPDATES);
 const { dispatch } = sync;
+const START_FACTIONS = CAMPAIGN.scenarios[CAMPAIGN.defaultScenarioId].factions;
+const MANY_CAMPAIGNS = SHOWN_CAMPAIGNS.length > 1;
 
 const LAYER_LABELS: [keyof Layers, string][] = [
   ["regionBorders", "Region borders"],
@@ -59,7 +63,7 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tab, setTab] = useState<"key" | "territory" | "changes">("key");
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [layers, setLayers] = useState<Layers>(CAMPAIGN.id === "board-game" ? { regionBorders: true, regionNames: false, regionCaptions: false, castleLabels: true } : { regionBorders: true, regionNames: true, regionCaptions: true, castleLabels: true });
+  const [layers, setLayers] = useState<Layers>(CAMPAIGN.id !== "westeros" ? { regionBorders: true, regionNames: false, regionCaptions: false, castleLabels: true } : { regionBorders: true, regionNames: true, regionCaptions: true, castleLabels: true });
   const [resetTo, setResetTo] = useState(CAMPAIGN.defaultScenarioId);
 
   // Closing or refreshing with unsaved edits would lose them, so the browser asks first.
@@ -78,15 +82,16 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
   // Color-blind-safe palette: only changes how colors are drawn, never the data.
   const [cbSafe, setCbSafe] = useState(false);
   const shownFactions = useMemo(
-    () => (cbSafe ? factions.map((f) => ({ ...f, color: FACTIONS.find((d) => d.id === f.id)?.altColor ?? f.color })) : factions),
+    () => (cbSafe ? factions.map((f) => ({ ...f, color: START_FACTIONS.find((d) => d.id === f.id)?.altColor ?? f.color })) : factions),
     [cbSafe, factions],
   );
   const holders = useMemo(() => Object.fromEntries(Object.entries(state.territories).map(([id, s]) => [id, s.holder])), [state.territories]);
   const selected = CAMPAIGN.territories.find((t) => t.id === selectedId);
   const paintFaction = paintId ? factions.find((f) => f.id === paintId) : undefined;
-  const paintName = paintId === "neutral" ? "Unclaimed" : paintFaction?.name;
+  const paintName = paintFaction?.name;
 
   const setHolder = useCallback((territory: string, holder: string) => dispatch({ type: "setHolder", territory, holder, ...newMeta() }), []);
+  const addPlayer = useCallback((name: string, faction: string) => dispatch({ type: "addPlayer", playerId: newMeta().id, name, faction, ...newMeta() }), []);
   const undo = useCallback(() => dispatch({ type: "undo", ...newMeta() }), []);
   const redo = useCallback(() => dispatch({ type: "redo", ...newMeta() }), []);
 
@@ -116,6 +121,14 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
     [gm, paintId, setHolder, tab],
   );
 
+  /** From the Find box: show the area, zoom to it and open its panel. Never paints, even while painting. */
+  const goTo = (id: string) => {
+    setSelectedId(id);
+    setTab("territory");
+    setSidebarOpen(true);
+    map.current?.zoomTo(id);
+  };
+
   // Keyboard: Esc stops painting; Ctrl/Cmd+Z undoes; Shift+Ctrl/Cmd+Z or Ctrl+Y redoes (GM mode only).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -138,7 +151,7 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
 
   const reset = () => {
     const name = CAMPAIGN.scenarios[resetTo].name;
-    if (!window.confirm(`Reset the "${CAMPAIGN.name}" campaign to "${name}"?\n\nThis also clears its battle history and change log. ${SECOND_CAMPAIGN ? "The other campaign isn't touched. " : ""}Everyone sees the change when they open or refresh the map. A backup file of everything is downloaded first, and you can still undo.`)) return;
+    if (!window.confirm(`Reset the "${CAMPAIGN.name}" campaign to "${name}"?\n\nThis also clears its battle history and change log. ${CAMPAIGN.teams ? "The players stay. " : ""}${MANY_CAMPAIGNS ? "The other campaigns aren't touched. " : ""}Everyone sees the change when they open or refresh the map. A backup file of everything is downloaded first, and you can still undo.`)) return;
     downloadBackup(state, "backup-before-reset");
     dispatch({ type: "loadScenario", scenarioId: resetTo, ...newMeta() });
     setPaintId(null);
@@ -159,9 +172,9 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
         <h1>Westeros Tracker</h1>
         {/* Opens the campaign's own address, so the page loads again and nothing carries over. If an unsaved
             change makes the browser ask first and the GM stays, the menu still shows this campaign. */}
-        {SECOND_CAMPAIGN && (
+        {MANY_CAMPAIGNS && (
           <select className="campaign" aria-label="Campaign" value={CAMPAIGN.id} onChange={(e) => window.location.assign(`?campaign=${e.target.value}`)}>
-            {Object.values(CAMPAIGNS).map((c) => (
+            {SHOWN_CAMPAIGNS.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
               </option>
@@ -184,6 +197,7 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
             </button>
           </>
         )}
+        <FindBox onPick={goTo} />
         <button onClick={() => map.current?.fit()}>Fit all</button>
         <details className="layers">
           <summary>Layers</summary>
@@ -193,9 +207,11 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
                 <input type="checkbox" checked={layers[key]} onChange={(e) => setLayers({ ...layers, [key]: e.target.checked })} /> {label}
               </label>
             ))}
-            <label>
-              <input type="checkbox" checked={cbSafe} onChange={(e) => setCbSafe(e.target.checked)} /> Color-blind friendly colors
-            </label>
+            {START_FACTIONS.some((f) => f.altColor) && (
+              <label>
+                <input type="checkbox" checked={cbSafe} onChange={(e) => setCbSafe(e.target.checked)} /> Color-blind friendly colors
+              </label>
+            )}
           </div>
         </details>
         <button onClick={() => setSidebarOpen(!sidebarOpen)} aria-expanded={sidebarOpen}>
@@ -246,6 +262,17 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
             </nav>
             <div hidden={tab !== "key"}>
               <Legend factions={shownFactions} holders={holders} gm={gm} paintId={paintId} onPick={(id) => setPaintId(paintId === id ? null : id)} />
+              {CAMPAIGN.teams && (
+                <PlayersPanel
+                  players={state.players ?? []}
+                  teams={CAMPAIGN.teams}
+                  factions={factions}
+                  gm={gm}
+                  onAdd={addPlayer}
+                  onEdit={(playerId, name, faction) => dispatch({ type: "editPlayer", playerId, name, faction, ...newMeta() })}
+                  onRemove={(playerId) => dispatch({ type: "removePlayer", playerId, ...newMeta() })}
+                />
+              )}
             </div>
             <div hidden={tab !== "territory"}>
             {selected ? (
@@ -275,6 +302,9 @@ function Tracker({ hist, gm, unsaved, problem, clash, cantRefresh }: Omit<Snapsh
                 battles={state.battles}
                 factions={factions}
                 gm={gm}
+                teams={CAMPAIGN.teams}
+                teamPlayers={state.players}
+                onAddPlayer={addPlayer}
                 onAdd={(i: BattleInput, applyHolder) =>
                   dispatch({ type: "addBattle", battleId: newMeta().id, territory: selected.id, date: i.date, attacker: i.attacker, defender: i.defender, outcome: i.outcome, note: i.note, applyHolder, ...newMeta() })
                 }

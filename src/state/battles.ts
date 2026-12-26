@@ -28,7 +28,29 @@ export const parsePlayers = (text: string): string[] =>
     .map((p) => p.trim())
     .filter(Boolean);
 
-export const factionLabel = (factions: Faction[], id: FactionId): string => (id === "neutral" ? "Unclaimed" : (factions.find((f) => f.id === id)?.name.replace(/^House /, "") ?? id));
+export const factionLabel = (factions: Faction[], id: FactionId): string => factions.find((f) => f.id === id)?.name.replace(/^House /, "") ?? (id === "neutral" ? "Unclaimed" : id);
+
+/** A battle between two teams as the form shows it: who played for each, and who won (null = a draw). */
+export interface TeamResult {
+  /** One player for each team. */
+  players: Record<FactionId, string>;
+  winner: FactionId | null;
+}
+
+/**
+ * Stored like any other battle, with the winner as the attacker who captured the area. So giving the area to the
+ * winner, undo and "changed hands" need no rules of their own.
+ */
+export function fromTeamResult(teams: [FactionId, FactionId], { players, winner }: TeamResult): Pick<Battle, "attacker" | "defender" | "outcome"> {
+  const [first, second] = winner === teams[1] ? [teams[1], teams[0]] : teams;
+  const side = (faction: FactionId) => ({ faction, players: [players[faction]] });
+  return { attacker: side(first), defender: side(second), outcome: winner ? "captured" : "draw" };
+}
+
+export const toTeamResult = (b: Battle): TeamResult => ({
+  players: { [b.attacker.faction]: b.attacker.players[0] ?? "", [b.defender.faction]: b.defender.players[0] ?? "" },
+  winner: b.outcome === "draw" ? null : b.outcome === "captured" ? b.attacker.faction : b.defender.faction,
+});
 
 /** "YYYY-MM-DD" for a date input, in local time. */
 export function toDateInput(iso: string): string {

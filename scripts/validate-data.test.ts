@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs module without types
-import { loadBoardData, loadData, validateData } from "./validate-data.mjs";
+import { loadBoardData, loadDanceData, loadData, validateData } from "./validate-data.mjs";
 
 const find = (d: any, id: string) => d.territories.find((t: any) => t.id === id);
 
@@ -108,5 +108,14 @@ describe("board game map", () => {
     const data = loadBoardData();
     data.territories.find((t: { id: string }) => t.id === "winterfell").port = "sea-of-dorne";
     expect(validateData(data)).toHaveLength(1);
+  });
+});
+
+describe("Dance of the Dragons map", () => {
+  it("is valid", () => expect(validateData(loadDanceData())).toEqual([]));
+  it("draws every area and keeps the far north out of them", () => {
+    const { geo, territories } = loadDanceData();
+    expect(Object.keys(geo).filter((k) => !k.startsWith("_")).sort()).toEqual(territories.map((t: { id: string }) => t.id).sort());
+    expect(geo._scenery.length).toBeGreaterThan(100);
   });
 });

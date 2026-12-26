@@ -68,6 +68,17 @@ button.link { border: none; background: none; color: var(--accent); text-decorat
 .ship circle { stroke: #f4ecd6; stroke-width: 1.8; }
 .ship path { fill: #fff; }
 .sea-label { font-family: var(--font-body); font-style: italic; fill: #fff; paint-order: stroke; stroke: #2f5f7d; stroke-linejoin: round; }
+/* Dance of the Dragons map: on top of the look above */
+.dance .terr { stroke: #78664c; stroke-width: 1.5; }
+.dance .scenery { fill: #d6ddde; stroke: #281e14; stroke-width: 2.4; stroke-linejoin: round; }
+.dance .region-border { stroke: #281e14; }
+.dance .outline.select { stroke: #fff; stroke-width: 4; }
+.dance .outline.hover { stroke: #fff; }
+.scenery-label { font-family: var(--font-body); font-style: italic; fill: #5d6b72; }
+.castle-label.stronghold { font-family: var(--font-display); font-weight: 600; }
+.castle-label.place { font-style: italic; }
+.side-badge circle { stroke: #120e10; stroke-width: 1.2; }
+.side-badge text { font: 700 8.5px Georgia, serif; fill: #120e10; }
 .region-name { font-family: var(--font-display); font-weight: 600; fill: #3a2c1a; paint-order: stroke; stroke: rgba(244, 236, 214, 0.75); stroke-width: 3px; stroke-linejoin: round; }
 .region-caption { font-family: var(--font-body); fill: #2f2415; paint-order: stroke; stroke: rgba(244, 236, 214, 0.8); stroke-width: 3px; }
 .castle { fill: #3b2f20; stroke: #f4ecd6; stroke-width: 1.2; stroke-linejoin: round; }
@@ -170,3 +181,25 @@ button.danger:hover { background: #f6d9d2; }
 .badge.info { background: #5b6f7a; }
 .topbar button.primary { background: #f3d98b; border-color: #b08a2a; font-weight: bold; }
 .notice-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 14px; background: #e3ecd6; border-bottom: 1px solid #8aa06a; }
+
+/* find box */
+.find { position: relative; }
+.find input { font: inherit; width: 160px; padding: 4px 8px; border: 1px solid var(--ink-soft); border-radius: 4px; background: #fffaf0; color: var(--ink); }
+.find ul { position: absolute; left: 0; top: 36px; z-index: 6; min-width: 240px; margin: 0; padding: 4px; list-style: none; background: var(--panel); color: var(--ink); border: 1px solid var(--ink-soft); border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.find li { padding: 5px 8px; border-radius: 4px; }
+.find li[role="option"] { cursor: pointer; }
+.find li[aria-selected="true"] { background: #f3d98b; }
+
+/* players */
+.players { margin-bottom: 14px; }
+.players .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.players h3 { margin: 0 0 4px; font: 600 15px var(--font-display); }
+.players ul { list-style: none; margin: 0; padding: 0; }
+.players li { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; overflow-wrap: anywhere; }
+.players li button.link { padding: 0; }
+.battle-form fieldset { border: none; margin: 0; padding: 0; }
+.battle-form legend { padding: 0; color: var(--ink-soft); font-size: 14px; }
+.battle-form fieldset label.check { color: var(--ink); font-size: 15px; }
+.picker { display: flex; flex-direction: column; gap: 4px; }
+.new-player { display: flex; flex-wrap: wrap; gap: 4px; }
+.new-player input { flex: 1 1 100px; }
