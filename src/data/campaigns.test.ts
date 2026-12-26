@@ -79,7 +79,8 @@ describe("campaigns", () => {
     expect(campaignFromAddress("", [dance, westeros]).id).toBe("westeros");
     expect(campaignFromAddress("", [board, dance, westeros]).id).toBe("board-game");
   });
-  it("shows only Westeros for now: both switches are off", () => {
-    expect(SHOWN_CAMPAIGNS.map((c) => c.id)).toEqual(["westeros"]);
+  it("shows Dance of the Dragons and Westeros for now, and the plain link opens Westeros", () => {
+    expect(SHOWN_CAMPAIGNS.map((c) => c.id)).toEqual(["dance", "westeros"]);
+    expect(campaignFromAddress("").id).toBe("westeros");
   });
 });

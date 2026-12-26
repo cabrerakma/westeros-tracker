@@ -16,8 +16,8 @@ import danceTerritories from "./dance/territories.json";
  */
 export const SECOND_CAMPAIGN: boolean = false;
 
-/** The third campaign, "Dance of the Dragons". Off until the owner says so. First, dance-of-the-dragons.json must exist in Azure. */
-export const DANCE_CAMPAIGN: boolean = false;
+/** The third campaign, "Dance of the Dragons". Its file in Azure is dance-of-the-dragons.json. */
+export const DANCE_CAMPAIGN: boolean = true;
 
 export const FACTIONS = factions as Faction[];
 

@@ -1,6 +1,6 @@
 # Westeros Tracker
 
-A browser map of Westeros for tracking which faction holds which of 42 territories in a friends' wargame campaign, with a per-territory battle history. Two game masters (GMs) can edit; everyone else watches. `next` also contains two more campaigns, each on its own map and both switched off for now: "War of the Five Kings" and "Dance of the Dragons". Full design: [westeros-map-spec-v2.md](westeros-map-spec-v2.md).
+A browser map of Westeros for tracking which faction holds which of 42 territories in a friends' wargame campaign, with a per-territory battle history. Two game masters (GMs) can edit; everyone else watches. `next` also contains two more campaigns, each on its own map: "Dance of the Dragons", and "War of the Five Kings", which is switched off for now. Full design: [westeros-map-spec-v2.md](westeros-map-spec-v2.md).
 
 **Live site:** https://cabrerakma.github.io/westeros-tracker/ (repository: https://github.com/cabrerakma/westeros-tracker)
 
@@ -56,13 +56,13 @@ JSON can't hold comments, so the rules live here:
 - The hosted site is reachable by anyone with the URL. It ships with `noindex` and `robots.txt` blocking crawlers; share the link only with your group.
 - Dev dependencies are pinned to Vite 5 and Vitest 2 because the installed Node is 20.11. `npm audit` reports advisories about the dev server only; they do not affect the built site.
 
-- **The second campaign is off** until the owner has decided how it will be played. While `SECOND_CAMPAIGN` in `src/data/index.ts` is `false`, there is no menu and every link opens Westeros. To turn it on: create `board-game.json` in Azure, set it to `true` and push. The rest of this list describes it switched on.
+- **War of the Five Kings is off** until the owner has decided how it will be played. While `SECOND_CAMPAIGN` in `src/data/index.ts` is `false`, it isn't in the menu and its link opens Westeros. To turn it on: create `board-game.json` in Azure, set it to `true` and push. The rest of this list describes it switched on.
 - **Two campaigns:** "War of the Five Kings" (id `board-game`) opens from the plain link; `?campaign=westeros` opens "Westeros", the older map. Each has its own stored file, history and backups, and the same GM passcode. A backup or save for one is refused by the other. The API without a name means Westeros, so pages opened before this change keep working.
 - **War of the Five Kings map:** follows *A Game of Thrones: The Board Game*, second edition (areas, castles, seas, ports and connections; none of the rules). The owner's changes: the Wall is split into Shadow Tower, Castle Black and Eastwatch, The Gift is its own area, Eastwatch has a port, and Tarth belongs to Storm's End. A port belongs to whoever holds its area.
 - Its areas start with the faction that holds them in the story: King's Landing, Crackclaw Point and Blackwater with Lannister (Joffrey), Storm's End and Kingswood with Tyrell (Renly), and the Vale unclaimed. Six seas start held, following the board game's starting ships.
 - Seas always stay blue so they never look like land. A ship in the holder's color shows who holds one.
 - The Westeros starting position "War of the Five Kings" is called "Original setup" while the second campaign is on, so it isn't confused with the campaign.
-- **Dance of the Dragons is off** until the owner says otherwise (`DANCE_CAMPAIGN` in `src/data/index.ts`). To turn it on: create `dance-of-the-dragons.json` in Azure, set the switch to `true` and push. Its link is `?campaign=dance`. The menu lists only the campaigns that are on.
+- **Dance of the Dragons is on** since 2026-12-26 (`DANCE_CAMPAIGN` in `src/data/index.ts`; set it to `false` and push to hide it, which keeps its saved file). Its link is `?campaign=dance`; the plain link opens Westeros. The menu lists only the campaigns that are on.
 - **Dance of the Dragons map:** one area per house, 16 strongholds and 50 castles, starting right after Aegon II's crowning: 9 Greens, 8 Blacks, 49 Undeclared. The owner approved the houses and their sides, which come partly from memory of *Fire & Blood*. Areas are named after the place (Oldtown, Driftmark), or the castle where there is no better name (Winterfell). The borders between houses are invented.
 - The Night's Watch, the lands beyond the Wall and Skagos are scenery there. Nobody can hold them.
 - **Two teams:** every battle on that map is Greens against Blacks, and the winner gets the area straight away. A draw changes nothing. It is stored in the same format as other battles: the winner as the attacker with the outcome "captured".
@@ -138,7 +138,7 @@ The test copy of the app runs at https://mango-flower-079add500.5.azurestaticapp
 | --- | --- |
 | Resource group (East Asia) | `rg-westeros-tracker` |
 | Static Web App (Free plan) | `westeros-tracker` |
-| Storage account (private) | `westeroscampaign`, container `campaign`, files `campaign.json` (Westeros) and `board-game.json` (War of the Five Kings) and `dance-of-the-dragons.json`. The last two must be created before their campaigns are switched on |
+| Storage account (private) | `westeroscampaign`, container `campaign`, files `campaign.json` (Westeros), `dance-of-the-dragons.json`, and `board-game.json` (War of the Five Kings; to be created before it is switched on) |
 | Storage connection string | The app's `CAMPAIGN_STORAGE` setting in Azure. Secret: never in the repository |
 | GM passcodes | The app's `GM_PASSCODE_OWNER` and `GM_PASSCODE_BACKUP` settings in Azure. At least 8 characters. Only the owner's is set, and both GMs share it |
 | Budget alert, US$1 a month | `DollarWarning`, on the billing account |
